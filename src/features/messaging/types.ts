@@ -1,9 +1,14 @@
+export type ConversationType = 'direct' | 'group';
+export type ConversationRole = 'owner' | 'admin' | 'member';
+
 export interface MessagingUser {
   id: string;
   username: string;
   displayName: string;
   avatarUrl: string;
   isVerified: boolean;
+  role?: ConversationRole;
+  joinedAt?: string;
 }
 
 export interface ChatMessage {
@@ -14,16 +19,32 @@ export interface ChatMessage {
   createdAt: string;
   updatedAt: string;
   sender: MessagingUser;
+  readCount?: number;
 }
 
 export interface Conversation {
   id: string;
-  type: string;
+  type: ConversationType;
   createdAt: string;
   updatedAt: string;
   participants: MessagingUser[];
   lastMessage?: ChatMessage;
   unreadCount: number;
+  name?: string;
+  avatarUrl?: string;
+  createdBy?: string;
+  currentUserRole?: ConversationRole;
+}
+
+export interface CreateGroupConversationInput {
+  name: string;
+  participantIds: string[];
+  avatarUrl?: string;
+}
+
+export interface UpdateGroupConversationInput {
+  name?: string;
+  avatarUrl?: string;
 }
 
 export interface MessagingPagination {
@@ -40,6 +61,10 @@ export interface ConversationListResponse {
 
 export interface ConversationResponse {
   conversation: Conversation;
+}
+
+export interface RemoveGroupParticipantResponse {
+  success: boolean;
 }
 
 export interface MessageListResponse {

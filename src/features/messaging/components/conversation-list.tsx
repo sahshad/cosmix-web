@@ -1,20 +1,20 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { BadgeCheck, MessageCircle, Search, SquarePen } from 'lucide-react';
+import { BadgeCheck, MessageCircle, Search, SquarePen, UsersRound } from 'lucide-react';
 import { UserAvatar } from '@/components/shared';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { cn, formatCount, formatRelativeTime } from '@/lib/utils';
 import {
-  cn,
-  formatCount,
-  formatRelativeTime,
-  getAvatarPalette,
-  getInitials,
-} from '@/lib/utils';
-import { getConversationPartner, getConversationTitle } from '../lib/conversation';
+  getConversationPartner,
+  getConversationPreview,
+  getConversationTitle,
+  isGroupConversation,
+} from '../lib/conversation';
+import { useAvatar } from '../hooks/useAvatar';
 import type { Conversation } from '../types';
 
 interface ConversationListProps {
@@ -48,6 +48,98 @@ function ConversationRowSkeleton() {
   );
 }
 
+interface ConversationRowItemProps {
+  conversation: Conversation;
+  currentUserId?: string;
+  isSelected: boolean;
+  onSelect: (conversation: Conversation) => void;
+}
+
+function ConversationRowItem({
+  conversation,
+  currentUserId,
+  isSelected,
+  onSelect,
+}: ConversationRowItemProps) {
+  const isGroup = isGroupConversation(conversation);
+  const partner = getConversationPartner(conversation, currentUserId);
+  const title = getConversationTitle(conversation, currentUserId);
+  const preview = getConversationPreview(conversation, currentUserId);
+  const avatar = useAvatar(conversation, currentUserId);
+  const unread = conversation.unreadCount > 0;
+  const time = formatRelativeTime(
+    conversation.lastMessage?.createdAt ||
+      conversation.updatedAt ||
+      conversation.createdAt
+  );
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(conversation)}
+      className={cn(
+        'relative flex w-full items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors sm:rounded-2xl sm:px-3 sm:py-3',
+        isSelected ? 'bg-vivid-blue/6' : 'hover:bg-secondary/60'
+      )}
+    >
+      {isSelected && (
+        <span className="absolute left-0 top-1/2 h-5 w-0.75 -translate-y-1/2 rounded-full bg-vivid-blue" />
+      )}
+
+      <div className="relative shrink-0">
+        <UserAvatar
+          src={avatar.src}
+          alt={avatar.alt}
+          fallback={avatar.fallback}
+          size="lg"
+          className="h-10 w-10 sm:h-11 sm:w-11"
+          imageClassName="object-cover"
+          fallbackClassName={cn(
+            avatar.palette.bg,
+            avatar.palette.text,
+            'font-semibold'
+          )}
+        />
+        {isGroup && (
+          <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-background bg-vivid-blue text-white">
+            <UsersRound className="h-2.5 w-2.5" />
+          </span>
+        )}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-1">
+            <p className="truncate text-[13px] font-bold text-foreground">{title}</p>
+            {!isGroup && partner?.isVerified && (
+              <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-vivid-blue" />
+            )}
+          </div>
+          <span className="shrink-0 text-[10px] font-semibold text-muted-foreground sm:text-[10.5px]">
+            {time}
+          </span>
+        </div>
+
+        <div className="mt-0.5 flex items-center justify-between gap-2">
+          <p
+            className={cn(
+              'truncate text-[11.5px] sm:text-[12px]',
+              unread ? 'font-semibold text-foreground' : 'font-medium text-muted-foreground'
+            )}
+          >
+            {preview}
+          </p>
+          {unread && (
+            <span className="flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-vivid-blue px-1.5 text-[10px] font-bold text-white">
+              {formatCount(conversation.unreadCount, { max: 99 })}
+            </span>
+          )}
+        </div>
+      </div>
+    </button>
+  );
+}
+
 export function ConversationList({
   conversations,
   currentUserId,
@@ -70,10 +162,13 @@ export function ConversationList({
     if (!term) return conversations;
 
     return conversations.filter((conversation) => {
-      const partner = getConversationPartner(conversation, currentUserId);
       const haystack = [
-        partner?.displayName,
-        partner?.username,
+        getConversationTitle(conversation, currentUserId),
+        conversation.name,
+        ...conversation.participants.flatMap((participant) => [
+          participant.displayName,
+          participant.username,
+        ]),
         conversation.lastMessage?.content,
       ]
         .filter(Boolean)
@@ -187,78 +282,15 @@ export function ConversationList({
           </div>
         ) : (
           <div className="space-y-1">
-            {filtered.map((conversation) => {
-              const partner = getConversationPartner(conversation, currentUserId);
-              const title = getConversationTitle(conversation, currentUserId);
-              const isSelected = conversation.id === selectedId;
-              const unread = conversation.unreadCount > 0;
-              const lastMessage = conversation.lastMessage;
-              const preview = lastMessage
-                ? `${lastMessage.senderId === currentUserId ? 'You: ' : ''}${lastMessage.content}`
-                : 'No messages yet';
-              const time = formatRelativeTime(
-                lastMessage?.createdAt || conversation.updatedAt || conversation.createdAt
-              );
-              const palette = getAvatarPalette(partner?.username || title);
-
-              return (
-                <button
-                  key={conversation.id}
-                  type="button"
-                  onClick={() => onSelect(conversation)}
-                  className={cn(
-                    'relative flex w-full items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors sm:rounded-2xl sm:px-3 sm:py-3',
-                    isSelected ? 'bg-vivid-blue/6' : 'hover:bg-secondary/60'
-                  )}
-                >
-                  {isSelected && (
-                    <span className="absolute left-0 top-1/2 h-5 w-0.75 -translate-y-1/2 rounded-full bg-vivid-blue" />
-                  )}
-
-                  <UserAvatar
-                    src={partner?.avatarUrl}
-                    alt={title}
-                    fallback={getInitials(title)}
-                    size="lg"
-                    className="h-10 w-10 sm:h-11 sm:w-11"
-                    imageClassName="object-cover"
-                    fallbackClassName={cn(palette.bg, palette.text, 'font-semibold')}
-                  />
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex min-w-0 items-center gap-1">
-                        <p className="truncate text-[13px] font-bold text-foreground">{title}</p>
-                        {partner?.isVerified && (
-                          <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-vivid-blue" />
-                        )}
-                      </div>
-                      <span className="shrink-0 text-[10px] font-semibold text-muted-foreground sm:text-[10.5px]">
-                        {time}
-                      </span>
-                    </div>
-
-                    <div className="mt-0.5 flex items-center justify-between gap-2">
-                      <p
-                        className={cn(
-                          'truncate text-[11.5px] sm:text-[12px]',
-                          unread
-                            ? 'font-semibold text-foreground'
-                            : 'font-medium text-muted-foreground'
-                        )}
-                      >
-                        {preview}
-                      </p>
-                      {unread && (
-                        <span className="flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-vivid-blue px-1.5 text-[10px] font-bold text-white">
-                          {formatCount(conversation.unreadCount, { max: 99 })}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
+            {filtered.map((conversation) => (
+              <ConversationRowItem
+                key={conversation.id}
+                conversation={conversation}
+                currentUserId={currentUserId}
+                isSelected={conversation.id === selectedId}
+                onSelect={onSelect}
+              />
+            ))}
           </div>
         )}
       </div>

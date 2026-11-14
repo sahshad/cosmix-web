@@ -6,6 +6,7 @@ import {
   ChatHeader,
   ConversationList,
   EmptyThread,
+  GroupInfoDialog,
   MessageComposer,
   MessageThread,
   NewConversationDialog,
@@ -19,10 +20,6 @@ import {
   useSendMessage,
   useUnreadCount,
 } from '@/features/messaging/hooks/useMessaging';
-import {
-  getConversationPartner,
-  getConversationTitle,
-} from '@/features/messaging/lib/conversation';
 import { useMessagingStore } from '@/features/messaging/store';
 import type { Conversation } from '@/features/messaging/types';
 import { cn } from '@/lib/utils';
@@ -33,6 +30,7 @@ export default function MessagesPage() {
     () => useMessagingStore.getState().pendingConversation
   );
   const [newConversationOpen, setNewConversationOpen] = useState(false);
+  const [groupInfoOpen, setGroupInfoOpen] = useState(false);
 
   useEffect(() => {
     useMessagingStore.getState().setPendingConversation(null);
@@ -62,12 +60,6 @@ export default function MessagesPage() {
   const sendMessage = useSendMessage(activeConversationId);
   const { mutate: markConversationRead } = useMarkConversationRead();
 
-  const partner = activeConversation
-    ? getConversationPartner(activeConversation, currentUser?.id)
-    : undefined;
-  const title = activeConversation
-    ? getConversationTitle(activeConversation, currentUser?.id)
-    : '';
   const latestMessageId =
     messages.length > 0 ? messages[messages.length - 1].id : undefined;
 
@@ -121,9 +113,14 @@ export default function MessagesPage() {
           {activeConversation ? (
             <>
               <ChatHeader
-                partner={partner}
-                title={title}
+                conversation={activeConversation}
+                currentUserId={currentUser?.id}
                 onBack={() => setSelectedConversation(null)}
+                onOpenInfo={
+                  activeConversation.type === 'group'
+                    ? () => setGroupInfoOpen(true)
+                    : undefined
+                }
               />
 
               <MessageThread
@@ -158,6 +155,18 @@ export default function MessagesPage() {
         onOpenChange={setNewConversationOpen}
         currentUserId={currentUser?.id}
         onCreated={setSelectedConversation}
+      />
+
+      <GroupInfoDialog
+        open={groupInfoOpen}
+        onOpenChange={setGroupInfoOpen}
+        conversation={activeConversation}
+        currentUserId={currentUser?.id}
+        onUpdated={setSelectedConversation}
+        onLeft={() => {
+          setGroupInfoOpen(false);
+          setSelectedConversation(null);
+        }}
       />
     </div>
   );

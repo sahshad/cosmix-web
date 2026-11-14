@@ -2,10 +2,13 @@ import { http } from '@/lib/http';
 import type {
   ConversationListResponse,
   ConversationResponse,
+  CreateGroupConversationInput,
   MarkConversationReadResponse,
   MessageListResponse,
   MessageResponse,
+  RemoveGroupParticipantResponse,
   UnreadCountResponse,
+  UpdateGroupConversationInput,
 } from '../types';
 
 export const messagingService = {
@@ -32,4 +35,29 @@ export const messagingService = {
 
   createDirectConversation: (participantId: string) =>
     http.post<ConversationResponse>('/conversations/direct', { participantId }),
+
+  createGroupConversation: (input: CreateGroupConversationInput) =>
+    http.post<ConversationResponse>('/conversations/group', input),
+
+  updateGroupConversation: (
+    conversationId: string,
+    input: UpdateGroupConversationInput
+  ) =>
+    http.patch<ConversationResponse>(`/conversations/${conversationId}`, input),
+
+  addGroupParticipants: (conversationId: string, participantIds: string[]) =>
+    http.post<ConversationResponse>(
+      `/conversations/${conversationId}/participants`,
+      { participantIds }
+    ),
+
+  removeGroupParticipant: (conversationId: string, participantId: string) =>
+    http.delete<RemoveGroupParticipantResponse>(
+      `/conversations/${conversationId}/participants/${participantId}`
+    ),
+
+  leaveGroupConversation: (conversationId: string) =>
+    http.post<RemoveGroupParticipantResponse>(
+      `/conversations/${conversationId}/leave`
+    ),
 };

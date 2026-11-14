@@ -1,0 +1,67 @@
+'use client';
+
+import { useCallback, useRef, useState } from 'react';
+import { toast } from 'sonner';
+import { deleteFromCloudinary, uploadToCloudinary } from '@/actions/upload';
+
+export function useAvatarUpload() {
+  const [avatarUrl, setAvatarUrl] = useState('');
+  const [isUploading, setIsUploading] = useState(false);
+  const pendingPublicIdRef = useRef<string | null>(null);
+
+  const discardPending = useCallback(() => {
+    const publicId = pendingPublicIdRef.current;
+    if (!publicId) return;
+
+    pendingPublicIdRef.current = null;
+    deleteFromCloudinary(publicId).catch(() => {});
+  }, []);
+
+  const reset = useCallback(
+    (url = '') => {
+      discardPending();
+      setAvatarUrl(url);
+    },
+    [discardPending]
+  );
+
+  const commit = useCallback(() => {
+    pendingPublicIdRef.current = null;
+  }, []);
+
+  const handleFile = useCallback(
+    async (file: File) => {
+      discardPending();
+      setIsUploading(true);
+
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('folder', 'avatars');
+
+        const result = await uploadToCloudinary(formData);
+
+        if (!result.success) {
+          toast.error(result.error || 'Failed to upload image');
+          return;
+        }
+
+        pendingPublicIdRef.current = result.data.publicId;
+        setAvatarUrl(result.data.url);
+      } catch {
+        toast.error('Failed to upload image');
+      } finally {
+        setIsUploading(false);
+      }
+    },
+    [discardPending]
+  );
+
+  return {
+    avatarUrl,
+    isUploading,
+    handleFile,
+    reset,
+    commit,
+  };
+}
