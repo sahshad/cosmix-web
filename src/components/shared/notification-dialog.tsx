@@ -41,6 +41,7 @@ export function NotificationDialog({
                 {(actionLabel || onAction) && (
                     <DialogFooter className="shrink-0 border-t border-border bg-background/95 backdrop-blur-sm p-4 flex-row flex items-center justify-end">
                         <Button
+                            type="button"
                             onClick={() => {
                                 onAction?.();
                                 onClose();

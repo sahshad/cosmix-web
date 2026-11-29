@@ -42,7 +42,7 @@ export function AttachmentPreview({ items, onRemove, className }: AttachmentPrev
             type="button"
             onClick={() => onRemove(index)}
             aria-label="Remove attachment"
-            className="absolute top-1 right-1 h-5.5 w-5.5 rounded-full border-0 bg-black/50 hover:bg-black/70 text-white grid place-items-center cursor-pointer transition-colors"
+            className="absolute top-1 right-1 h-5.5 w-5.5 rounded-full border-0 bg-black/50 hover:bg-black/70 text-white grid place-items-center transition-colors"
           >
             <X className="h-2.75 w-2.75" strokeWidth={2.6} />
           </button>

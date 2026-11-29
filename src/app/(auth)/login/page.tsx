@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
-import { Eye, EyeOff, Sparkles } from "lucide-react"
-import { Spinner } from "@/components/shared"
+import { Sparkles } from "lucide-react"
+import { PasswordInput } from "@/components/shared"
 import { useLogin } from "@/features/auth/hooks/useAuth"
 import { AuthThemeToggle, AuthLogo } from "@/features/auth/components"
 import { toast } from "sonner"
@@ -15,7 +15,6 @@ import { extractApiError } from "@/lib/error"
 import { useRouter } from "next/navigation"
 
 export default function LoginPage() {
-  const [showPassword, setShowPassword] = useState(false)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const loginMutation = useLogin()
@@ -145,40 +144,24 @@ export default function LoginPage() {
                   Forgot password?
                 </Link>
               </div>
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 pr-10 shadow-none"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-vivid-blue transition-colors"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeOff className="w-4.5 h-4.5" /> : <Eye className="w-4.5 h-4.5" />}
-                </button>
-              </div>
+              <PasswordInput
+                id="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
+                required
+              />
             </div>
 
             <Button
               type="submit"
-              className="w-full h-12 rounded-xl bg-vivid-blue hover:bg-vivid-blue-hover text-white text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
-              disabled={loginMutation.isPending}
+              variant="brand"
+              loading={loginMutation.isPending}
+              loadingText="Signing in..."
+              className="w-full h-12 rounded-xl text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
             >
-              {loginMutation.isPending ? (
-                <span className="flex items-center gap-2">
-                  <Spinner size="lg" />
-                  Signing in...
-                </span>
-              ) : (
-                "Sign In"
-              )}
+              Sign In
             </Button>
           </form>
 

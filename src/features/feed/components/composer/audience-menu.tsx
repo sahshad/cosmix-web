@@ -31,7 +31,7 @@ export function AudienceMenu({ value, onChange }: AudienceMenuProps) {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="mt-0.5 inline-flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer text-[12.5px] text-muted-foreground hover:text-foreground transition-colors"
+          className="mt-0.5 inline-flex items-center gap-1 bg-transparent border-0 p-0 text-[12.5px] text-muted-foreground hover:text-foreground transition-colors"
         >
           to <u className="underline decoration-dotted decoration-border underline-offset-2">{value}</u>
           <ChevronDown className="h-2.5 w-2.5" strokeWidth={3} />

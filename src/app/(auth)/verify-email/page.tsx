@@ -6,8 +6,8 @@ import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Eye, EyeOff, CheckCircle2, XCircle } from "lucide-react"
-import { Spinner } from "@/components/shared"
+import { CheckCircle2, XCircle } from "lucide-react"
+import { PasswordInput } from "@/components/shared"
 import { useVerifyEmail } from "@/features/auth/hooks/useAuth"
 import { AuthThemeToggle, AuthBackgroundBlobs, AuthLogo, AuthStatusPanel } from "@/features/auth/components"
 import { toast } from "sonner"
@@ -17,7 +17,6 @@ function VerifyEmailForm() {
   const searchParams = useSearchParams()
   const token = searchParams.get("token") ?? ""
 
-  const [showPassword, setShowPassword] = useState(false)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [verified, setVerified] = useState(false)
@@ -58,11 +57,13 @@ function VerifyEmailForm() {
               title="Email verified"
               description="Your email has been verified. You can now sign in to your account."
             >
-              <Link href="/login" className="w-full">
-                <Button className="mt-8 w-full h-12 rounded-xl bg-vivid-blue hover:bg-vivid-blue-hover text-white text-[15px] font-bold transition-all shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5">
-                  Continue to login
-                </Button>
-              </Link>
+              <Button
+                asChild
+                variant="brand"
+                className="mt-8 w-full h-12 rounded-xl text-[15px] font-bold transition-all shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
+              >
+                <Link href="/login">Continue to login</Link>
+              </Button>
             </AuthStatusPanel>
           ) : !token ? (
             <AuthStatusPanel
@@ -104,40 +105,24 @@ function VerifyEmailForm() {
                   <Label htmlFor="password" className="text-[13px] font-bold text-foreground pl-1">
                     Password
                   </Label>
-                  <div className="relative">
-                    <Input
-                      id="password"
-                      type={showPassword ? "text" : "password"}
-                      placeholder="Enter your account password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 pr-10 shadow-none"
-                      required
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-vivid-blue transition-colors"
-                      aria-label={showPassword ? "Hide password" : "Show password"}
-                    >
-                      {showPassword ? <EyeOff className="w-4.5 h-4.5" /> : <Eye className="w-4.5 h-4.5" />}
-                    </button>
-                  </div>
+                  <PasswordInput
+                    id="password"
+                    placeholder="Enter your account password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
+                    required
+                  />
                 </div>
 
                 <Button
                   type="submit"
-                  className="w-full h-12 rounded-xl bg-vivid-blue hover:bg-vivid-blue-hover text-white text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
-                  disabled={verifyEmailMutation.isPending}
+                  variant="brand"
+                  loading={verifyEmailMutation.isPending}
+                  loadingText="Verifying..."
+                  className="w-full h-12 rounded-xl text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
                 >
-                  {verifyEmailMutation.isPending ? (
-                    <span className="flex items-center gap-2">
-                      <Spinner size="lg" />
-                      Verifying...
-                    </span>
-                  ) : (
-                    "Verify email"
-                  )}
+                  Verify email
                 </Button>
               </form>
             </>

@@ -19,7 +19,7 @@ import { MAX_MEDIA_ITEMS } from "../lib/media";
 const CONTENT_LIMIT = 500;
 
 const actionButtonClass =
-  "h-8 w-8 rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer flex items-center justify-center";
+  "h-8 w-8 rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors flex items-center justify-center";
 
 export function CreatePost() {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -122,7 +122,7 @@ export function CreatePost() {
               type="button"
               onClick={draft.handleSubmit}
               disabled={draft.isSubmitting || !draft.canSubmit}
-              className="bg-vivid-blue hover:bg-vivid-blue-hover text-white rounded-full px-6 h-9 font-bold text-[13px] shadow-md shadow-vivid-blue/20 transition-all hover:scale-105 active:scale-95 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+              className="bg-vivid-blue hover:bg-vivid-blue-hover text-white rounded-full px-6 h-9 font-bold text-[13px] shadow-md shadow-vivid-blue/20 transition-all hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
             >
               {draft.isSubmitting ? "Posting…" : "Post"}
             </button>

@@ -25,7 +25,7 @@ import { isVideoFile, MAX_MEDIA_ITEMS, pickMediaFiles, uploadMediaFiles } from "
 const CONTENT_LIMIT = 500;
 
 const actionButtonClass =
-  "h-9 w-9 rounded-full text-vivid-blue hover:bg-vivid-blue/10 hover:text-vivid-blue transition-colors cursor-pointer flex items-center justify-center";
+  "h-9 w-9 rounded-full text-vivid-blue hover:bg-vivid-blue/10 hover:text-vivid-blue transition-colors flex items-center justify-center";
 
 interface PostComposerDialogProps {
   open: boolean;

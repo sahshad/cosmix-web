@@ -57,7 +57,7 @@ export function PostCard({ post, onLike }: PostCardProps) {
       <div className="px-4 sm:px-6 flex items-start justify-between gap-3">
         <Link
           href={`/profile/${post.user.username}`}
-          className="flex items-center gap-3 min-w-0 cursor-pointer group/author"
+          className="flex items-center gap-3 min-w-0 group/author"
         >
           <UserAvatar
             src={post.user?.avatarUrl}

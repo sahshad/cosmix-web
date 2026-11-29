@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ArrowLeft, Mail } from "lucide-react"
-import { Spinner } from "@/components/shared"
 import { useForgotPassword } from "@/features/auth/hooks/useAuth"
 import { AuthThemeToggle, AuthBackgroundBlobs, AuthLogo, AuthStatusPanel } from "@/features/auth/components"
 import { toast } from "sonner"
@@ -74,17 +73,12 @@ export default function ForgotPasswordPage() {
 
                 <Button
                   type="submit"
-                  className="w-full h-12 rounded-xl bg-vivid-blue hover:bg-vivid-blue-hover text-white text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
-                  disabled={forgotPasswordMutation.isPending}
+                  variant="brand"
+                  loading={forgotPasswordMutation.isPending}
+                  loadingText="Sending link..."
+                  className="w-full h-12 rounded-xl text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
                 >
-                  {forgotPasswordMutation.isPending ? (
-                    <span className="flex items-center gap-2">
-                      <Spinner size="lg" />
-                      Sending link...
-                    </span>
-                  ) : (
-                    "Send reset link"
-                  )}
+                  Send reset link
                 </Button>
               </form>
             </>

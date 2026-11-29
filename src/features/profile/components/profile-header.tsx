@@ -126,7 +126,7 @@ export function ProfileHeader({
             {profile.isMe ? (
               <Button
                 onClick={() => setEditOpen(true)}
-                className="h-10 rounded-full border border-border font-extrabold px-4 transition-all shadow-md active:scale-95 text-[11px] uppercase tracking-wider cursor-pointer"
+                className="h-10 rounded-full border border-border font-extrabold px-4 transition-all shadow-md active:scale-95 text-[11px] uppercase tracking-wider"
               >
                 <Pencil className="h-3 w-3" />
                 Edit Profile

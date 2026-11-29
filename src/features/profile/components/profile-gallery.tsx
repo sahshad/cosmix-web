@@ -41,7 +41,7 @@ export function ProfileGallery({ posts, onSelectPost }: ProfileGalleryProps) {
                   onSelectPost?.(post.id);
                 }
               }}
-              className="aspect-square rounded-xl overflow-hidden group cursor-pointer border border-border/20 shadow-sm relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vivid-blue"
+              className="aspect-square rounded-xl overflow-hidden group border border-border/20 shadow-sm relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vivid-blue"
             >
               {isVideo ? (
                 <video

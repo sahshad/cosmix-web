@@ -7,6 +7,8 @@ export { ConfirmDialog } from './confirm-dialog';
 export { NotificationDialog } from './notification-dialog';
 export { NotificationBell } from './notification-bell';
 export { InlineEditField } from './inline-edit-field';
+export { IconButton } from './icon-button';
+export { PasswordInput } from './password-input';
 export { PanelCard } from './panel-card';
 export { EmptyState } from './empty-state';
 export { UserListItem } from './user-list-item';

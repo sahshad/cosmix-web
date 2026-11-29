@@ -145,7 +145,7 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
               type="button"
               onClick={() => toggleLike({ id: comment.id, isLiked: comment.isLiked })}
               className={cn(
-                "flex items-center gap-1 text-[11.5px] font-medium cursor-pointer transition-colors",
+                "flex items-center gap-1 text-[11.5px] font-medium transition-colors",
                 comment.isLiked ? "text-vivid-red" : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -156,7 +156,7 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
               <button
                 type="button"
                 onClick={() => setReplyBoxOpen((v) => !v)}
-                className="text-[11.5px] font-medium text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+                className="text-[11.5px] font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
                 <Reply className="h-4 w-4"/>
               </button>
@@ -165,7 +165,7 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
               <button
                 type="button"
                 onClick={() => setRepliesOpen((v) => !v)}
-                className="text-[11.5px] font-medium text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+                className="text-[11.5px] font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
                 {repliesOpen ? "Hide" : "View"} {formatCount(comment.repliesCount)}{" "}
                 {comment.repliesCount === 1 ? "reply" : "replies"}

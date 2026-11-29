@@ -64,7 +64,7 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
             type="button"
             onClick={onClose}
             aria-label="Close comments"
-            className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+            className="text-muted-foreground hover:text-foreground transition-colors"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -95,7 +95,7 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
             type="button"
             onClick={() => fetchNextPage()}
             disabled={isFetchingNextPage}
-            className="mt-3 pb-4 text-[13px] font-medium text-vivid-blue hover:underline cursor-pointer disabled:opacity-60"
+            className="mt-3 pb-4 text-[13px] font-medium text-vivid-blue hover:underline disabled:opacity-60"
           >
             {isFetchingNextPage ? "Loading…" : "View more comments"}
           </button>

@@ -4,10 +4,9 @@ import React, { Suspense, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Eye, EyeOff, CheckCircle2, XCircle } from "lucide-react"
-import { Spinner } from "@/components/shared"
+import { CheckCircle2, XCircle } from "lucide-react"
+import { PasswordInput } from "@/components/shared"
 import { useResetPassword } from "@/features/auth/hooks/useAuth"
 import { AuthThemeToggle, AuthBackgroundBlobs, AuthLogo, AuthStatusPanel } from "@/features/auth/components"
 import { toast } from "sonner"
@@ -18,7 +17,6 @@ function ResetPasswordForm() {
   const token = searchParams.get("token") ?? ""
   const router = useRouter()
 
-  const [showNewPassword, setShowNewPassword] = useState(false)
   const [newPassword, setNewPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [reset, setReset] = useState(false)
@@ -70,7 +68,8 @@ function ResetPasswordForm() {
               description="Your password has been changed successfully. You can now sign in with your new password."
             >
               <Button
-                className="mt-8 w-full h-12 rounded-xl bg-vivid-blue hover:bg-vivid-blue-hover text-white text-[15px] font-bold transition-all shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
+                variant="brand"
+                className="mt-8 w-full h-12 rounded-xl text-[15px] font-bold transition-all shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
                 onClick={() => router.replace("/login")}
               >
                 Continue to login
@@ -101,36 +100,24 @@ function ResetPasswordForm() {
                   <Label htmlFor="newPassword" className="text-[13px] font-bold text-foreground pl-1">
                     New password
                   </Label>
-                  <div className="relative">
-                    <Input
-                      id="newPassword"
-                      type={showNewPassword ? "text" : "password"}
-                      placeholder="Create a new password"
-                      value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
-                      minLength={8}
-                      maxLength={64}
-                      className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 pr-10 shadow-none"
-                      required
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowNewPassword(!showNewPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-vivid-blue transition-colors"
-                      aria-label={showNewPassword ? "Hide password" : "Show password"}
-                    >
-                      {showNewPassword ? <EyeOff className="w-4.5 h-4.5" /> : <Eye className="w-4.5 h-4.5" />}
-                    </button>
-                  </div>
+                  <PasswordInput
+                    id="newPassword"
+                    placeholder="Create a new password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    minLength={8}
+                    maxLength={64}
+                    className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
+                    required
+                  />
                 </div>
 
                 <div className="space-y-1.5">
                   <Label htmlFor="confirmPassword" className="text-[13px] font-bold text-foreground pl-1">
                     Confirm new password
                   </Label>
-                  <Input
+                  <PasswordInput
                     id="confirmPassword"
-                    type={showNewPassword ? "text" : "password"}
                     placeholder="Re-enter your new password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -144,17 +131,13 @@ function ResetPasswordForm() {
 
                 <Button
                   type="submit"
-                  className="w-full h-12 rounded-xl bg-vivid-blue hover:bg-vivid-blue-hover text-white text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
-                  disabled={resetPasswordMutation.isPending || !passwordsMatch}
+                  variant="brand"
+                  loading={resetPasswordMutation.isPending}
+                  loadingText="Resetting..."
+                  disabled={!passwordsMatch}
+                  className="w-full h-12 rounded-xl text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
                 >
-                  {resetPasswordMutation.isPending ? (
-                    <span className="flex items-center gap-2">
-                      <Spinner size="lg" />
-                      Resetting...
-                    </span>
-                  ) : (
-                    "Reset password"
-                  )}
+                  Reset password
                 </Button>
               </form>
             </>

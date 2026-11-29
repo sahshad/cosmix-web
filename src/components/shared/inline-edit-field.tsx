@@ -52,7 +52,6 @@ export function InlineEditField({
             size="sm"
             onClick={onCancel}
             disabled={isSaving}
-            className="cursor-pointer"
           >
             Cancel
           </Button>
@@ -61,7 +60,7 @@ export function InlineEditField({
             size="sm"
             onClick={onSave}
             disabled={isSaving || !value.trim()}
-            className="bg-vivid-blue hover:bg-vivid-blue-hover text-white cursor-pointer"
+            className="bg-vivid-blue hover:bg-vivid-blue-hover text-white"
           >
             {isSaving ? "Saving..." : "Save"}
           </Button>
@@ -72,7 +71,7 @@ export function InlineEditField({
             type="button"
             onClick={onCancel}
             disabled={isSaving}
-            className="text-[11.5px] font-semibold text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+            className="text-[11.5px] font-semibold text-muted-foreground hover:text-foreground transition-colors"
           >
             Cancel
           </button>
@@ -80,7 +79,7 @@ export function InlineEditField({
             type="button"
             onClick={onSave}
             disabled={isSaving || !value.trim()}
-            className="text-[11.5px] font-semibold hover:text-vivid-blue cursor-pointer disabled:opacity-50"
+            className="text-[11.5px] font-semibold hover:text-vivid-blue disabled:opacity-50"
           >
             Save
           </button>

@@ -7,8 +7,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Separator } from "@/components/ui/separator"
-import { Eye, EyeOff, Check, Heart } from "lucide-react"
-import { Spinner } from "@/components/shared"
+import { Check, Heart } from "lucide-react"
+import { PasswordInput } from "@/components/shared"
 import { useRouter } from "next/navigation"
 import { useSignup } from '@/features/auth/hooks/useAuth'
 import { AuthThemeToggle } from "@/features/auth/components"
@@ -16,7 +16,6 @@ import { toast } from "sonner"
 import { extractApiError } from "@/lib/error"
 
 export default function SignupPage() {
-  const [showPassword, setShowPassword] = useState(false)
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -125,25 +124,14 @@ export default function SignupPage() {
                    Password
                 </Label>
               </div>
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Create a password"
-                  value={password}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
-                  className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 pr-10 shadow-none"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-vivid-blue transition-colors"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeOff className="w-4.5 h-4.5" /> : <Eye className="w-4.5 h-4.5" />}
-                </button>
-              </div>
+              <PasswordInput
+                id="password"
+                placeholder="Create a password"
+                value={password}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
+                className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
+                required
+              />
 
               {/* Password Requirements */}
               {password.length > 0 && (
@@ -183,17 +171,13 @@ export default function SignupPage() {
 
             <Button
               type="submit"
-              className="w-full h-12 rounded-xl bg-vivid-blue hover:bg-vivid-blue-hover text-white text-[15px] font-bold transition-all mt-4 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/25 hover:-translate-y-0.5"
-              disabled={signupMutation.isPending || !acceptTerms}
+              variant="brand"
+              loading={signupMutation.isPending}
+              loadingText="Creating account..."
+              disabled={!acceptTerms}
+              className="w-full h-12 rounded-xl text-[15px] font-bold transition-all mt-4 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/25 hover:-translate-y-0.5"
             >
-              {signupMutation.isPending ? (
-                <span className="flex items-center gap-2">
-                  <Spinner size="lg" />
-                  Creating account...
-                </span>
-              ) : (
-                "Sign Up"
-              )}
+              Sign Up
             </Button>
           </form>
 

@@ -77,7 +77,7 @@ export function MediaCarousel({ items }: MediaCarouselProps) {
               type="button"
               aria-label="Previous media"
               onClick={() => scrollToIndex(activeIndex - 1)}
-              className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-black/50 hover:bg-black/70 text-white grid place-items-center opacity-0 group-hover/media:opacity-100 transition-opacity cursor-pointer"
+              className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-black/50 hover:bg-black/70 text-white grid place-items-center opacity-0 group-hover/media:opacity-100 transition-opacity"
             >
               <ChevronLeft className="h-4.5 w-4.5" />
             </button>
@@ -87,7 +87,7 @@ export function MediaCarousel({ items }: MediaCarouselProps) {
               type="button"
               aria-label="Next media"
               onClick={() => scrollToIndex(activeIndex + 1)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-black/50 hover:bg-black/70 text-white grid place-items-center opacity-0 group-hover/media:opacity-100 transition-opacity cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-black/50 hover:bg-black/70 text-white grid place-items-center opacity-0 group-hover/media:opacity-100 transition-opacity"
             >
               <ChevronRight className="h-4.5 w-4.5" />
             </button>
