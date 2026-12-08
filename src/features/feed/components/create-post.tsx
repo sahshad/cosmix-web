@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ImageIcon, Code2, Smile, Maximize2 } from "lucide-react";
 import { UserAvatar } from "@/components/shared";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,14 +13,12 @@ import { PostComposerDialog } from "./post-composer-dialog";
 import { AttachmentPreview } from "./attachment-preview";
 import { ComposerCharCount } from "./composer-char-count";
 import { AudienceMenu, type Audience } from "./composer/audience-menu";
+import { ComposerActionButton } from "./composer/composer-action-button";
 import { useCreatePostDraft } from "../hooks/useCreatePostDraft";
 import { useAutoGrowTextarea } from "../hooks/useAutoGrowTextarea";
 import { MAX_MEDIA_ITEMS } from "../lib/media";
 
 const CONTENT_LIMIT = 500;
-
-const actionButtonClass =
-  "h-8 w-8 rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors flex items-center justify-center";
 
 export function CreatePost() {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -89,43 +88,40 @@ export function CreatePost() {
               ref={fileInputRef}
               onChange={handleFileChange}
             />
-            <button
-              type="button"
-              title={draft.media.length >= MAX_MEDIA_ITEMS ? `Up to ${MAX_MEDIA_ITEMS} files per post` : "Add image"}
-              aria-label="Add image"
+            <ComposerActionButton
+              label="Add image"
+              icon={ImageIcon}
+              title={
+                draft.media.length >= MAX_MEDIA_ITEMS
+                  ? `Up to ${MAX_MEDIA_ITEMS} files per post`
+                  : "Add image"
+              }
               disabled={draft.media.length >= MAX_MEDIA_ITEMS}
               onClick={() => fileInputRef.current?.click()}
-              className={cn(actionButtonClass, "disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent")}
-            >
-              <ImageIcon className="h-4.25 w-4.25" />
-            </button>
-            <button type="button" title="Add code block" aria-label="Add code block" className={actionButtonClass}>
-              <Code2 className="h-4.25 w-4.25" />
-            </button>
-            <button type="button" title="Add emoji" aria-label="Add emoji" className={actionButtonClass}>
-              <Smile className="h-4.25 w-4.25" />
-            </button>
-            <button
-              type="button"
-              title="Open full composer"
-              aria-label="Open full composer"
+            />
+            <ComposerActionButton label="Add code block" icon={Code2} />
+            <ComposerActionButton label="Add emoji" icon={Smile} />
+            <ComposerActionButton
+              label="Open full composer"
+              icon={Maximize2}
+              iconClassName="size-4"
               onClick={() => setDialogOpen(true)}
-              className={actionButtonClass}
-            >
-              <Maximize2 className="h-4 w-4" />
-            </button>
+            />
           </div>
 
           <div className="flex items-center gap-3">
             <ComposerCharCount length={draft.content.length} limit={CONTENT_LIMIT} />
-            <button
+            <Button
               type="button"
+              variant="brand"
               onClick={draft.handleSubmit}
-              disabled={draft.isSubmitting || !draft.canSubmit}
-              className="bg-vivid-blue hover:bg-vivid-blue-hover text-white rounded-full px-6 h-9 font-bold text-[13px] shadow-md shadow-vivid-blue/20 transition-all hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+              disabled={!draft.canSubmit}
+              loading={draft.isSubmitting}
+              loadingText="Posting…"
+              className="rounded-full px-6 h-9 font-bold text-[13px] hover:scale-105 active:scale-95 disabled:hover:scale-100"
             >
-              {draft.isSubmitting ? "Posting…" : "Post"}
-            </button>
+              Post
+            </Button>
           </div>
         </div>
       </Card>

@@ -14,18 +14,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { MediaItem } from "../types";
 import { useCurrentUser } from "@/features/auth/hooks/useAuth";
-import { cn, dicebearUrl, getInitials } from "@/lib/utils";
+import { dicebearUrl, getInitials } from "@/lib/utils";
 import { useCreatePost, useUpdatePost } from "../hooks/useFeed";
 import { useAutoGrowTextarea } from "../hooks/useAutoGrowTextarea";
 import { AttachmentPreview } from "./attachment-preview";
 import { ComposerCharCount } from "./composer-char-count";
 import { AudienceMenu, type Audience } from "./composer/audience-menu";
+import { ComposerActionButton } from "./composer/composer-action-button";
 import { isVideoFile, MAX_MEDIA_ITEMS, pickMediaFiles, uploadMediaFiles } from "../lib/media";
 
 const CONTENT_LIMIT = 500;
-
-const actionButtonClass =
-  "h-9 w-9 rounded-full text-vivid-blue hover:bg-vivid-blue/10 hover:text-vivid-blue transition-colors flex items-center justify-center";
 
 interface PostComposerDialogProps {
   open: boolean;
@@ -246,31 +244,47 @@ export function PostComposerDialog({
               ref={fileInputRef}
               onChange={handleFileSelect}
             />
-            <button
-              type="button"
-              title={media.length >= MAX_MEDIA_ITEMS ? `Up to ${MAX_MEDIA_ITEMS} files per post` : "Add photo/video"}
-              aria-label="Add photo/video"
+            <ComposerActionButton
+              label="Add photo/video"
+              icon={ImageIcon}
+              tone="brand"
+              size="icon"
+              iconClassName="size-4.5"
+              title={
+                media.length >= MAX_MEDIA_ITEMS
+                  ? `Up to ${MAX_MEDIA_ITEMS} files per post`
+                  : "Add photo/video"
+              }
               disabled={media.length >= MAX_MEDIA_ITEMS}
               onClick={() => fileInputRef.current?.click()}
-              className={cn(actionButtonClass, "disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent")}
-            >
-              <ImageIcon className="h-4.5 w-4.5" />
-            </button>
-            <button type="button" title="Add code block" aria-label="Add code block" className={actionButtonClass}>
-              <Code2 className="h-4.5 w-4.5" />
-            </button>
-            <button type="button" title="Add emoji" aria-label="Add emoji" className={actionButtonClass}>
-              <Smile className="h-4.5 w-4.5" />
-            </button>
+            />
+            <ComposerActionButton
+              label="Add code block"
+              icon={Code2}
+              tone="brand"
+              size="icon"
+              iconClassName="size-4.5"
+            />
+            <ComposerActionButton
+              label="Add emoji"
+              icon={Smile}
+              tone="brand"
+              size="icon"
+              iconClassName="size-4.5"
+            />
           </div>
           <div className="flex items-center gap-3">
             <ComposerCharCount length={content.length} limit={CONTENT_LIMIT} />
             <Button
+              type="button"
+              variant="brand"
               onClick={handleSubmit}
-              disabled={isSubmitting || !canSubmit}
-              className="bg-vivid-blue hover:bg-vivid-blue-hover text-white rounded-full px-6 h-9 font-bold text-[13.5px] transition-all"
+              disabled={!canSubmit}
+              loading={isSubmitting}
+              loadingText={isEdit ? "Saving…" : "Posting…"}
+              className="rounded-full px-6 h-9 font-bold text-[13.5px]"
             >
-              {isSubmitting ? (isEdit ? "Saving…" : "Posting…") : isEdit ? "Save" : "Post"}
+              {isEdit ? "Save" : "Post"}
             </Button>
           </div>
         </div>

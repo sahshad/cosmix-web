@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,13 +30,15 @@ export function AudienceMenu({ value, onChange }: AudienceMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button
+        <Button
           type="button"
-          className="mt-0.5 inline-flex items-center gap-1 bg-transparent border-0 p-0 text-[12.5px] text-muted-foreground hover:text-foreground transition-colors"
+          variant="ghost"
+          size="xs"
+          className="mt-0.5 h-auto gap-1 rounded-none bg-transparent p-0 text-[12.5px] font-normal text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors"
         >
           to <u className="underline decoration-dotted decoration-border underline-offset-2">{value}</u>
-          <ChevronDown className="h-2.5 w-2.5" strokeWidth={3} />
-        </button>
+          <ChevronDown className="size-2.5" strokeWidth={3} />
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="rounded-[10px] shadow-lg border-border/60 z-50 p-1.5 min-w-56">
         {OPTIONS.map((opt) => (

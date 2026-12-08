@@ -1,4 +1,5 @@
 import { ImageIcon, Video, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export interface AttachmentPreviewItem {
@@ -38,14 +39,17 @@ export function AttachmentPreview({ items, onRemove, className }: AttachmentPrev
               <ImageIcon className="h-2.25 w-2.25" />
             )}
           </div>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon-xs"
             onClick={() => onRemove(index)}
             aria-label="Remove attachment"
-            className="absolute top-1 right-1 h-5.5 w-5.5 rounded-full border-0 bg-black/50 hover:bg-black/70 text-white grid place-items-center transition-colors"
+            title="Remove attachment"
+            className="absolute top-1 right-1 size-5.5 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white transition-colors"
           >
-            <X className="h-2.75 w-2.75" strokeWidth={2.6} />
-          </button>
+            <X className="size-2.75" strokeWidth={2.6} />
+          </Button>
         </div>
       ))}
     </div>

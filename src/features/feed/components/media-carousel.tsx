@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ImageIcon, Video } from "lucide-react";
 import Image from "next/image";
+import { IconButton } from "@/components/shared";
 import { cn } from "@/lib/utils";
 import { Media } from "../types";
 
@@ -73,24 +74,22 @@ export function MediaCarousel({ items }: MediaCarouselProps) {
       {items.length > 1 && (
         <>
           {activeIndex > 0 && (
-            <button
-              type="button"
-              aria-label="Previous media"
+            <IconButton
+              label="Previous media"
+              icon={ChevronLeft}
+              iconClassName="size-4.5"
               onClick={() => scrollToIndex(activeIndex - 1)}
-              className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-black/50 hover:bg-black/70 text-white grid place-items-center opacity-0 group-hover/media:opacity-100 transition-opacity"
-            >
-              <ChevronLeft className="h-4.5 w-4.5" />
-            </button>
+              className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 text-white hover:bg-black/70 hover:text-white opacity-0 group-hover/media:opacity-100 focus-visible:opacity-100 transition-opacity"
+            />
           )}
           {activeIndex < items.length - 1 && (
-            <button
-              type="button"
-              aria-label="Next media"
+            <IconButton
+              label="Next media"
+              icon={ChevronRight}
+              iconClassName="size-4.5"
               onClick={() => scrollToIndex(activeIndex + 1)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-black/50 hover:bg-black/70 text-white grid place-items-center opacity-0 group-hover/media:opacity-100 transition-opacity"
-            >
-              <ChevronRight className="h-4.5 w-4.5" />
-            </button>
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 text-white hover:bg-black/70 hover:text-white opacity-0 group-hover/media:opacity-100 focus-visible:opacity-100 transition-opacity"
+            />
           )}
 
           <div className="absolute top-2 right-2 bg-black/50 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full">

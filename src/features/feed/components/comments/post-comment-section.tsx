@@ -2,7 +2,8 @@
 
 import { RefObject, useState } from "react";
 import { X } from "lucide-react";
-import { EmptyState } from "@/components/shared";
+import { EmptyState, IconButton } from "@/components/shared";
+import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useCurrentUser } from "@/features/auth/hooks/useAuth";
 import { useComments, useCreateComment, flattenCommentPages } from "../../hooks/useComments";
@@ -60,14 +61,14 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
           Most relevant
         </p>
         {onClose && (
-          <button
-            type="button"
+          <IconButton
+            label="Close comments"
+            icon={X}
+            iconClassName="size-3.5"
+            size="icon-xs"
             onClick={onClose}
-            aria-label="Close comments"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
+            className="text-muted-foreground hover:bg-transparent hover:text-foreground"
+          />
         )}
       </div>
 
@@ -91,14 +92,16 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
         )}
 
         {hasNextPage && (
-          <button
+          <Button
             type="button"
+            variant="link"
+            size="sm"
             onClick={() => fetchNextPage()}
             disabled={isFetchingNextPage}
-            className="mt-3 pb-4 text-[13px] font-medium text-vivid-blue hover:underline disabled:opacity-60"
+            className="mt-3 h-auto px-0 pb-4 text-[13px] font-medium"
           >
             {isFetchingNextPage ? "Loading…" : "View more comments"}
-          </button>
+          </Button>
         )}
       </div>
 

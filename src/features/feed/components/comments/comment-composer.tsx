@@ -2,7 +2,7 @@
 
 import { RefObject } from "react";
 import { Send } from "lucide-react";
-import { Spinner, UserAvatar } from "@/components/shared";
+import { UserAvatar } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn, getAvatarPalette, getInitials } from "@/lib/utils";
@@ -74,19 +74,17 @@ export function CommentComposer({
       <Button
         type="button"
         size="icon"
+        variant="brand"
+        loading={isSubmitting}
         onClick={onSubmit}
-        disabled={!value.trim() || isSubmitting}
+        disabled={!value.trim()}
         className={cn(
-          "shrink-0 rounded-[6px] bg-vivid-blue text-white hover:bg-vivid-blue-hover disabled:bg-muted disabled:text-muted-foreground",
-          compact ? "h-8 w-8" : "h-9 w-9"
+          "shrink-0 rounded-[6px] shadow-none disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100",
+          compact ? "size-8" : "size-9"
         )}
         aria-label="Send"
       >
-        {isSubmitting ? (
-          <Spinner size={compact ? "xs" : "sm"} />
-        ) : (
-          <Send className={compact ? "h-3 w-3" : "h-3.5 w-3.5"} />
-        )}
+        <Send className={compact ? "size-3" : "size-3.5"} />
       </Button>
     </div>
   );

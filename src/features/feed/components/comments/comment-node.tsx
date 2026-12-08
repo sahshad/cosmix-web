@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Heart, Pencil, Reply, Trash2 } from "lucide-react";
 import { ConfirmDialog, InlineEditField, OptionsMenu, UserAvatar } from "@/components/shared";
+import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { CommentResponse } from "../../types";
 import { cn, formatCount, formatRelativeTime, getAvatarPalette, getInitials } from "@/lib/utils";
@@ -141,35 +142,46 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
             {/* <span className="text-muted-foreground text-[11px]">
               {formatRelativeTime(comment.createdAt)}
             </span> */}
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
               onClick={() => toggleLike({ id: comment.id, isLiked: comment.isLiked })}
+              aria-label={comment.isLiked ? "Unlike comment" : "Like comment"}
+              aria-pressed={comment.isLiked}
               className={cn(
-                "flex items-center gap-1 text-[11.5px] font-medium transition-colors",
-                comment.isLiked ? "text-vivid-red" : "text-muted-foreground hover:text-foreground"
+                "h-auto gap-1 px-0 text-[11.5px] font-medium hover:bg-transparent transition-colors",
+                comment.isLiked ? "text-vivid-red hover:text-vivid-red" : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <Heart className={cn("h-3 w-3", comment.isLiked && "fill-current")} />
+              <Heart className={cn("size-3", comment.isLiked && "fill-current")} />
               {formatCount(comment.likesCount)}
-            </button>
+            </Button>
             {depth < 2 && (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="xs"
                 onClick={() => setReplyBoxOpen((v) => !v)}
-                className="text-[11.5px] font-medium text-muted-foreground hover:text-foreground transition-colors"
+                aria-label={replyBoxOpen ? "Cancel reply" : "Reply"}
+                aria-expanded={replyBoxOpen}
+                className="h-auto w-auto p-0 text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors"
               >
-                <Reply className="h-4 w-4"/>
-              </button>
+                <Reply className="size-4" />
+              </Button>
             )}
             {comment.repliesCount > 0 && (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="xs"
                 onClick={() => setRepliesOpen((v) => !v)}
-                className="text-[11.5px] font-medium text-muted-foreground hover:text-foreground transition-colors"
+                aria-expanded={repliesOpen}
+                className="h-auto px-0 text-[11.5px] font-medium text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors"
               >
                 {repliesOpen ? "Hide" : "View"} {formatCount(comment.repliesCount)}{" "}
                 {comment.repliesCount === 1 ? "reply" : "replies"}
-              </button>
+              </Button>
             )}
           </div>
 
