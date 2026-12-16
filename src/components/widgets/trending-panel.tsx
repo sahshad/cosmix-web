@@ -3,6 +3,7 @@
 import { MoreHorizontal, TrendingUp } from 'lucide-react';
 import { PanelCard } from '@/components/shared/panel-card';
 import { SectionHeader } from '@/components/shared/section-header';
+import { Button } from '@/components/ui/button';
 import { formatCount } from '@/lib/utils';
 
 export interface TrendItem {
@@ -33,9 +34,11 @@ export function TrendingPanel({
       <SectionHeader icon={TrendingUp} label={title} iconColor="#f8b301" />
       <div className="space-y-4">
         {trends.map((trend) => (
-          <button
+          <Button
             key={trend.tag}
-            className="w-full text-left p-4 rounded-3xl bg-secondary/20 hover:bg-secondary/60 transition-colors flex items-center justify-between group"
+            type="button"
+            variant="ghost"
+            className="flex h-auto w-full items-center justify-between whitespace-normal rounded-3xl bg-secondary/20 p-4 text-left transition-colors hover:bg-secondary/60 group"
           >
             <div className="flex items-center gap-4">
               <span className="font-bold text-muted-foreground/40 text-lg group-hover:text-foreground transition-colors">
@@ -51,9 +54,9 @@ export function TrendingPanel({
               </div>
             </div>
             <div className="h-8 w-8 rounded-full bg-background flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all shadow-sm translate-x-[-10px] group-hover:translate-x-0">
-              <MoreHorizontal className="h-4 w-4 text-foreground" />
+              <MoreHorizontal className="size-4 text-foreground" />
             </div>
-          </button>
+          </Button>
         ))}
       </div>
     </PanelCard>

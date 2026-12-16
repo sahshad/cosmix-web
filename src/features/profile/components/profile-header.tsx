@@ -11,7 +11,7 @@ import {
   MessageCircle,
   Pencil,
 } from 'lucide-react';
-import { Spinner, UserAvatar } from '@/components/shared';
+import { UserAvatar } from '@/components/shared';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import FollowButton from '@/components/shared/follow-button';
@@ -110,21 +110,20 @@ export function ProfileHeader({
               <Button
                 type="button"
                 size="sm"
+                variant="brand"
+                loading={createConversation.isPending}
+                loadingText="Message"
                 onClick={handleMessage}
-                disabled={createConversation.isPending}
-                className="h-8 rounded-full bg-vivid-blue px-4 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-md shadow-vivid-blue/20 transition-all hover:bg-vivid-blue/90 active:scale-95"
+                className="h-8 rounded-full px-4 text-[11px] font-extrabold uppercase tracking-wider"
               >
-                {createConversation.isPending ? (
-                  <Spinner size="sm" />
-                ) : (
-                  <MessageCircle className="h-3.5 w-3.5" />
-                )}
+                <MessageCircle className="size-3.5" />
                 Message
               </Button>
             )}
 
             {profile.isMe ? (
               <Button
+                type="button"
                 onClick={() => setEditOpen(true)}
                 className="h-10 rounded-full border border-border font-extrabold px-4 transition-all shadow-md active:scale-95 text-[11px] uppercase tracking-wider"
               >
@@ -193,22 +192,32 @@ export function ProfileHeader({
           </div>
 
           <div className="flex gap-8 pt-2">
-            <button className="flex items-center gap-1.5 group">
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              className="group h-auto gap-1.5 px-0 hover:bg-transparent"
+            >
               <span className="text-base font-bold text-foreground group-hover:underline">
                 {formatCount(profile.following)}
               </span>
               <span className="text-[12px] font-bold text-muted-foreground uppercase tracking-wider">
                 Following
               </span>
-            </button>
-            <button className="flex items-center gap-1.5 group">
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              className="group h-auto gap-1.5 px-0 hover:bg-transparent"
+            >
               <span className="text-base font-bold text-foreground group-hover:underline">
                 {formatCount(profile.followers)}
               </span>
               <span className="text-[12px] font-bold text-muted-foreground uppercase tracking-wider">
                 Followers
               </span>
-            </button>
+            </Button>
           </div>
         </div>
       </div>

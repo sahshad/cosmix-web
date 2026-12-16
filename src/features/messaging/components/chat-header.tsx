@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { BadgeCheck, ChevronLeft, UsersRound } from 'lucide-react';
-import { UserAvatar } from '@/components/shared';
+import { IconButton, UserAvatar } from '@/components/shared';
 import { cn } from '@/lib/utils';
 import {
   getConversationPartner,
@@ -36,14 +36,13 @@ export function ChatHeader({
 
   return (
     <header className="flex h-14 shrink-0 items-center gap-2.5 border-b border-border bg-background px-3 sm:h-16 sm:rounded-md sm:border sm:bg-card sm:px-4 sm:shadow-[0_12px_45px_rgb(0,0,0,0.04)]">
-      <button
-        type="button"
+      <IconButton
+        label="Back to conversations"
+        icon={ChevronLeft}
+        iconClassName="size-5"
         onClick={onBack}
-        aria-label="Back to conversations"
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:h-9 sm:w-9 lg:hidden"
-      >
-        <ChevronLeft className="h-5 w-5" />
-      </button>
+        className="h-8 w-8 text-muted-foreground hover:bg-secondary hover:text-foreground sm:h-9 sm:w-9 lg:hidden"
+      />
 
       <UserAvatar
         src={avatar.src}
@@ -85,14 +84,13 @@ export function ChatHeader({
             Group
           </span>
           {onOpenInfo && (
-            <button
-              type="button"
+            <IconButton
+              label="Group info"
+              icon={UsersRound}
+              iconClassName="size-4"
               onClick={onOpenInfo}
-              aria-label="Group info"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:h-9 sm:w-9"
-            >
-              <UsersRound className="h-4 w-4" />
-            </button>
+              className="h-8 w-8 text-muted-foreground hover:bg-secondary hover:text-foreground sm:h-9 sm:w-9"
+            />
           )}
         </>
       ) : (

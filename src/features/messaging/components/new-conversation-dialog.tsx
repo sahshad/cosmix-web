@@ -154,41 +154,42 @@ export function NewConversationDialog({
         </DialogHeader>
 
         <div className="flex gap-1 border-b border-border/70 p-2">
-          <button
+          <Button
             type="button"
+            size="sm"
+            variant={mode === 'direct' ? 'brand' : 'ghost'}
             onClick={() => setMode('direct')}
             className={cn(
-              'flex-1 rounded-lg px-3 py-2 text-[12px] font-bold transition-colors',
-              mode === 'direct'
-                ? 'bg-vivid-blue text-white shadow-sm'
-                : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+              'h-auto flex-1 rounded-lg px-3 py-2 text-[12px] font-bold shadow-none',
+              mode !== 'direct' && 'text-muted-foreground hover:bg-secondary hover:text-foreground'
             )}
           >
             Direct
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            size="sm"
+            variant={mode === 'group' ? 'brand' : 'ghost'}
             onClick={() => setMode('group')}
             className={cn(
-              'flex-1 rounded-lg px-3 py-2 text-[12px] font-bold transition-colors',
-              mode === 'group'
-                ? 'bg-vivid-blue text-white shadow-sm'
-                : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+              'h-auto flex-1 rounded-lg px-3 py-2 text-[12px] font-bold shadow-none',
+              mode !== 'group' && 'text-muted-foreground hover:bg-secondary hover:text-foreground'
             )}
           >
             Group
-          </button>
+          </Button>
         </div>
 
         {mode === 'group' && (
           <div className="space-y-3 border-b border-border/70 p-3">
             <div className="flex items-center gap-3">
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 onClick={() => groupAvatarInputRef.current?.click()}
                 disabled={groupAvatar.isUploading}
                 aria-label="Upload group avatar"
-                className="group relative shrink-0 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-vivid-blue/30 disabled:cursor-not-allowed"
+                className="group relative h-auto w-auto shrink-0 rounded-2xl p-0 hover:bg-transparent"
               >
                 <Avatar className="h-14 w-14 rounded-2xl">
                   <AvatarImage
@@ -197,17 +198,17 @@ export function NewConversationDialog({
                     className="object-cover"
                   />
                   <AvatarFallback className="rounded-2xl bg-vivid-blue/10 text-vivid-blue">
-                    <UsersRound className="h-5 w-5" />
+                    <UsersRound className="size-5" />
                   </AvatarFallback>
                 </Avatar>
                 <span className="absolute inset-0 flex items-center justify-center rounded-2xl bg-black/35 text-white opacity-0 transition-opacity group-hover:opacity-100">
                   {groupAvatar.isUploading ? (
                     <Spinner size="sm" />
                   ) : (
-                    <ImagePlus className="h-4 w-4" />
+                    <ImagePlus className="size-4" />
                   )}
                 </span>
-              </button>
+              </Button>
 
               <div className="min-w-0 flex-1">
                 <Input
@@ -263,13 +264,15 @@ export function NewConversationDialog({
           ) : isError ? (
             <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
               <p className="text-sm font-bold text-foreground">Could not load people</p>
-              <button
+              <Button
                 type="button"
+                variant="link"
+                size="sm"
                 onClick={() => refetch()}
-                className="text-xs font-semibold text-vivid-blue hover:underline"
+                className="h-auto px-0 text-xs font-semibold text-vivid-blue"
               >
                 Try again
-              </button>
+              </Button>
             </div>
           ) : following.length === 0 ? (
             <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
@@ -305,13 +308,17 @@ export function NewConversationDialog({
 
                 if (mode === 'group') {
                   return (
-                    <button
+                    <Button
                       key={user.id}
                       type="button"
+                      variant="ghost"
                       onClick={() => toggleSelected(user.id)}
+                      aria-pressed={isSelected}
                       className={cn(
-                        'flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors',
-                        isSelected ? 'bg-vivid-blue/6' : 'hover:bg-secondary'
+                        'flex h-auto w-full items-center justify-start gap-3 whitespace-normal rounded-xl px-2.5 py-2.5 text-left',
+                        isSelected
+                          ? 'bg-vivid-blue/6 hover:bg-vivid-blue/6'
+                          : 'hover:bg-secondary'
                       )}
                     >
                       <UserAvatar
@@ -329,7 +336,7 @@ export function NewConversationDialog({
                             {user.displayName}
                           </p>
                           {user.isVerified && (
-                            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-vivid-blue" />
+                            <BadgeCheck className="size-3.5 shrink-0 text-vivid-blue" />
                           )}
                         </div>
                         <p className="truncate text-[11.5px] font-medium text-muted-foreground">
@@ -345,22 +352,20 @@ export function NewConversationDialog({
                             : 'border-border bg-background text-transparent'
                         )}
                       >
-                        <Check className="h-3.5 w-3.5" />
+                        <Check className="size-3.5" />
                       </span>
-                    </button>
+                    </Button>
                   );
                 }
 
                 return (
-                  <button
+                  <Button
                     key={user.id}
                     type="button"
+                    variant="ghost"
                     onClick={() => handleStart(user.id)}
                     disabled={!!pendingId}
-                    className={cn(
-                      'flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors',
-                      'hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-60'
-                    )}
+                    className="flex h-auto w-full items-center justify-start gap-3 whitespace-normal rounded-xl px-2.5 py-2.5 text-left hover:bg-secondary"
                   >
                     <UserAvatar
                       src={user.avatarUrl}
@@ -377,7 +382,7 @@ export function NewConversationDialog({
                           {user.displayName}
                         </p>
                         {user.isVerified && (
-                          <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-vivid-blue" />
+                          <BadgeCheck className="size-3.5 shrink-0 text-vivid-blue" />
                         )}
                       </div>
                       <p className="truncate text-[11.5px] font-medium text-muted-foreground">
@@ -388,9 +393,9 @@ export function NewConversationDialog({
                     {isPending ? (
                       <Spinner size="sm" className="text-vivid-blue" />
                     ) : (
-                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
                     )}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -401,15 +406,14 @@ export function NewConversationDialog({
           <div className="border-t border-border/70 p-3">
             <Button
               type="button"
+              variant="brand"
+              loading={createGroup.isPending}
+              loadingText="Create group"
               onClick={handleCreateGroup}
               disabled={!canCreateGroup}
-              className="w-full rounded-xl bg-vivid-blue text-white shadow-md shadow-vivid-blue/20 hover:bg-vivid-blue/90"
+              className="w-full rounded-xl"
             >
-              {createGroup.isPending ? (
-                <Spinner size="sm" />
-              ) : (
-                <UsersRound className="h-4 w-4" />
-              )}
+              <UsersRound className="size-4" />
               Create group
             </Button>
           </div>

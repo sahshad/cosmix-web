@@ -24,6 +24,7 @@ export function DiscoverCreators() {
                             name={creator.name}
                             handle={creator.handle}
                             avatarSeed={creator.avatar}
+                            href={`/profile/${creator.handle}`}
                             variant="card"
                             ringColor="#11a657"
                         />

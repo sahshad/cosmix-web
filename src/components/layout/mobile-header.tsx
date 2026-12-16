@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { NotificationBell } from '@/components/shared';
+import { NotificationBell, IconButton } from '@/components/shared';
 
 export function MobileHeader() {
   const [isVisible, setIsVisible] = useState(true);
@@ -43,9 +43,12 @@ export function MobileHeader() {
       </div>
 
       <div className="flex items-center gap-3">
-        <button className="h-9 w-9 flex items-center justify-center rounded-full hover:bg-secondary transition-colors">
-          <Search className="h-5 w-5 text-muted-foreground" />
-        </button>
+        <IconButton
+          label="Search"
+          icon={Search}
+          iconClassName="size-5"
+          className="h-9 w-9 text-muted-foreground hover:bg-secondary"
+        />
         <NotificationBell width="mobile" />
       </div>
     </header>

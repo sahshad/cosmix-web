@@ -74,12 +74,14 @@ function ConversationRowItem({
   );
 
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
       onClick={() => onSelect(conversation)}
+      aria-current={isSelected ? 'true' : undefined}
       className={cn(
-        'relative flex w-full items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors sm:rounded-2xl sm:px-3 sm:py-3',
-        isSelected ? 'bg-vivid-blue/6' : 'hover:bg-secondary/60'
+        'relative flex h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-xl px-2.5 py-2.5 text-left transition-colors sm:rounded-2xl sm:px-3 sm:py-3',
+        isSelected ? 'bg-vivid-blue/6 hover:bg-vivid-blue/6' : 'hover:bg-secondary/60'
       )}
     >
       {isSelected && (
@@ -130,13 +132,13 @@ function ConversationRowItem({
             {preview}
           </p>
           {unread && (
-            <span className="flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-vivid-blue px-1.5 text-[10px] font-bold text-white">
+            <span className="flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-full bg-vivid-blue px-1.5 text-[10px] font-bold text-white">
               {formatCount(conversation.unreadCount, { max: 99 })}
             </span>
           )}
         </div>
       </div>
-    </button>
+    </Button>
   );
 }
 

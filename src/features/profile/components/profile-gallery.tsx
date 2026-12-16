@@ -4,6 +4,7 @@ import { ImageIcon, Images, Video } from 'lucide-react';
 import Image from 'next/image';
 import { PanelCard } from '@/components/shared/panel-card';
 import { SectionHeader } from '@/components/shared/section-header';
+import { Button } from '@/components/ui/button';
 
 interface MediaPost {
   id: number | string;
@@ -30,18 +31,13 @@ export function ProfileGallery({ posts, onSelectPost }: ProfileGalleryProps) {
           const item = post.media![0];
           const isVideo = item.type === 'video';
           return (
-            <div
+            <Button
               key={post.id}
-              role="button"
-              tabIndex={0}
+              type="button"
+              variant="ghost"
               onClick={() => onSelectPost?.(post.id)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onSelectPost?.(post.id);
-                }
-              }}
-              className="aspect-square rounded-xl overflow-hidden group border border-border/20 shadow-sm relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vivid-blue"
+              aria-label="Open post"
+              className="group relative aspect-square h-auto w-full overflow-hidden rounded-xl border border-border/20 p-0 shadow-sm hover:bg-transparent"
             >
               {isVideo ? (
                 <video
@@ -62,13 +58,13 @@ export function ProfileGallery({ posts, onSelectPost }: ProfileGalleryProps) {
               )}
               <div className="absolute top-1.5 left-1.5 h-5 w-5 rounded-full bg-black/50 text-white grid place-items-center">
                 {isVideo ? (
-                  <Video className="h-2.75 w-2.75" />
+                  <Video className="size-2.75" />
                 ) : (
-                  <ImageIcon className="h-2.75 w-2.75" />
+                  <ImageIcon className="size-2.75" />
                 )}
               </div>
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
-            </div>
+            </Button>
           );
         })}
         {/* Fill remaining slots to complete grid */}

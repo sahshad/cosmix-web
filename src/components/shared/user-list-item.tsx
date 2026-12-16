@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn, dicebearUrl } from "@/lib/utils";
 import { UserAvatar } from "./user-avatar";
 import FollowButton from "./follow-button";
@@ -6,6 +7,7 @@ interface UserListItemProps {
   name: string;
   handle: string;
   avatarSeed: string;
+  href?: string;
   variant?: "compact" | "card";
   ringColor?: string;
   className?: string;
@@ -25,31 +27,44 @@ export function UserListItem({
   name,
   handle,
   avatarSeed,
+  href,
   variant = "compact",
   ringColor = "var(--brand-primary)",
   className,
 }: UserListItemProps) {
   const s = VARIANT_STYLES[variant];
 
+  const identity = (
+    <>
+      <UserAvatar
+        src={dicebearUrl(avatarSeed)}
+        alt={name}
+        fallback={name[0]}
+        size={s.avatarSize}
+        ringOnHover
+        ringColor={ringColor}
+        className="shadow-sm shrink-0"
+      />
+      <div className="min-w-0 pr-2">
+        <p className={cn("font-bold text-foreground group-hover:underline truncate", s.name)}>
+          {name}
+        </p>
+        <p className={cn("font-medium text-muted-foreground truncate", s.handle)}>@{handle}</p>
+      </div>
+    </>
+  );
+
   return (
     <div className={cn("flex items-center justify-between group", className)}>
-      <div className={cn("flex items-center flex-1 min-w-0 cursor-pointer", s.gap)}>
-        <UserAvatar
-          src={dicebearUrl(avatarSeed)}
-          alt={name}
-          fallback={name[0]}
-          size={s.avatarSize}
-          ringOnHover
-          ringColor={ringColor}
-          className="shadow-sm shrink-0"
-        />
-        <div className="min-w-0 pr-2">
-          <p className={cn("font-bold text-foreground group-hover:underline truncate", s.name)}>
-            {name}
-          </p>
-          <p className={cn("font-medium text-muted-foreground truncate", s.handle)}>@{handle}</p>
+      {href ? (
+        <Link href={href} className={cn("flex items-center flex-1 min-w-0", s.gap)}>
+          {identity}
+        </Link>
+      ) : (
+        <div className={cn("flex items-center flex-1 min-w-0", s.gap)}>
+          {identity}
         </div>
-      </div>
+      )}
       <FollowButton />
     </div>
   );

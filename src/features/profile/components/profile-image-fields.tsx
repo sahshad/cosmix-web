@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import Image from 'next/image';
 import { Camera } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { Spinner, UserAvatar } from '@/components/shared';
 
 interface ProfileImageFieldsProps {
@@ -38,12 +39,13 @@ export function ProfileImageFields({
 
   return (
     <div className="-mx-6 -mt-1">
-      <button
+      <Button
         type="button"
+        variant="ghost"
         onClick={() => coverInputRef.current?.click()}
         disabled={isUploadingCover}
-        className="relative block w-full h-32 sm:h-36 bg-secondary overflow-hidden group"
         aria-label="Change cover image"
+        className="relative group block h-32 w-full overflow-hidden rounded-none bg-secondary p-0 hover:bg-transparent sm:h-36"
       >
         {coverImageUrl ? (
           <Image
@@ -60,25 +62,26 @@ export function ProfileImageFields({
           {isUploadingCover ? (
             <Spinner size="lg" className="text-white" />
           ) : (
-            <Camera className="h-5 w-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+            <Camera className="size-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
           )}
         </div>
-        <input
-          ref={coverInputRef}
-          type="file"
-          accept="image/*"
-          className="hidden"
-          onChange={(e) => handleFileInput(e, onCoverFileChange)}
-        />
-      </button>
+      </Button>
+      <input
+        ref={coverInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={(e) => handleFileInput(e, onCoverFileChange)}
+      />
 
       <div className="px-6 -mt-9 relative z-10 flex items-end gap-4">
-        <button
+        <Button
           type="button"
+          variant="ghost"
           onClick={() => avatarInputRef.current?.click()}
           disabled={isUploadingAvatar}
-          className="relative group shrink-0 rounded-2xl focus:outline-none"
           aria-label="Change avatar"
+          className="relative group h-auto w-auto shrink-0 rounded-2xl p-0 hover:bg-transparent"
         >
           <UserAvatar
             src={avatarUrl}
@@ -92,17 +95,17 @@ export function ProfileImageFields({
             {isUploadingAvatar ? (
               <Spinner size="lg" className="text-white" />
             ) : (
-              <Camera className="h-5 w-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+              <Camera className="size-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
             )}
           </div>
-          <input
-            ref={avatarInputRef}
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={(e) => handleFileInput(e, onAvatarFileChange)}
-          />
-        </button>
+        </Button>
+        <input
+          ref={avatarInputRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={(e) => handleFileInput(e, onAvatarFileChange)}
+        />
         <p className="text-[12px] text-muted-foreground pb-1.5">
           Click the cover or avatar to upload a new photo.
         </p>

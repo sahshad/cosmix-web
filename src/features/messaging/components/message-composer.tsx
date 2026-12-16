@@ -2,7 +2,6 @@
 
 import { FormEvent, useRef, useState } from 'react';
 import { Send } from 'lucide-react';
-import { Spinner } from '@/components/shared';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { ComposerCharCount } from '@/features/feed/components/composer-char-count';
@@ -68,11 +67,13 @@ export function MessageComposer({ onSend, isSending }: MessageComposerProps) {
         <Button
           type="submit"
           size="icon"
-          disabled={!content.trim() || isSending}
+          variant="brand"
+          loading={isSending}
+          disabled={!content.trim()}
           aria-label="Send message"
-          className="h-9 w-9 shrink-0 rounded-full bg-vivid-blue text-white shadow-md shadow-vivid-blue/20 transition-transform hover:scale-105 hover:bg-vivid-blue/90 disabled:opacity-40 disabled:hover:scale-100 sm:h-10 sm:w-10"
+          className="h-9 w-9 shrink-0 rounded-full shadow-none disabled:opacity-40 sm:h-10 sm:w-10"
         >
-          {isSending ? <Spinner size="md" /> : <Send className="h-4 w-4" />}
+          <Send className="size-4" />
         </Button>
       </form>
 

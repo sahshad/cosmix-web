@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { useEffect, useState } from 'react';
 
 interface FollowButtonProps {
@@ -31,26 +32,17 @@ export default function FollowButton({
 
   return (
     <Button
+      type="button"
       size="sm"
+      variant={isFollowing ? 'secondary' : 'brand'}
+      aria-pressed={isFollowing}
       onClick={handleClick}
       disabled={disabled}
-      className={`
-        h-8
-        rounded-full
-        font-extrabold
-        px-4
-        transition-all
-        shadow-md
-        text-[11px]
-        uppercase
-        tracking-wider
-        ${
-          isFollowing
-            ? 'bg-secondary text-foreground hover:bg-secondary/80 border border-border'
-            : 'bg-[#8b5cf6] text-background hover:bg-[#8b5cf6]/80 hover:text-white'
-        }
-        ${className ?? ''}
-      `}
+      className={cn(
+        "h-8 rounded-full px-4 text-[11px] font-extrabold uppercase tracking-wider shadow-md transition-all",
+        isFollowing && "border border-border",
+        className
+      )}
     >
       {isFollowing ? 'Following' : 'Follow'}
     </Button>

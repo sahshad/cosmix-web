@@ -58,31 +58,40 @@ export function InlineEditField({
           <Button
             type="button"
             size="sm"
+            variant="brand"
             onClick={onSave}
             disabled={isSaving || !value.trim()}
-            className="bg-vivid-blue hover:bg-vivid-blue-hover text-white"
+            loading={isSaving}
+            loadingText="Saving..."
+            className="shadow-none"
           >
-            {isSaving ? "Saving..." : "Save"}
+            Save
           </Button>
         </div>
       ) : (
         <div className="flex items-center justify-end gap-3 mt-2">
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="xs"
             onClick={onCancel}
             disabled={isSaving}
-            className="text-[11.5px] font-semibold text-muted-foreground hover:text-foreground transition-colors"
+            className="h-auto px-0 text-[11.5px] font-semibold text-muted-foreground hover:bg-transparent hover:text-foreground"
           >
             Cancel
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="ghost"
+            size="xs"
             onClick={onSave}
             disabled={isSaving || !value.trim()}
-            className="text-[11.5px] font-semibold hover:text-vivid-blue disabled:opacity-50"
+            loading={isSaving}
+            loadingText="Save"
+            className="h-auto px-0 text-[11.5px] font-semibold hover:bg-transparent hover:text-vivid-blue"
           >
             Save
-          </button>
+          </Button>
         </div>
       )}
     </div>

@@ -178,10 +178,13 @@ export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps
             <Button
               type="submit"
               size="sm"
-              className="h-9 rounded-xl bg-vivid-blue hover:bg-vivid-blue-hover text-white font-bold shadow-lg shadow-vivid-blue/20"
-              disabled={form.isSaving || form.isUploadingAvatar || form.isUploadingCover}
+              variant="brand"
+              loading={form.isSaving}
+              loadingText="Saving..."
+              className="h-9 rounded-xl font-bold"
+              disabled={form.isUploadingAvatar || form.isUploadingCover}
             >
-              {form.isSaving ? 'Saving...' : 'Save changes'}
+              Save changes
             </Button>
           </DialogFooter>
         </form>

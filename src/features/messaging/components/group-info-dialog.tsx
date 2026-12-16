@@ -12,7 +12,7 @@ import {
   UsersRound,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { ConfirmDialog, Spinner, UserAvatar } from '@/components/shared';
+import { ConfirmDialog, IconButton, Spinner, UserAvatar } from '@/components/shared';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -100,6 +100,10 @@ export function GroupInfoDialog({
     hasChanges &&
     !avatarUpload.isUploading &&
     !updateGroup.isPending;
+
+  const addMembersLabel = `Add ${selectedIds.length > 0 ? selectedIds.length : ''} ${
+    selectedIds.length === 1 ? 'member' : 'members'
+  }`.replace(/\s+/g, ' ');
 
   const availableFollowing = useMemo(() => {
     const term = addQuery.trim().toLowerCase();
@@ -233,13 +237,14 @@ export function GroupInfoDialog({
           <div className="min-h-0 flex-1 overflow-y-auto" style={{ maxHeight: '70dvh' }}>
             <div className="space-y-4 border-b border-border/70 p-4">
               <div className="flex items-start gap-3">
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
                   onClick={() => avatarInputRef.current?.click()}
                   disabled={!canManage || avatarUpload.isUploading}
                   aria-label={canManage ? 'Change group avatar' : 'Group avatar'}
                   className={cn(
-                    'group relative shrink-0 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-vivid-blue/30',
+                    'group relative h-auto w-auto shrink-0 rounded-2xl p-0 hover:bg-transparent',
                     !canManage && 'cursor-default'
                   )}
                 >
@@ -264,11 +269,11 @@ export function GroupInfoDialog({
                       {avatarUpload.isUploading ? (
                         <Spinner size="sm" />
                       ) : (
-                        <Camera className="h-4 w-4" />
+                        <Camera className="size-4" />
                       )}
                     </span>
                   )}
-                </button>
+                </Button>
 
                 <div className="min-w-0 flex-1">
                   {canManage ? (
@@ -307,15 +312,14 @@ export function GroupInfoDialog({
                   <Button
                     type="button"
                     size="sm"
+                    variant="brand"
+                    loading={updateGroup.isPending}
+                    loadingText="Save changes"
                     onClick={handleSave}
                     disabled={!canSave}
-                    className="rounded-lg bg-vivid-blue text-white hover:bg-vivid-blue/90"
+                    className="rounded-lg"
                   >
-                    {updateGroup.isPending ? (
-                      <Spinner size="sm" />
-                    ) : (
-                      <Check className="h-3.5 w-3.5" />
-                    )}
+                    <Check className="size-3.5" />
                     Save changes
                   </Button>
                 </div>
@@ -367,13 +371,17 @@ export function GroupInfoDialog({
                         );
 
                         return (
-                          <button
+                          <Button
                             key={user.id}
                             type="button"
+                            variant="ghost"
                             onClick={() => toggleSelected(user.id)}
+                            aria-pressed={isSelected}
                             className={cn(
-                              'flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors',
-                              isSelected ? 'bg-vivid-blue/6' : 'hover:bg-secondary'
+                              'flex h-auto w-full items-center justify-start gap-2.5 whitespace-normal rounded-lg px-2 py-2 text-left',
+                              isSelected
+                                ? 'bg-vivid-blue/6 hover:bg-vivid-blue/6'
+                                : 'hover:bg-secondary'
                             )}
                           >
                             <UserAvatar
@@ -404,9 +412,9 @@ export function GroupInfoDialog({
                                   : 'border-border bg-background text-transparent'
                               )}
                             >
-                              <Check className="h-3 w-3" />
+                              <Check className="size-3" />
                             </span>
-                          </button>
+                          </Button>
                         );
                       })
                     )}
@@ -415,17 +423,15 @@ export function GroupInfoDialog({
                   <Button
                     type="button"
                     size="sm"
+                    variant="brand"
+                    loading={addParticipants.isPending}
+                    loadingText={addMembersLabel}
                     onClick={handleAddMembers}
-                    disabled={selectedIds.length === 0 || addParticipants.isPending}
-                    className="mt-2 w-full rounded-lg bg-vivid-blue text-white hover:bg-vivid-blue/90"
+                    disabled={selectedIds.length === 0}
+                    className="mt-2 w-full rounded-lg"
                   >
-                    {addParticipants.isPending ? (
-                      <Spinner size="sm" />
-                    ) : (
-                      <UserPlus className="h-3.5 w-3.5" />
-                    )}
-                    Add {selectedIds.length > 0 ? selectedIds.length : ''}{' '}
-                    {selectedIds.length === 1 ? 'member' : 'members'}
+                    <UserPlus className="size-3.5" />
+                    {addMembersLabel}
                   </Button>
                 </div>
               )}
@@ -478,14 +484,14 @@ export function GroupInfoDialog({
                       </div>
 
                       {canRemove && (
-                        <button
-                          type="button"
+                        <IconButton
+                          label={`Remove ${participant.displayName}`}
+                          icon={UserMinus}
+                          iconClassName="size-3.5"
+                          size="icon-xs"
                           onClick={() => setMemberToRemove(participant)}
-                          aria-label={`Remove ${participant.displayName}`}
-                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-vivid-red/10 hover:text-vivid-red"
-                        >
-                          <UserMinus className="h-3.5 w-3.5" />
-                        </button>
+                          className="h-7 w-7 text-muted-foreground hover:bg-vivid-red/10 hover:text-vivid-red"
+                        />
                       )}
                     </div>
                   );

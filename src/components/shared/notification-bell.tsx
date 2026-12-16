@@ -3,6 +3,7 @@
 import { Bell } from "lucide-react";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { NotificationDialog } from "./notification-dialog";
+import { Button } from "@/components/ui/button";
 import { cn, formatCount, formatRelativeTime } from "@/lib/utils";
 import { useInfiniteNotifications, useMarkAllAsRead, useUnreadCount, flattenNotificationPages } from "@/features/notifications/hooks/useNotifications";
 import { Notification } from "@/types";
@@ -20,7 +21,7 @@ function NotificationItem({ notification }: NotificationItemProps) {
   return (
     <div
       className={cn(
-        "flex items-start gap-3 p-3 rounded-lg hover:bg-secondary transition-colors cursor-pointer relative",
+        "flex items-start gap-3 p-3 rounded-lg hover:bg-secondary transition-colors relative",
         !notification.isRead && "bg-muted/50"
       )}
     >
@@ -137,24 +138,26 @@ export function NotificationBell({
 
   return (
     <div className="relative" ref={dialogRef}>
-      <button
+      <Button
         ref={buttonRef}
         type="button"
+        variant="ghost"
+        size="icon"
         onClick={handleClick}
         className={cn(
-          "h-9 w-9 flex items-center justify-center rounded-full hover:bg-secondary transition-colors relative",
+          "relative h-9 w-9 rounded-full hover:bg-secondary",
           className
         )}
         aria-label="Notifications"
         aria-expanded={isOpen}
       >
-        <Bell className="h-5 w-5 text-muted-foreground" />
+        <Bell className="size-5 text-muted-foreground" />
         {liveUnreadCount > 0 && (
           <span className="absolute top-0 right-0 text-[10px] rounded-full min-w-4 h-4 px-1 flex items-center justify-center bg-red-600 text-white tabular-nums">
             {formatCount(liveUnreadCount, { max: 99 })}
           </span>
         )}
-      </button>
+      </Button>
 
       <NotificationDialog
         open={isOpen}

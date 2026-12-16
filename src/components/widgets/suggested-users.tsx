@@ -38,6 +38,7 @@ export function SuggestedUsers({
             name={user.name}
             handle={user.handle}
             avatarSeed={user.avatar}
+            href={`/profile/${user.handle}`}
             variant="compact"
             ringColor={iconColor}
           />
