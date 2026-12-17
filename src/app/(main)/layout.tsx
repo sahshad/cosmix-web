@@ -11,10 +11,18 @@ import { getLocaleDirection, isAppLocale } from "@/i18n/config"
 import { setLocaleAction } from "@/actions/locale"
 import { useRouter } from "@/i18n/navigation"
 import { useLocale } from "next-intl"
+import { toast } from "sonner"
 import { useEffect, useRef } from "react"
+import type { RealtimeNotification } from "@/features/realtime/types"
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
-  useRealtimeEvents()
+  useRealtimeEvents({
+    onNotification: (notification: RealtimeNotification) => {
+      toast(notification.title, {
+        description: notification.body || undefined,
+      })
+    },
+  })
 
   const { isLoading, data: user } = useCurrentUser()
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)

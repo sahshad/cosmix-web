@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { ImageIcon, Code2, Smile, Maximize2 } from "lucide-react";
 import { UserAvatar } from "@/components/shared";
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,11 @@ export function CreatePost() {
   const { data: user } = useCurrentUser();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const draft = useCreatePostDraft();
+  const draft = useCreatePostDraft({
+    onMediaError: (message) => toast.error(message),
+    onError: () => toast.error(t("toasts.postCreateFailed")),
+    onCreated: () => toast.success(t("toasts.postCreated")),
+  });
 
   useAutoGrowTextarea(textareaRef, draft.content);
 

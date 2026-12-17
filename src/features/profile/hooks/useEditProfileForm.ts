@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import {
   uploadToCloudinary,
   deleteFromCloudinary,
@@ -17,9 +16,17 @@ interface UseEditProfileFormArgs {
   open: boolean;
   user: User | undefined;
   onSaved: () => void;
+  onUploadError?: (message?: string) => void;
+  onSaveError?: (message: string) => void;
 }
 
-export function useEditProfileForm({ open, user, onSaved }: UseEditProfileFormArgs) {
+export function useEditProfileForm({
+  open,
+  user,
+  onSaved,
+  onUploadError,
+  onSaveError,
+}: UseEditProfileFormArgs) {
   const updateProfileMutation = useUpdateProfile();
 
   const [displayName, setDisplayName] = useState('');
@@ -92,7 +99,7 @@ export function useEditProfileForm({ open, user, onSaved }: UseEditProfileFormAr
       const res = await uploadToCloudinary(formData);
 
       if (!res.success) {
-        toast.error(res.error || 'Failed to upload image');
+        onUploadError?.(res.error);
         return;
       }
 
@@ -105,7 +112,7 @@ export function useEditProfileForm({ open, user, onSaved }: UseEditProfileFormAr
       setUrl(res.data.url);
       pendingRef.current = res.data.publicId;
     } catch {
-      toast.error('Failed to upload image');
+      onUploadError?.();
     } finally {
       setUploading(false);
     }
@@ -152,12 +159,11 @@ export function useEditProfileForm({ open, user, onSaved }: UseEditProfileFormAr
             deleteFromCloudinaryByUrl(previousCoverUrl).catch(() => {});
           }
 
-          toast.success('Profile updated');
           onSaved();
         },
         onError: (error: unknown) => {
           const apiError = extractApiError(error);
-          toast.error(apiError.message);
+          onSaveError?.(apiError.message);
         },
       }
     );

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { isAxiosError } from 'axios';
 import { ProfileHeader, ProfileData, ProfileTabs, ProfileGallery } from '@/features/profile/components';
 import { TrendingPanel } from '@/components/widgets/trending-panel';
@@ -16,6 +17,7 @@ import { EmptyState } from '@/components/shared';
 
 export default function UserProfilePage() {
   const t = useTranslations('profile');
+  const feedT = useTranslations('feed');
   const { username } = useParams<{ username: string }>();
   const { data: currentUser } = useCurrentUser();
   const {
@@ -67,12 +69,18 @@ export default function UserProfilePage() {
     : null;
 
   const handleLike = (postId: number | string, isLiked: boolean) => {
-    toggleLike({ id: postId, isLiked });
+    toggleLike(
+      { id: postId, isLiked },
+      { onError: () => toast.error(feedT('toasts.postLikeFailed')) }
+    );
   };
 
   const handleToggleFollow = () => {
     if (!user) return;
-    toggleFollow({ userId: user.id, isFollowing });
+    toggleFollow(
+      { userId: user.id, isFollowing },
+      { onError: () => toast.error(t('toasts.followError')) }
+    );
   };
 
   if (notFound) {

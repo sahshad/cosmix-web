@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { WelcomeCard } from '@/components/widgets/welcome-card';
 import { RightSidebar } from '@/components/widgets/right-sidebar';
 import { CreatePost } from '@/features/feed/components/create-post';
@@ -33,7 +34,10 @@ export default function DashboardPage() {
 
   const posts = flattenFeedPages(data);
   const handleLike = (postId: number | string, isLiked: boolean) => {
-    toggleLike({ id: postId, isLiked });
+    toggleLike(
+      { id: postId, isLiked },
+      { onError: () => toast.error(t('toasts.postLikeFailed')) }
+    );
   };
 
   return (

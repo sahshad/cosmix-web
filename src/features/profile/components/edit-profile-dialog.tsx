@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { MapPin, Link as LinkIcon, X } from 'lucide-react';
 import { useCurrentUser } from '@/features/auth/hooks/useAuth';
 import { useEditProfileForm } from '../hooks/useEditProfileForm';
@@ -28,7 +29,16 @@ const BIO_MAX_LENGTH = 500;
 export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps) {
   const t = useTranslations('profile');
   const { data: user } = useCurrentUser();
-  const form = useEditProfileForm({ open, user, onSaved: () => onOpenChange(false) });
+  const form = useEditProfileForm({
+    open,
+    user,
+    onSaved: () => {
+      toast.success(t('toasts.profileUpdated'));
+      onOpenChange(false);
+    },
+    onUploadError: (message) => toast.error(message || t('toasts.uploadFailed')),
+    onSaveError: (message) => toast.error(message),
+  });
 
   const handleOpenChange = (next: boolean) => {
     if (!next) form.discardPendingUploads();

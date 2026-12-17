@@ -1,7 +1,6 @@
 import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { postService } from '../api/post.service';
 import { MediaItem, PostResponse as PostData, GetPostsResponse } from '../types';
-import { toast } from 'sonner';
 import { omitUndefined } from '@/lib/utils';
 import { applyOptimisticUpdate, createInfiniteQueryOptions, flattenInfinitePages, updateCachedItems } from '@/lib/infinite-query';
 
@@ -89,11 +88,7 @@ export const useCreatePost = () => {
             return response.post as PostData;
         },
         onSuccess: () => {
-            toast.success("Post created successfully!");
             queryClient.invalidateQueries({ queryKey: ['feed'] });
-        },
-        onError: () => {
-            toast.error("Failed to create post");
         }
     });
 };
@@ -127,7 +122,6 @@ export const useLikePost = () => {
         },
         onError: (_error, _variables, context) => {
             context?.restore?.();
-            toast.error("Failed to like post");
         }
     });
 };
@@ -143,7 +137,6 @@ export const useUpdatePost = () => {
             return { id, content, post: response?.post };
         },
         onSuccess: ({ id, content, post }) => {
-            toast.success("Post updated");
             patchPostInLists(queryClient, id, (existing) => ({
                 ...existing,
                 ...omitUndefined(post),
@@ -152,9 +145,6 @@ export const useUpdatePost = () => {
                 media: post?.media ?? existing.media,
                 updatedAt: post?.updatedAt !== undefined ? post.updatedAt : existing.updatedAt,
             }));
-        },
-        onError: () => {
-            toast.error("Failed to update post");
         }
     });
 };
@@ -168,14 +158,10 @@ export const useDeletePost = () => {
             return { id };
         },
         onSuccess: ({ id }) => {
-            toast.success("Post deleted");
             patchPostInLists(queryClient, id, () => null);
             POST_LIST_KEYS.forEach((queryKey) => {
                 queryClient.invalidateQueries({ queryKey });
             });
-        },
-        onError: () => {
-            toast.error("Failed to delete post");
         }
     });
 };

@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import {
   ExploreSearch,
   TrendingTopics,
@@ -13,12 +15,16 @@ import { cn } from "@/lib/utils";
 import { useSidebar } from "@/components/ui/sidebar";
 
 export default function ExplorePage() {
+  const t = useTranslations('feed');
   const { data: posts = [], isLoading } = useFeed(1, 20);
   const { mutate: toggleLike } = useLikePost();
   const { state: sidebarState } = useSidebar()
 
   const handleLike = (postId: number | string, isLiked: boolean) => {
-    toggleLike({ id: postId, isLiked });
+    toggleLike(
+      { id: postId, isLiked },
+      { onError: () => toast.error(t('toasts.postLikeFailed')) }
+    );
   };
 
   return (

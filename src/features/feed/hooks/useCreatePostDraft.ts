@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { MediaItem } from "../types";
 import { useCreatePost } from "./useFeed";
 import { isVideoFile, pickMediaFiles, uploadMediaFiles } from "../lib/media";
@@ -10,8 +10,19 @@ interface DraftMedia {
   isVideo: boolean;
 }
 
+interface UseCreatePostDraftOptions {
+  onMediaError?: (message: string) => void;
+  onError?: () => void;
+  onCreated?: () => void;
+}
+
 /** Standalone "type and post" draft state for the compact inline composer. */
-export function useCreatePostDraft() {
+export function useCreatePostDraft({
+  onMediaError,
+  onError,
+  onCreated,
+}: UseCreatePostDraftOptions = {}) {
+  const t = useTranslations("feed");
   const [content, setContent] = useState("");
   const [media, setMedia] = useState<DraftMedia[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -19,8 +30,8 @@ export function useCreatePostDraft() {
 
   const handleFilesSelect = (files: File[]) => {
     if (files.length === 0) return;
-    const { valid, errors } = pickMediaFiles(files, media.length);
-    errors.forEach((message) => toast.error(message));
+    const { valid, errors } = pickMediaFiles(files, media.length, t);
+    errors.forEach((message) => onMediaError?.(message));
     if (valid.length === 0) return;
     setMedia((prev) => [
       ...prev,
@@ -46,18 +57,27 @@ export function useCreatePostDraft() {
     try {
       let mediaItems: MediaItem[] = [];
       if (media.length > 0) {
-        const uploadRes = await uploadMediaFiles(media.map((m) => m.file));
+        const uploadRes = await uploadMediaFiles(media.map((m) => m.file), t);
         if (!uploadRes.success) {
-          toast.error(uploadRes.error);
+          onMediaError?.(uploadRes.error);
           return;
         }
         mediaItems = uploadRes.items;
       }
 
-      createPost({ content, media: mediaItems }, { onSuccess: reset });
+      createPost(
+        { content, media: mediaItems },
+        {
+          onSuccess: () => {
+            reset();
+            onCreated?.();
+          },
+          onError: () => onError?.(),
+        }
+      );
     } catch (error) {
       console.error(error);
-      toast.error("Failed to create post");
+      onError?.();
     } finally {
       setIsSubmitting(false);
     }

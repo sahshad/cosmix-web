@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { ProfileHeader, ProfileData, ProfileTabs, ProfileGallery } from '@/features/profile/components';
 import { TrendingPanel } from '@/components/widgets/trending-panel';
 import { SuggestedUsers } from '@/components/widgets/suggested-users';
@@ -13,6 +14,7 @@ import { useSidebar } from '@/components/ui/sidebar';
 
 export default function ProfilePage() {
   const t = useTranslations('profile');
+  const feedT = useTranslations('feed');
   const { data: user, isLoading: isUserLoading } = useCurrentUser();
   const { data: posts = [], isLoading: isPostsLoading } = useUserPosts(user?.id);
   const { mutate: toggleLike } = useLikePost();
@@ -41,7 +43,10 @@ export default function ProfilePage() {
   const handleLike = (postId: number | string) => {
     const post = posts.find((p) => p.id === postId);
     if (!post) return;
-    toggleLike({ id: postId, isLiked: post.isLiked });
+    toggleLike(
+      { id: postId, isLiked: post.isLiked },
+      { onError: () => toast.error(feedT('toasts.postLikeFailed')) }
+    );
   };
 
   return (

@@ -78,7 +78,9 @@ export function GroupInfoDialog({
   const [memberToRemove, setMemberToRemove] = useState<MessagingUser | null>(null);
   const [leaveOpen, setLeaveOpen] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement>(null);
-  const avatarUpload = useAvatarUpload();
+  const avatarUpload = useAvatarUpload({
+    onError: (message) => toast.error(message || t('toasts.uploadFailed')),
+  });
 
   const { data: following = [] } = useFollowing(open ? currentUserId : undefined);
   const updateGroup = useUpdateGroupConversation(conversation?.id);
@@ -174,6 +176,7 @@ export function GroupInfoDialog({
           onUpdated(updated);
           toast.success(t('toasts.groupUpdated'));
         },
+        onError: () => toast.error(t('toasts.updateGroupFailed')),
       }
     );
   };
@@ -197,6 +200,7 @@ export function GroupInfoDialog({
         setAddOpen(false);
         toast.success(t('toasts.membersAdded'));
       },
+      onError: () => toast.error(t('toasts.addMembersFailed')),
     });
   };
 
@@ -214,6 +218,7 @@ export function GroupInfoDialog({
         toast.success(t('toasts.memberRemoved'));
         setMemberToRemove(null);
       },
+      onError: () => toast.error(t('toasts.removeMemberFailed')),
     });
   };
 
@@ -225,6 +230,7 @@ export function GroupInfoDialog({
         onOpenChange(false);
         toast.success(t('toasts.leftGroup'));
       },
+      onError: () => toast.error(t('toasts.leaveGroupFailed')),
     });
   };
 

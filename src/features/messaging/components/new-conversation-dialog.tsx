@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { Link } from '@/i18n/navigation';
 import {
   BadgeCheck,
@@ -53,7 +54,9 @@ export function NewConversationDialog({
   const [groupName, setGroupName] = useState('');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const groupAvatarInputRef = useRef<HTMLInputElement>(null);
-  const groupAvatar = useAvatarUpload();
+  const groupAvatar = useAvatarUpload({
+    onError: (message) => toast.error(message || t('toasts.uploadFailed')),
+  });
 
   const { data: following = [], isLoading, isError, refetch } = useFollowing(
     open ? currentUserId : undefined
@@ -98,7 +101,10 @@ export function NewConversationDialog({
         }
         setPendingId(null);
       },
-      onError: () => setPendingId(null),
+      onError: () => {
+        setPendingId(null);
+        toast.error(t('toasts.startConversationFailed'));
+      },
     });
   };
 
@@ -139,6 +145,7 @@ export function NewConversationDialog({
           }
           handleOpenChange(false);
         },
+        onError: () => toast.error(t('toasts.createGroupFailed')),
       }
     );
   };

@@ -1,10 +1,13 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import { deleteFromCloudinary, uploadToCloudinary } from '@/actions/upload';
 
-export function useAvatarUpload() {
+interface UseAvatarUploadOptions {
+  onError?: (message?: string) => void;
+}
+
+export function useAvatarUpload({ onError }: UseAvatarUploadOptions = {}) {
   const [avatarUrl, setAvatarUrl] = useState('');
   const [isUploading, setIsUploading] = useState(false);
   const pendingPublicIdRef = useRef<string | null>(null);
@@ -42,19 +45,19 @@ export function useAvatarUpload() {
         const result = await uploadToCloudinary(formData);
 
         if (!result.success) {
-          toast.error(result.error || 'Failed to upload image');
+          onError?.(result.error);
           return;
         }
 
         pendingPublicIdRef.current = result.data.publicId;
         setAvatarUrl(result.data.url);
       } catch {
-        toast.error('Failed to upload image');
+        onError?.();
       } finally {
         setIsUploading(false);
       }
     },
-    [discardPending]
+    [discardPending, onError]
   );
 
   return {

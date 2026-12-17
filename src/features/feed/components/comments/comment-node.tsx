@@ -49,7 +49,9 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
     startEdit,
     cancelEdit: handleCancelEdit,
     saveEdit: handleSaveEdit,
-  } = useInlineEdit(comment.id, comment.content, updateComment);
+  } = useInlineEdit(comment.id, comment.content, updateComment, {
+    onError: () => toast.error(t("toasts.commentUpdateFailed")),
+  });
 
   const avatarSize =
     depth === 0 ? "h-9 w-9" : depth === 1 ? "h-7.5 w-7.5" : "h-6.5 w-6.5";
@@ -149,7 +151,12 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
               type="button"
               variant="ghost"
               size="xs"
-              onClick={() => toggleLike({ id: comment.id, isLiked: comment.isLiked })}
+              onClick={() =>
+                toggleLike(
+                  { id: comment.id, isLiked: comment.isLiked },
+                  { onError: () => toast.error(t("toasts.commentLikeFailed")) }
+                )
+              }
               aria-label={comment.isLiked ? t("comments.unlike") : t("comments.like")}
               aria-pressed={comment.isLiked}
               className={cn(
@@ -235,7 +242,13 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
         destructive
         isConfirming={isDeleting}
         onConfirm={() =>
-          deleteComment(comment.id, { onSuccess: () => setIsDeleteConfirmOpen(false) })
+          deleteComment(comment.id, {
+            onSuccess: () => {
+              setIsDeleteConfirmOpen(false);
+              toast.success(t("toasts.commentDeleted"));
+            },
+            onError: () => toast.error(t("toasts.commentDeleteFailed")),
+          })
         }
       />
     </div>

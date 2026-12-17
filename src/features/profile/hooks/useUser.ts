@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { userService } from "../api/user.service";
 import { UpdateProfileRequest } from "../types";
 
@@ -91,7 +90,6 @@ export function useToggleFollow() {
           queryClient.setQueryData(key, data);
         });
       }
-      toast.error("Failed to update follow status");
     },
   });
 }

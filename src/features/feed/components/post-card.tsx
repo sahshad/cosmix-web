@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BadgeCheck, Pencil, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { ConfirmDialog, OptionsMenu, UserAvatar } from "@/components/shared";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -168,7 +169,13 @@ export function PostCard({ post, onLike }: PostCardProps) {
         destructive
         isConfirming={isDeleting}
         onConfirm={() =>
-          deletePost(post.id, { onSuccess: () => setIsDeleteConfirmOpen(false) })
+          deletePost(post.id, {
+            onSuccess: () => {
+              setIsDeleteConfirmOpen(false);
+              toast.success(t("toasts.postDeleted"));
+            },
+            onError: () => toast.error(t("toasts.postDeleteFailed")),
+          })
         }
       />
     </Card>

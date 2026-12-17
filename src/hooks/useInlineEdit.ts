@@ -2,6 +2,11 @@ import { useEffect, useState } from "react";
 
 interface MutateOptions {
   onSuccess: () => void;
+  onError?: () => void;
+}
+
+interface UseInlineEditOptions {
+  onError?: () => void;
 }
 
 type EditMutate<TId> = (
@@ -16,7 +21,8 @@ type EditMutate<TId> = (
 export function useInlineEdit<TId extends string | number>(
   id: TId,
   initialContent: string,
-  mutate: EditMutate<TId>
+  mutate: EditMutate<TId>,
+  options?: UseInlineEditOptions
 ) {
   const [isEditing, setIsEditing] = useState(false);
   const [content, setContent] = useState(initialContent);
@@ -35,7 +41,10 @@ export function useInlineEdit<TId extends string | number>(
 
   const saveEdit = () => {
     if (!content.trim()) return;
-    mutate({ id, content: content.trim() }, { onSuccess: () => setIsEditing(false) });
+    mutate(
+      { id, content: content.trim() },
+      { onSuccess: () => setIsEditing(false), onError: options?.onError }
+    );
   };
 
   return { isEditing, content, setContent, startEdit, cancelEdit, saveEdit };

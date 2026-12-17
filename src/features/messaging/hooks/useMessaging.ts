@@ -7,7 +7,6 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import { createInfiniteQueryOptions } from '@/lib/infinite-query';
 import { messagingService } from '../api/messaging.service';
 import { MESSAGING_QUERY_KEYS } from '../lib/query-keys';
@@ -111,9 +110,6 @@ export function useSendMessage(conversationId?: string) {
 
       queryClient.invalidateQueries({ queryKey: MESSAGING_QUERY_KEYS.conversations });
     },
-    onError: () => {
-      toast.error('Failed to send message');
-    },
   });
 }
 
@@ -138,9 +134,6 @@ export function useCreateDirectConversation() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: MESSAGING_QUERY_KEYS.conversations });
     },
-    onError: () => {
-      toast.error('Failed to start conversation');
-    },
   });
 }
 
@@ -152,9 +145,6 @@ export function useCreateGroupConversation() {
       messagingService.createGroupConversation(input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: MESSAGING_QUERY_KEYS.conversations });
-    },
-    onError: () => {
-      toast.error('Failed to create group');
     },
   });
 }
@@ -174,9 +164,6 @@ export function useUpdateGroupConversation(conversationId?: string) {
         );
       }
     },
-    onError: () => {
-      toast.error('Failed to update group');
-    },
   });
 }
 
@@ -195,9 +182,6 @@ export function useAddGroupParticipants(conversationId?: string) {
         );
       }
     },
-    onError: () => {
-      toast.error('Failed to add members');
-    },
   });
 }
 
@@ -215,9 +199,6 @@ export function useRemoveGroupParticipant(conversationId?: string) {
         });
       }
     },
-    onError: () => {
-      toast.error('Failed to remove member');
-    },
   });
 }
 
@@ -229,10 +210,6 @@ export function useLeaveGroupConversation() {
       messagingService.leaveGroupConversation(conversationId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: MESSAGING_QUERY_KEYS.conversations });
-      toast.success('You left the group');
-    },
-    onError: () => {
-      toast.error('Failed to leave group');
     },
   });
 }

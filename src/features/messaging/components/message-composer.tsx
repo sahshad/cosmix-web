@@ -3,6 +3,7 @@
 import { FormEvent, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Send } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { ComposerCharCount } from '@/features/feed/components/composer-char-count';
@@ -32,6 +33,7 @@ export function MessageComposer({ onSend, isSending }: MessageComposerProps) {
       await onSend(value);
     } catch {
       setContent(value);
+      toast.error(t('toasts.sendFailed'));
     } finally {
       textareaRef.current?.focus();
     }

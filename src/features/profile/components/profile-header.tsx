@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
 import {
   Calendar,
@@ -61,6 +62,7 @@ export function ProfileHeader({
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations('profile');
+  const messagingT = useTranslations('messaging');
   const createConversation = useCreateDirectConversation();
   const joinDateValue = formatJoinDate(profile.createdAt, locale);
   const joinDate = joinDateValue ? t('header.joined', { date: joinDateValue }) : undefined;
@@ -73,6 +75,7 @@ export function ProfileHeader({
         useMessagingStore.getState().setPendingConversation(conversation);
         router.push('/messages');
       },
+      onError: () => toast.error(messagingT('toasts.startConversationFailed')),
     });
   };
 

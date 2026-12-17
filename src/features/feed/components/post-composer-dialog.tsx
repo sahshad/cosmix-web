@@ -152,7 +152,13 @@ export function PostComposerDialog({
         if (!postId) return;
         updatePost(
           { id: postId, content: content.trim(), media: mediaItems },
-          { onSuccess: () => onOpenChange(false) }
+          {
+            onSuccess: () => {
+              onOpenChange(false);
+              toast.success(t("toasts.postUpdated"));
+            },
+            onError: () => toast.error(t("toasts.postUpdateFailed")),
+          }
         );
         return;
       }
@@ -163,7 +169,9 @@ export function PostComposerDialog({
           onSuccess: () => {
             onOpenChange(false);
             onCreated?.();
+            toast.success(t("toasts.postCreated"));
           },
+          onError: () => toast.error(t("toasts.postCreateFailed")),
         }
       );
     } catch (error) {

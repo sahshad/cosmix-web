@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import { authService } from '@/features/auth/api/auth.service';
 import { useAuthStore } from '@/features/auth/store';
 import { MESSAGING_QUERY_KEYS } from '@/features/messaging/lib/query-keys';
@@ -10,8 +9,13 @@ import { getRealtimeSocket } from '../lib/realtime-socket';
 import type {
   RealtimeChatMessageMessage,
   RealtimeMessage,
+  RealtimeNotification,
   RealtimeNotificationMessage,
 } from '../types';
+
+interface UseRealtimeEventsOptions {
+  onNotification?: (notification: RealtimeNotification) => void;
+}
 
 const NOTIFICATIONS_QUERY_KEY = ['notifications'];
 
@@ -33,9 +37,16 @@ function isChatMessage(message: RealtimeMessage): message is RealtimeChatMessage
   );
 }
 
-export function useRealtimeEvents(): void {
+export function useRealtimeEvents({
+  onNotification,
+}: UseRealtimeEventsOptions = {}): void {
   const token = useAuthStore((state) => state.token);
   const queryClient = useQueryClient();
+  const onNotificationRef = useRef(onNotification);
+
+  useEffect(() => {
+    onNotificationRef.current = onNotification;
+  }, [onNotification]);
 
   useEffect(() => {
     const socket = getRealtimeSocket();
@@ -67,9 +78,7 @@ export function useRealtimeEvents(): void {
 
         void queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_QUERY_KEY });
 
-        toast(notification.title, {
-          description: notification.body || undefined,
-        });
+        onNotificationRef.current?.(notification);
         return;
       }
 

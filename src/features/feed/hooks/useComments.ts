@@ -8,7 +8,6 @@ import {
 import { postService } from '../api/post.service';
 import { CommentResponse, GetCommentsResponse } from '../types';
 import { QUERY_KEYS } from '@/lib/constants';
-import { toast } from 'sonner';
 import { omitUndefined } from '@/lib/utils';
 import { applyOptimisticUpdate, createInfiniteQueryOptions, flattenInfinitePages, updateCachedItems } from '@/lib/infinite-query';
 
@@ -126,7 +125,6 @@ export const useToggleCommentLike = () => {
         },
         onError: (_error, _variables, context) => {
             context?.restore?.();
-            toast.error("Failed to like comment");
         },
     });
 };
@@ -150,9 +148,6 @@ export const useUpdateComment = () => {
                 updatedAt: comment?.updatedAt !== undefined ? comment.updatedAt : existing.updatedAt,
             }));
         },
-        onError: () => {
-            toast.error("Failed to update comment");
-        },
     });
 };
 
@@ -165,14 +160,10 @@ export const useDeleteComment = () => {
             return id;
         },
         onSuccess: (id) => {
-            toast.success("Comment deleted");
             patchCommentInCaches(queryClient, id, () => null);
             COMMENT_LIST_KEYS.forEach((queryKey) => {
                 queryClient.invalidateQueries({ queryKey });
             });
-        },
-        onError: () => {
-            toast.error("Failed to delete comment");
         },
     });
 };
