@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { WelcomeCard } from '@/components/widgets/welcome-card';
 import { RightSidebar } from '@/components/widgets/right-sidebar';
 import { CreatePost } from '@/features/feed/components/create-post';
@@ -12,6 +13,7 @@ import { useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 
 export default function DashboardPage() {
+  const t = useTranslations('feed');
   const {
     data,
     isLoading,
@@ -53,7 +55,7 @@ export default function DashboardPage() {
           sidebarState === 'collapsed' ? "px-8" : ""
         )}
       >
-        <WelcomeCard name={user?.displayName || 'there'} />
+        <WelcomeCard name={user?.displayName || undefined} />
         <CreatePost />
 
         <div className="space-y-3 sm:space-y-8">
@@ -70,7 +72,7 @@ export default function DashboardPage() {
               ))}
               {isFetchingNextPage && (
                 <div className="py-4 text-center text-muted-foreground">
-                  Loading more...
+                  {t('loadingMore')}
                 </div>
               )}
             </>

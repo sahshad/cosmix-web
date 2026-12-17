@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { BadgeCheck, Pencil, Trash2 } from "lucide-react";
 import { ConfirmDialog, OptionsMenu, UserAvatar } from "@/components/shared";
 import { Card } from "@/components/ui/card";
@@ -23,6 +24,8 @@ interface PostCardProps {
 }
 
 export function PostCard({ post, onLike }: PostCardProps) {
+  const t = useTranslations("feed");
+  const locale = useLocale();
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const shouldFocusOnOpenRef = useRef(false);
   const [showComments, setShowComments] = useState(false);
@@ -81,7 +84,7 @@ export function PostCard({ post, onLike }: PostCardProps) {
               </p>
               <span className="text-muted-foreground/50 text-[4px] self-center">●</span>
               <p className="text-muted-foreground text-[12.5px] shrink-0">
-                {formatRelativeTime(post.createdAt)}
+                {formatRelativeTime(post.createdAt, locale)}
               </p>
             </div>
           </div>
@@ -91,19 +94,19 @@ export function PostCard({ post, onLike }: PostCardProps) {
           items={
             post.isOwner
               ? [
-                  { icon: Pencil, label: "Edit post", onClick: () => setIsEditOpen(true) },
+                  { icon: Pencil, label: t("post.actions.edit"), onClick: () => setIsEditOpen(true) },
                   {
                     icon: Trash2,
-                    label: "Delete post",
+                    label: t("post.actions.delete"),
                     onClick: () => setIsDeleteConfirmOpen(true),
                     disabled: isDeleting,
                     destructive: true,
                   },
                 ]
               : [
-                  { label: `Unfollow ${post.user.username}` },
-                  { label: `Mute ${post.user.username}` },
-                  { label: "Report post", destructive: true, separatorBefore: true },
+                  { label: t("post.actions.unfollow", { username: post.user.username }) },
+                  { label: t("post.actions.mute", { username: post.user.username }) },
+                  { label: t("post.actions.report"), destructive: true, separatorBefore: true },
                 ]
           }
         />
@@ -121,9 +124,9 @@ export function PostCard({ post, onLike }: PostCardProps) {
 
       {/* Stats summary */}
       <div className="mt-4 px-4 sm:px-6 flex items-center justify-between text-[13px] text-muted-foreground">
-        <span>{formatCount(post.likesCount)} likes</span>
+        <span>{t("post.stats.likes", { count: formatCount(post.likesCount, undefined, locale) })}</span>
         <span>
-          {formatCount(post.commentsCount)} comments · {formatCount(post.sharesCount ?? 0)} shares
+          {t("post.stats.comments", { count: formatCount(post.commentsCount, undefined, locale) })} · {t("post.stats.shares", { count: formatCount(post.sharesCount ?? 0, undefined, locale) })}
         </span>
       </div>
 
@@ -159,9 +162,9 @@ export function PostCard({ post, onLike }: PostCardProps) {
       <ConfirmDialog
         open={isDeleteConfirmOpen}
         onOpenChange={setIsDeleteConfirmOpen}
-        title="Delete post?"
-        description="This can't be undone. The post will be permanently removed."
-        confirmLabel="Delete"
+        title={t("post.delete.title")}
+        description={t("post.delete.description")}
+        confirmLabel={t("post.delete.confirm")}
         destructive
         isConfirming={isDeleting}
         onConfirm={() =>

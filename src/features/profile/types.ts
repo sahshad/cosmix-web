@@ -9,6 +9,7 @@ export type UpdateProfileRequest = {
   bio?: string;
   website?: string;
   location?: string;
+  preferredLocale?: string;
 };
 
 export type UserProfileResponse = {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ImageIcon, Code2, Smile, Maximize2 } from "lucide-react";
 import { UserAvatar } from "@/components/shared";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ import { MAX_MEDIA_ITEMS } from "../lib/media";
 const CONTENT_LIMIT = 500;
 
 export function CreatePost() {
+  const t = useTranslations("feed");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [audience, setAudience] = useState<Audience>("Public");
   const { data: user } = useCurrentUser();
@@ -61,7 +63,7 @@ export function CreatePost() {
 
         <Textarea
           ref={textareaRef}
-          placeholder="What's sparking your imagination today?"
+          placeholder={t("composer.placeholder")}
           value={draft.content}
           onChange={(e) => draft.setContent(e.target.value)}
           maxLength={CONTENT_LIMIT}
@@ -89,20 +91,20 @@ export function CreatePost() {
               onChange={handleFileChange}
             />
             <ComposerActionButton
-              label="Add image"
+              label={t("composer.addImage")}
               icon={ImageIcon}
               title={
                 draft.media.length >= MAX_MEDIA_ITEMS
-                  ? `Up to ${MAX_MEDIA_ITEMS} files per post`
-                  : "Add image"
+                  ? t("composer.maxFilesPerPost", { count: MAX_MEDIA_ITEMS })
+                  : t("composer.addImage")
               }
               disabled={draft.media.length >= MAX_MEDIA_ITEMS}
               onClick={() => fileInputRef.current?.click()}
             />
-            <ComposerActionButton label="Add code block" icon={Code2} />
-            <ComposerActionButton label="Add emoji" icon={Smile} />
+            <ComposerActionButton label={t("composer.addCodeBlock")} icon={Code2} />
+            <ComposerActionButton label={t("composer.addEmoji")} icon={Smile} />
             <ComposerActionButton
-              label="Open full composer"
+              label={t("composer.openFullComposer")}
               icon={Maximize2}
               iconClassName="size-4"
               onClick={() => setDialogOpen(true)}
@@ -117,10 +119,10 @@ export function CreatePost() {
               onClick={draft.handleSubmit}
               disabled={!draft.canSubmit}
               loading={draft.isSubmitting}
-              loadingText="Posting…"
+              loadingText={t("actions.posting")}
               className="rounded-full px-6 h-9 font-bold text-[13px] hover:scale-105 active:scale-95 disabled:hover:scale-100"
             >
-              Post
+              {t("actions.post")}
             </Button>
           </div>
         </div>

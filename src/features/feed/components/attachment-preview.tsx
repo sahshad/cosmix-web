@@ -1,4 +1,5 @@
 import { ImageIcon, Video, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +15,8 @@ interface AttachmentPreviewProps {
 }
 
 export function AttachmentPreview({ items, onRemove, className }: AttachmentPreviewProps) {
+  const t = useTranslations("feed");
+
   if (items.length === 0) return null;
 
   return (
@@ -30,7 +33,7 @@ export function AttachmentPreview({ items, onRemove, className }: AttachmentPrev
             <video src={item.url} className="absolute inset-0 w-full h-full object-cover" muted playsInline />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={item.url} alt="Attached media" className="absolute inset-0 w-full h-full object-cover" />
+            <img src={item.url} alt={t("media.attached")} className="absolute inset-0 w-full h-full object-cover" />
           )}
           <div className="absolute top-1 left-1 h-4.5 w-4.5 rounded-full bg-black/50 text-white grid place-items-center">
             {item.isVideo ? (
@@ -44,8 +47,8 @@ export function AttachmentPreview({ items, onRemove, className }: AttachmentPrev
             variant="ghost"
             size="icon-xs"
             onClick={() => onRemove(index)}
-            aria-label="Remove attachment"
-            title="Remove attachment"
+            aria-label={t("media.removeAttachment")}
+            title={t("media.removeAttachment")}
             className="absolute top-1 right-1 size-5.5 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white transition-colors"
           >
             <X className="size-2.75" strokeWidth={2.6} />

@@ -1,0 +1,19 @@
+{
+  "welcomeCard": {
+    "defaultName": "there",
+    "defaultSubtitle": "Ready to see what the cosmos is up to?",
+    "greeting": {
+      "morning": "Good Morning",
+      "afternoon": "Good Afternoon",
+      "evening": "Good Evening"
+    },
+    "title": "{greeting}, {name}!"
+  },
+  "trendingPanel": {
+    "title": "Trending Now",
+    "posts": "{count} posts"
+  },
+  "suggestedUsers": {
+    "title": "Picks for You"
+  }
+}

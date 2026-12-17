@@ -10,6 +10,7 @@ import {
   type PointerEvent,
   type KeyboardEvent,
 } from 'react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 
 interface ResizablePanelsProps {
@@ -29,6 +30,7 @@ export function ResizablePanels({
   maxRightWidth = 560,
   className,
 }: ResizablePanelsProps) {
+  const t = useTranslations('common');
   const [rightWidth, setRightWidth] = useState(initialRightWidth);
   const containerRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
@@ -120,7 +122,7 @@ export function ResizablePanels({
 
       <div
         role="separator"
-        aria-label="Resize panels"
+        aria-label={t('a11y.resizePanels')}
         aria-orientation="vertical"
         aria-valuenow={rightWidth}
         aria-valuemin={minRightWidth}

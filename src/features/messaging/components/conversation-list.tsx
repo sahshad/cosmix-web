@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { BadgeCheck, MessageCircle, Search, SquarePen, UsersRound } from 'lucide-react';
 import { UserAvatar } from '@/components/shared';
 import { Button } from '@/components/ui/button';
@@ -61,16 +62,19 @@ function ConversationRowItem({
   isSelected,
   onSelect,
 }: ConversationRowItemProps) {
+  const t = useTranslations('messaging');
+  const locale = useLocale();
   const isGroup = isGroupConversation(conversation);
   const partner = getConversationPartner(conversation, currentUserId);
-  const title = getConversationTitle(conversation, currentUserId);
-  const preview = getConversationPreview(conversation, currentUserId);
+  const title = getConversationTitle(conversation, currentUserId, t);
+  const preview = getConversationPreview(conversation, currentUserId, t);
   const avatar = useAvatar(conversation, currentUserId);
   const unread = conversation.unreadCount > 0;
   const time = formatRelativeTime(
     conversation.lastMessage?.createdAt ||
       conversation.updatedAt ||
-      conversation.createdAt
+      conversation.createdAt,
+    locale
   );
 
   return (
@@ -133,7 +137,7 @@ function ConversationRowItem({
           </p>
           {unread && (
             <span className="flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-full bg-vivid-blue px-1.5 text-[10px] font-bold text-white">
-              {formatCount(conversation.unreadCount, { max: 99 })}
+              {formatCount(conversation.unreadCount, { max: 99 }, locale)}
             </span>
           )}
         </div>
@@ -157,6 +161,8 @@ export function ConversationList({
   onNewConversation,
   className,
 }: ConversationListProps) {
+  const t = useTranslations('messaging');
+  const locale = useLocale();
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {
@@ -165,7 +171,7 @@ export function ConversationList({
 
     return conversations.filter((conversation) => {
       const haystack = [
-        getConversationTitle(conversation, currentUserId),
+        getConversationTitle(conversation, currentUserId, t),
         conversation.name,
         ...conversation.participants.flatMap((participant) => [
           participant.displayName,
@@ -179,7 +185,7 @@ export function ConversationList({
 
       return haystack.includes(term);
     });
-  }, [conversations, currentUserId, query]);
+  }, [conversations, currentUserId, query, t]);
 
   return (
     <aside
@@ -196,12 +202,14 @@ export function ConversationList({
             </div>
             <div className="min-w-0">
               <h1 className="truncate text-lg font-black tracking-tight text-foreground">
-                Messages
+                {t('list.title')}
               </h1>
               <p className="truncate text-[11px] font-semibold text-muted-foreground">
                 {unreadCount > 0
-                  ? `${formatCount(unreadCount, { max: 99 })} unread`
-                  : 'Your conversations'}
+                  ? t('list.unread', {
+                      count: formatCount(unreadCount, { max: 99 }, locale),
+                    })
+                  : t('list.yourConversations')}
               </p>
             </div>
           </div>
@@ -213,14 +221,14 @@ export function ConversationList({
                   type="button"
                   size="icon-sm"
                   variant="secondary"
-                  aria-label="New message"
+                  aria-label={t('list.newMessage')}
                   onClick={onNewConversation}
                   className="rounded-full text-foreground hover:bg-vivid-blue hover:text-white transition-colors"
                 >
                   <SquarePen className="h-4 w-4" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent side="bottom">New message</TooltipContent>
+              <TooltipContent side="bottom">{t('list.newMessage')}</TooltipContent>
             </Tooltip>
           </TooltipProvider>
         </div>
@@ -230,8 +238,8 @@ export function ConversationList({
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search conversations"
-            aria-label="Search conversations"
+            placeholder={t('list.searchPlaceholder')}
+            aria-label={t('list.searchAria')}
             className="h-10 rounded-xl border-border/70 bg-secondary/40 pl-9 text-[13px] font-medium shadow-none focus-visible:ring-vivid-blue/20"
           />
         </div>
@@ -250,13 +258,15 @@ export function ConversationList({
               <MessageCircle className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-foreground">Could not load messages</p>
+              <p className="text-sm font-bold text-foreground">
+                {t('list.loadErrorTitle')}
+              </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Check your connection and try again.
+                {t('list.loadErrorDescription')}
               </p>
             </div>
             <Button size="sm" variant="secondary" onClick={onRetry}>
-              Try again
+              {t('list.tryAgain')}
             </Button>
           </div>
         ) : conversations.length === 0 ? (
@@ -265,21 +275,23 @@ export function ConversationList({
               <MessageCircle className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-foreground">No conversations yet</p>
+              <p className="text-sm font-bold text-foreground">
+                {t('list.emptyTitle')}
+              </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Start a chat with someone you follow.
+                {t('list.emptyDescription')}
               </p>
             </div>
             <Button size="sm" onClick={onNewConversation} className="bg-vivid-blue text-white">
-              New message
+              {t('list.newMessage')}
             </Button>
           </div>
         ) : filtered.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center">
             <Search className="h-5 w-5 text-muted-foreground" />
-            <p className="text-sm font-bold text-foreground">No matches</p>
+            <p className="text-sm font-bold text-foreground">{t('list.noMatchesTitle')}</p>
             <p className="text-xs text-muted-foreground">
-              Try a different name or keyword.
+              {t('list.noMatchesDescription')}
             </p>
           </div>
         ) : (
@@ -307,7 +319,7 @@ export function ConversationList({
             disabled={isFetchingNextPage}
             className="w-full rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground"
           >
-            {isFetchingNextPage ? 'Loading...' : 'Load more conversations'}
+            {isFetchingNextPage ? t('list.loading') : t('list.loadMore')}
           </Button>
         </div>
       )}

@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { Camera } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Spinner, UserAvatar } from '@/components/shared';
@@ -25,6 +26,7 @@ export function ProfileImageFields({
   onAvatarFileChange,
   onCoverFileChange,
 }: ProfileImageFieldsProps) {
+  const t = useTranslations('profile');
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const coverInputRef = useRef<HTMLInputElement>(null);
 
@@ -44,13 +46,13 @@ export function ProfileImageFields({
         variant="ghost"
         onClick={() => coverInputRef.current?.click()}
         disabled={isUploadingCover}
-        aria-label="Change cover image"
+        aria-label={t('imageFields.changeCoverAria')}
         className="relative group block h-32 w-full overflow-hidden rounded-none bg-secondary p-0 hover:bg-transparent sm:h-36"
       >
         {coverImageUrl ? (
           <Image
             src={coverImageUrl}
-            alt="Cover"
+            alt={t('imageFields.coverAlt')}
             fill
             sizes="(max-width: 640px) 100vw, 640px"
             className="object-cover"
@@ -80,7 +82,7 @@ export function ProfileImageFields({
           variant="ghost"
           onClick={() => avatarInputRef.current?.click()}
           disabled={isUploadingAvatar}
-          aria-label="Change avatar"
+          aria-label={t('imageFields.changeAvatarAria')}
           className="relative group h-auto w-auto shrink-0 rounded-2xl p-0 hover:bg-transparent"
         >
           <UserAvatar
@@ -107,7 +109,7 @@ export function ProfileImageFields({
           onChange={(e) => handleFileInput(e, onAvatarFileChange)}
         />
         <p className="text-[12px] text-muted-foreground pb-1.5">
-          Click the cover or avatar to upload a new photo.
+          {t('imageFields.uploadHint')}
         </p>
       </div>
     </div>

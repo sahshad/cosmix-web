@@ -1,10 +1,11 @@
-'use client';
-
-import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 import { Compass, MoveLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getTranslations('errors.notFound');
+
   return (
     <main className="h-screen w-full flex flex-col items-center justify-center bg-background text-foreground relative overflow-hidden px-6 selection:bg-vivid-blue/30">
       {/* Background Decorative Blur */}
@@ -24,10 +25,10 @@ export default function NotFound() {
             404
           </h1>
           <h2 className="text-2xl font-bold tracking-tight">
-            Lost in the Cosmos
+            {t('title')}
           </h2>
           <p className="text-muted-foreground font-medium text-sm leading-relaxed">
-            The page you are looking for has drifted into deep space or never existed. Let&apos;s get you back to the home orbit.
+            {t('description')}
           </p>
         </div>
 
@@ -38,14 +39,14 @@ export default function NotFound() {
           >
             <Link href="/">
               <MoveLeft className="h-4 w-4 mr-2" />
-              Return to Home
+              {t('returnHome')}
             </Link>
           </Button>
         </div>
       </div>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground/30 text-[10px] font-black tracking-widest uppercase pointer-events-none">
-        Cosmix Orbit Control
+        {t('footer')}
       </div>
     </main>
   );

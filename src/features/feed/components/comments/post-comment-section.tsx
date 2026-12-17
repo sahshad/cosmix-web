@@ -1,6 +1,7 @@
 "use client";
 
 import { RefObject, useState } from "react";
+import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 import { EmptyState, IconButton } from "@/components/shared";
 import { Button } from "@/components/ui/button";
@@ -19,12 +20,13 @@ interface PostCommentSectionProps {
 }
 
 export function PostCommentSection({ postId, composerRef, onClose }: PostCommentSectionProps) {
+  const t = useTranslations("feed");
   const [commentContent, setCommentContent] = useState("");
   const { data: currentUser } = useCurrentUser();
 
   const composerUser: Partial<User> = {
-    displayName: currentUser?.displayName ?? "You",
-    username: currentUser?.username ?? "you",
+    displayName: currentUser?.displayName ?? t("labels.you"),
+    username: currentUser?.username ?? t("labels.youLower"),
     avatarUrl: currentUser?.avatarUrl,
   };
 
@@ -46,10 +48,10 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
       { content: commentContent.trim() },
       {
         onSuccess: () => {
-          toast.success("Comment added!");
+          toast.success(t("toasts.commentAdded"));
           setCommentContent("");
         },
-        onError: () => toast.error("Failed to add comment."),
+        onError: () => toast.error(t("toasts.commentAddFailed")),
       }
     );
   };
@@ -58,11 +60,11 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
     <div className="">
       <div className="px-5 sm:px-6 pt-4 pb-3 flex items-center justify-between">
         <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">
-          Most relevant
+          {t("comments.mostRelevant")}
         </p>
         {onClose && (
           <IconButton
-            label="Close comments"
+            label={t("comments.close")}
             icon={X}
             iconClassName="size-3.5"
             size="icon-xs"
@@ -76,7 +78,7 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
         {isLoadingComments ? (
           <CommentListSkeleton count={2} />
         ) : comments.length === 0 ? (
-          <EmptyState message="No comments yet. Be the first to reply." variant="inline" className="pb-4" />
+          <EmptyState message={t("comments.empty")} variant="inline" className="pb-4" />
         ) : (
           <div className="flex flex-col gap-4">
             {comments.map((comment) => (
@@ -100,7 +102,7 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
             disabled={isFetchingNextPage}
             className="mt-3 h-auto px-0 pb-4 text-[13px] font-medium"
           >
-            {isFetchingNextPage ? "Loading…" : "View more comments"}
+            {isFetchingNextPage ? t("comments.loading") : t("comments.viewMore")}
           </Button>
         )}
       </div>
@@ -111,7 +113,7 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
           value={commentContent}
           onChange={setCommentContent}
           onSubmit={handleCommentSubmit}
-          placeholder="Write a comment..."
+          placeholder={t("comments.placeholder")}
           isSubmitting={isSubmittingComment}
           inputRef={composerRef}
         />

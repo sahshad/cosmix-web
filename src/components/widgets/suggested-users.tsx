@@ -1,6 +1,7 @@
 'use client';
 
 import { Users } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { PanelCard } from '@/components/shared/panel-card';
 import { SectionHeader } from '@/components/shared/section-header';
 import { UserListItem } from '@/components/shared/user-list-item';
@@ -25,12 +26,15 @@ interface SuggestedUsersProps {
 
 export function SuggestedUsers({
   users = DEFAULT_USERS,
-  title = 'Picks for You',
+  title,
   iconColor = '#11a657',
 }: SuggestedUsersProps) {
+  const t = useTranslations('widgets');
+  const resolvedTitle = title ?? t('suggestedUsers.title');
+
   return (
     <PanelCard>
-      <SectionHeader icon={Users} label={title} iconColor={iconColor} />
+      <SectionHeader icon={Users} label={resolvedTitle} iconColor={iconColor} />
       <div className="space-y-5">
         {users.map((user) => (
           <UserListItem

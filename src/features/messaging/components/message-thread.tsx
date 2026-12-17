@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { ChevronUp, MessageCircle } from 'lucide-react';
 import { Spinner, UserAvatar } from '@/components/shared';
 import { Button } from '@/components/ui/button';
@@ -36,6 +37,8 @@ export function MessageThread({
   isFetchingNextPage,
   onLoadOlder,
 }: MessageThreadProps) {
+  const t = useTranslations('messaging');
+  const locale = useLocale();
   const scrollRef = useRef<HTMLDivElement>(null);
   const initialScrollConversationRef = useRef<string | null>(null);
   const pendingOlderDistanceRef = useRef<number | null>(null);
@@ -95,11 +98,15 @@ export function MessageThread({
           <MessageCircle className="h-5 w-5" />
         </div>
         <div>
-          <p className="text-sm font-bold text-foreground">Could not load this conversation</p>
-          <p className="mt-1 text-xs text-muted-foreground">Please try again.</p>
+          <p className="text-sm font-bold text-foreground">
+            {t('chat.loadErrorTitle')}
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {t('chat.loadErrorDescription')}
+          </p>
         </div>
         <Button size="sm" variant="secondary" onClick={onRetry}>
-          Retry
+          {t('chat.retry')}
         </Button>
       </div>
     );
@@ -112,9 +119,9 @@ export function MessageThread({
           <MessageCircle className="h-6 w-6" />
         </div>
         <div>
-          <p className="text-sm font-bold text-foreground">No messages yet</p>
+          <p className="text-sm font-bold text-foreground">{t('chat.emptyTitle')}</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Send the first message to start the conversation.
+            {t('chat.emptyDescription')}
           </p>
         </div>
       </div>
@@ -141,7 +148,7 @@ export function MessageThread({
             ) : (
               <ChevronUp className="h-3.5 w-3.5" />
             )}
-            Load earlier messages
+            {t('chat.loadEarlier')}
           </Button>
         </div>
       )}
@@ -152,7 +159,8 @@ export function MessageThread({
           const next = messages[index + 1];
           const isOwn = message.senderId === currentUserId;
           const sender = message.sender;
-          const senderName = sender?.displayName || sender?.username || 'Unknown';
+          const senderName =
+            sender?.displayName || sender?.username || t('conversation.unknown');
           const showDate =
             !previous || !isSameMessageDay(previous.createdAt, message.createdAt);
 
@@ -185,7 +193,7 @@ export function MessageThread({
                 <div className="my-4 flex items-center gap-3">
                   <div className="h-px flex-1 bg-border/60" />
                   <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                    {formatMessageDate(message.createdAt)}
+                    {formatMessageDate(message.createdAt, locale, t)}
                   </span>
                   <div className="h-px flex-1 bg-border/60" />
                 </div>
@@ -225,7 +233,7 @@ export function MessageThread({
                   )}
 
                   <div
-                    title={new Date(message.createdAt).toLocaleString()}
+                    title={new Date(message.createdAt).toLocaleString(locale)}
                     className={cn(
                       'whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-[13.5px] leading-relaxed sm:px-4 sm:py-2.5',
                       isOwn
@@ -238,7 +246,7 @@ export function MessageThread({
 
                   {isGroupEnd && (
                     <span className="mt-1 px-1 text-[10px] font-medium text-muted-foreground">
-                      {formatMessageTime(message.createdAt)}
+                      {formatMessageTime(message.createdAt, locale)}
                     </span>
                   )}
                 </div>

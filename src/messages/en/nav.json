@@ -1,0 +1,20 @@
+{
+  "brand": "COSMIX",
+  "home": "Home",
+  "explore": "Explore",
+  "messages": "Messages",
+  "communities": "Communities",
+  "verified": "Verified",
+  "lists": "Lists",
+  "bookmarks": "Bookmarks",
+  "trending": "Trending",
+  "following": "Following",
+  "profile": "Profile",
+  "settings": "Settings",
+  "createPost": "Create Post",
+  "viewProfile": "View profile",
+  "settingsPrivacy": "Settings & Privacy",
+  "toggleTheme": "Toggle Theme",
+  "logout": "Log out",
+  "search": "Search"
+}

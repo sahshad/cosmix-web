@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PostCard, PostData } from '@/features/feed/components/post-card';
 import { PostFeedSkeleton } from '@/features/feed/components/post-card-skeleton';
@@ -23,8 +24,9 @@ const tabTriggerClass =
   'dark:data-[state=active]:bg-transparent dark:data-[state=active]:border-vivid-blue';
 
 function PostsPanel({ posts, onLike, isLoading, isFetchingNextPage }: ProfileTabsProps) {
+  const t = useTranslations('profile');
   if (isLoading) return <PostFeedSkeleton count={2} className="space-y-6" />;
-  if (posts.length === 0) return <EmptyState message="No posts yet." />;
+  if (posts.length === 0) return <EmptyState message={t('tabs.emptyPosts')} />;
   return (
     <div className="space-y-6">
       {posts.map((post) => (
@@ -32,7 +34,7 @@ function PostsPanel({ posts, onLike, isLoading, isFetchingNextPage }: ProfileTab
       ))}
       {isFetchingNextPage && (
         <div className="py-4 text-center text-muted-foreground">
-          Loading more...
+          {t('tabs.loadingMore')}
         </div>
       )}
     </div>
@@ -46,6 +48,7 @@ export function ProfileTabs({
   scrollToPostId,
   onScrolledToPost,
 }: ProfileTabsProps) {
+  const t = useTranslations('profile');
   const trackRef = useRef<HTMLDivElement>(null);
   const desktopPostsRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -90,10 +93,10 @@ export function ProfileTabs({
             <PostsPanel posts={posts} onLike={onLike} isLoading={isLoading} />
           </div>
           <div className="w-full shrink-0 snap-center">
-            <EmptyState message="No cosmic replies yet." />
+            <EmptyState message={t('tabs.emptyReplies')} />
           </div>
           <div className="w-full shrink-0 snap-center">
-            <EmptyState message="No cosmic likes yet." />
+            <EmptyState message={t('tabs.emptyLikes')} />
           </div>
         </div>
         <div className="flex items-center justify-center gap-1.5 mt-4">
@@ -113,13 +116,13 @@ export function ProfileTabs({
       <Tabs value={desktopTab} onValueChange={setDesktopTab} className="w-full hidden sm:block">
         <TabsList className="w-full h-auto rounded-none bg-transparent justify-start gap-0 p-0 shadow-none">
           <TabsTrigger value="posts" className={tabTriggerClass}>
-            Posts
+            {t('tabs.posts')}
           </TabsTrigger>
           <TabsTrigger value="replies" className={tabTriggerClass}>
-            Replies
+            {t('tabs.replies')}
           </TabsTrigger>
           <TabsTrigger value="likes" className={tabTriggerClass}>
-            Likes
+            {t('tabs.likes')}
           </TabsTrigger>
         </TabsList>
 
@@ -129,10 +132,10 @@ export function ProfileTabs({
           </div>
         </TabsContent>
         <TabsContent value="replies">
-          <EmptyState message="No cosmic replies yet." />
+          <EmptyState message={t('tabs.emptyReplies')} />
         </TabsContent>
         <TabsContent value="likes">
-          <EmptyState message="No cosmic likes yet." />
+          <EmptyState message={t('tabs.emptyLikes')} />
         </TabsContent>
       </Tabs>
     </>

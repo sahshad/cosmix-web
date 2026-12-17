@@ -1,0 +1,8 @@
+{
+  "notFound": {
+    "title": "Lost in the Cosmos",
+    "description": "The page you are looking for has drifted into deep space or never existed. Let's get you back to the home orbit.",
+    "returnHome": "Return to Home",
+    "footer": "Cosmix Orbit Control"
+  }
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -15,6 +16,7 @@ interface MessageComposerProps {
 }
 
 export function MessageComposer({ onSend, isSending }: MessageComposerProps) {
+  const t = useTranslations('messaging');
   const [content, setContent] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -56,8 +58,8 @@ export function MessageComposer({ onSend, isSending }: MessageComposerProps) {
             event.preventDefault();
             void submit();
           }}
-          placeholder="Write a message..."
-          aria-label="Message"
+          placeholder={t('composer.placeholder')}
+          aria-label={t('composer.ariaLabel')}
           rows={1}
           maxLength={MAX_MESSAGE_LENGTH}
           autoFocus
@@ -70,7 +72,7 @@ export function MessageComposer({ onSend, isSending }: MessageComposerProps) {
           variant="brand"
           loading={isSending}
           disabled={!content.trim()}
-          aria-label="Send message"
+          aria-label={t('composer.send')}
           className="h-9 w-9 shrink-0 rounded-full shadow-none disabled:opacity-40 sm:h-10 sm:w-10"
         >
           <Send className="size-4" />
@@ -79,7 +81,7 @@ export function MessageComposer({ onSend, isSending }: MessageComposerProps) {
 
       <div className="mt-1 flex items-center justify-between gap-3 px-1 sm:mt-1.5 sm:px-4">
         <p className="hidden truncate text-[10.5px] font-medium text-muted-foreground sm:block">
-          Enter to send, Shift+Enter for a new line
+          {t('composer.hint')}
         </p>
         <div className="ml-auto">
           <ComposerCharCount length={content.length} limit={MAX_MESSAGE_LENGTH} warnAt={200} />

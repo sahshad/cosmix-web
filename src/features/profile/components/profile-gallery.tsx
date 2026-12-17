@@ -2,6 +2,7 @@
 
 import { ImageIcon, Images, Video } from 'lucide-react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { PanelCard } from '@/components/shared/panel-card';
 import { SectionHeader } from '@/components/shared/section-header';
 import { Button } from '@/components/ui/button';
@@ -17,13 +18,14 @@ interface ProfileGalleryProps {
 }
 
 export function ProfileGallery({ posts, onSelectPost }: ProfileGalleryProps) {
+  const t = useTranslations('profile');
   const mediaPosts = posts.filter((p) => p.media && p.media.length > 0);
 
   return (
     <PanelCard radius="md">
       <SectionHeader
         icon={Images}
-        label="Glimpses of Cosmos"
+        label={t('gallery.title')}
         iconColor="#11a657"
       />
       <div className="grid grid-cols-3 gap-2">
@@ -36,7 +38,7 @@ export function ProfileGallery({ posts, onSelectPost }: ProfileGalleryProps) {
               type="button"
               variant="ghost"
               onClick={() => onSelectPost?.(post.id)}
-              aria-label="Open post"
+              aria-label={t('gallery.openPostAria')}
               className="group relative aspect-square h-auto w-full overflow-hidden rounded-xl border border-border/20 p-0 shadow-sm hover:bg-transparent"
             >
               {isVideo ? (
@@ -50,7 +52,7 @@ export function ProfileGallery({ posts, onSelectPost }: ProfileGalleryProps) {
               ) : (
                 <Image
                   src={item.url}
-                  alt="Gallery item"
+                  alt={t('gallery.itemAlt')}
                   fill
                   sizes="(max-width: 1024px) 33vw, 120px"
                   className="object-cover group-hover:scale-110 transition-transform duration-700"

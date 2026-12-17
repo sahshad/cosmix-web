@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ImageIcon, Code2, Smile } from "lucide-react";
 import {
   Dialog,
@@ -59,6 +60,7 @@ export function PostComposerDialog({
   initialAudience = "Public",
   onCreated,
 }: PostComposerDialogProps) {
+  const t = useTranslations("feed");
   const isEdit = mode === "edit";
 
   const [content, setContent] = useState(initialContent);
@@ -72,7 +74,7 @@ export function PostComposerDialog({
   const { mutate: createPost } = useCreatePost();
 
   const avatarUrl = user?.avatarUrl ?? dicebearUrl("cosmix");
-  const displayName = user?.displayName || "You";
+  const displayName = user?.displayName || t("labels.you");
 
   useAutoGrowTextarea(textareaRef, content);
 
@@ -99,7 +101,7 @@ export function PostComposerDialog({
     const files = Array.from(e.target.files ?? []);
     e.target.value = "";
     if (files.length === 0) return;
-    const { valid, errors } = pickMediaFiles(files, media.length);
+    const { valid, errors } = pickMediaFiles(files, media.length, t);
     errors.forEach((message) => toast.error(message));
     if (valid.length === 0) return;
     setMedia((prev) => [
@@ -122,7 +124,7 @@ export function PostComposerDialog({
     const filesToUpload = media.filter((m) => m.file).map((m) => m.file!);
     let uploaded: MediaItem[] = [];
     if (filesToUpload.length > 0) {
-      const uploadRes = await uploadMediaFiles(filesToUpload);
+      const uploadRes = await uploadMediaFiles(filesToUpload, t);
       if (!uploadRes.success) {
         toast.error(uploadRes.error);
         return null;
@@ -166,7 +168,7 @@ export function PostComposerDialog({
       );
     } catch (error) {
       console.error(error);
-      toast.error(isEdit ? "Failed to update post" : "Failed to create post");
+      toast.error(isEdit ? t("toasts.postUpdateFailed") : t("toasts.postCreateFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -179,7 +181,7 @@ export function PostComposerDialog({
       <DialogContent className="sm:max-w-xl p-0 gap-0 overflow-hidden rounded-xl">
         <DialogHeader className="px-6 pt-5 pb-3 border-b border-border/70">
           <DialogTitle className="text-[16px]">
-            {isEdit ? "Edit post" : "Create post"}
+            {isEdit ? t("post.editTitle") : t("post.createTitle")}
           </DialogTitle>
         </DialogHeader>
 
@@ -187,7 +189,7 @@ export function PostComposerDialog({
           <UserAvatar
             src={avatarUrl}
             alt={displayName}
-            fallback={getInitials(user?.displayName) || "ME"}
+            fallback={getInitials(user?.displayName) || t("labels.me")}
             size="md"
             className="shrink-0"
           />
@@ -201,7 +203,7 @@ export function PostComposerDialog({
           <Textarea
             ref={textareaRef}
             autoFocus
-            placeholder="What's sparking your imagination today?"
+            placeholder={t("composer.placeholder")}
             maxLength={CONTENT_LIMIT}
             className="
             w-full
@@ -245,28 +247,28 @@ export function PostComposerDialog({
               onChange={handleFileSelect}
             />
             <ComposerActionButton
-              label="Add photo/video"
+              label={t("composer.addPhotoVideo")}
               icon={ImageIcon}
               tone="brand"
               size="icon"
               iconClassName="size-4.5"
               title={
                 media.length >= MAX_MEDIA_ITEMS
-                  ? `Up to ${MAX_MEDIA_ITEMS} files per post`
-                  : "Add photo/video"
+                  ? t("composer.maxFilesPerPost", { count: MAX_MEDIA_ITEMS })
+                  : t("composer.addPhotoVideo")
               }
               disabled={media.length >= MAX_MEDIA_ITEMS}
               onClick={() => fileInputRef.current?.click()}
             />
             <ComposerActionButton
-              label="Add code block"
+              label={t("composer.addCodeBlock")}
               icon={Code2}
               tone="brand"
               size="icon"
               iconClassName="size-4.5"
             />
             <ComposerActionButton
-              label="Add emoji"
+              label={t("composer.addEmoji")}
               icon={Smile}
               tone="brand"
               size="icon"
@@ -281,10 +283,10 @@ export function PostComposerDialog({
               onClick={handleSubmit}
               disabled={!canSubmit}
               loading={isSubmitting}
-              loadingText={isEdit ? "Saving…" : "Posting…"}
+              loadingText={isEdit ? t("actions.saving") : t("actions.posting")}
               className="rounded-full px-6 h-9 font-bold text-[13.5px]"
             >
-              {isEdit ? "Save" : "Post"}
+              {isEdit ? t("actions.save") : t("actions.post")}
             </Button>
           </div>
         </div>

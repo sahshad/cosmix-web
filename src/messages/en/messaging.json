@@ -1,0 +1,125 @@
+{
+  "conversation": {
+    "groupChat": "Group chat",
+    "fallbackTitle": "Conversation",
+    "noMessagesYet": "No messages yet",
+    "you": "You",
+    "someone": "Someone",
+    "unknown": "Unknown",
+    "youPrefix": "You: {content}",
+    "senderPrefix": "{sender}: {content}",
+    "memberCount": "{count, plural, one {# member} other {# members}}",
+    "type": {
+      "group": "Group",
+      "direct": "Direct"
+    },
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Member"
+    }
+  },
+  "list": {
+    "title": "Messages",
+    "unread": "{count} unread",
+    "yourConversations": "Your conversations",
+    "newMessage": "New message",
+    "searchPlaceholder": "Search conversations",
+    "searchAria": "Search conversations",
+    "loadErrorTitle": "Could not load messages",
+    "loadErrorDescription": "Check your connection and try again.",
+    "tryAgain": "Try again",
+    "emptyTitle": "No conversations yet",
+    "emptyDescription": "Start a chat with someone you follow.",
+    "noMatchesTitle": "No matches",
+    "noMatchesDescription": "Try a different name or keyword.",
+    "loading": "Loading...",
+    "loadMore": "Load more conversations"
+  },
+  "chat": {
+    "back": "Back to conversations",
+    "groupInfo": "Group info",
+    "loadErrorTitle": "Could not load this conversation",
+    "loadErrorDescription": "Please try again.",
+    "retry": "Retry",
+    "emptyTitle": "No messages yet",
+    "emptyDescription": "Send the first message to start the conversation.",
+    "loadEarlier": "Load earlier messages"
+  },
+  "message": {
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "composer": {
+    "placeholder": "Write a message...",
+    "ariaLabel": "Message",
+    "send": "Send message",
+    "hint": "Enter to send, Shift+Enter for a new line"
+  },
+  "emptyThread": {
+    "title": "Your messages",
+    "description": "Select a conversation from the list, or start a new one with someone you follow.",
+    "newMessage": "New message"
+  },
+  "group": {
+    "infoTitle": "Group info",
+    "changeAvatar": "Change group avatar",
+    "avatarAria": "Group avatar",
+    "nameAria": "Group name",
+    "roleCreatedByYou": "{role} · created by you",
+    "saveChanges": "Save changes",
+    "members": "Members",
+    "add": "Add",
+    "addMembers": "{count, plural, =0 {Add members} one {Add # member} other {Add # members}}",
+    "searchPeoplePlaceholder": "Search people",
+    "searchPeopleAria": "Search people to add",
+    "noMorePeople": "No more people to add.",
+    "you": "You",
+    "removeMemberAria": "Remove {name}",
+    "leave": "Leave group",
+    "removeConfirmTitle": "Remove member?",
+    "removeConfirmDescription": "{name} will no longer have access to this group.",
+    "removeConfirmLabel": "Remove",
+    "leaveConfirmTitle": "Leave group?",
+    "leaveConfirmDescription": "You will stop receiving messages from this group.",
+    "leaveConfirmLabel": "Leave"
+  },
+  "newConversation": {
+    "title": "New message",
+    "groupTitle": "New group",
+    "directDescription": "Pick someone you follow to start a conversation.",
+    "groupDescription": "Name your group and choose the people you want to add.",
+    "directTab": "Direct",
+    "groupTab": "Group",
+    "uploadAvatarAria": "Upload group avatar",
+    "avatarAlt": "Group avatar",
+    "groupNamePlaceholder": "Group name",
+    "groupNameAria": "Group name",
+    "groupHint": "Add a photo and a name people will recognize.",
+    "searchPlaceholder": "Search people you follow",
+    "searchAria": "Search people you follow",
+    "selectedCount": "{count} selected",
+    "loadPeopleError": "Could not load people",
+    "tryAgain": "Try again",
+    "emptyTitle": "No one to message yet",
+    "emptyDescription": "Follow people and they will show up here.",
+    "findPeople": "Find people to follow",
+    "noMatchesTitle": "No matches",
+    "noMatchesDescription": "Try a different name.",
+    "createGroup": "Create group"
+  },
+  "toasts": {
+    "sendFailed": "Failed to send message",
+    "startConversationFailed": "Failed to start conversation",
+    "createGroupFailed": "Failed to create group",
+    "updateGroupFailed": "Failed to update group",
+    "addMembersFailed": "Failed to add members",
+    "removeMemberFailed": "Failed to remove member",
+    "leaveGroupFailed": "Failed to leave group",
+    "groupUpdated": "Group updated",
+    "membersAdded": "Members added",
+    "memberRemoved": "Member removed",
+    "leftGroup": "You left the group",
+    "uploadFailed": "Failed to upload image"
+  }
+}

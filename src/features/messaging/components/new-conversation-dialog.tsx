@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import {
   BadgeCheck,
   Check,
@@ -45,6 +46,7 @@ export function NewConversationDialog({
   currentUserId,
   onCreated,
 }: NewConversationDialogProps) {
+  const t = useTranslations('messaging');
   const [mode, setMode] = useState<ConversationMode>('direct');
   const [query, setQuery] = useState('');
   const [pendingId, setPendingId] = useState<string | null>(null);
@@ -145,11 +147,15 @@ export function NewConversationDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="gap-0 p-0 sm:max-w-md">
         <DialogHeader className="border-b border-border/70 px-5 py-4 pr-12">
-          <DialogTitle>{mode === 'group' ? 'New group' : 'New message'}</DialogTitle>
+          <DialogTitle>
+            {mode === 'group'
+              ? t('newConversation.groupTitle')
+              : t('newConversation.title')}
+          </DialogTitle>
           <DialogDescription>
             {mode === 'group'
-              ? 'Name your group and choose the people you want to add.'
-              : 'Pick someone you follow to start a conversation.'}
+              ? t('newConversation.groupDescription')
+              : t('newConversation.directDescription')}
           </DialogDescription>
         </DialogHeader>
 
@@ -164,7 +170,7 @@ export function NewConversationDialog({
               mode !== 'direct' && 'text-muted-foreground hover:bg-secondary hover:text-foreground'
             )}
           >
-            Direct
+            {t('newConversation.directTab')}
           </Button>
           <Button
             type="button"
@@ -176,7 +182,7 @@ export function NewConversationDialog({
               mode !== 'group' && 'text-muted-foreground hover:bg-secondary hover:text-foreground'
             )}
           >
-            Group
+            {t('newConversation.groupTab')}
           </Button>
         </div>
 
@@ -188,13 +194,13 @@ export function NewConversationDialog({
                 variant="ghost"
                 onClick={() => groupAvatarInputRef.current?.click()}
                 disabled={groupAvatar.isUploading}
-                aria-label="Upload group avatar"
+                aria-label={t('newConversation.uploadAvatarAria')}
                 className="group relative h-auto w-auto shrink-0 rounded-2xl p-0 hover:bg-transparent"
               >
                 <Avatar className="h-14 w-14 rounded-2xl">
                   <AvatarImage
                     src={groupAvatar.avatarUrl}
-                    alt="Group avatar"
+                    alt={t('newConversation.avatarAlt')}
                     className="object-cover"
                   />
                   <AvatarFallback className="rounded-2xl bg-vivid-blue/10 text-vivid-blue">
@@ -214,13 +220,13 @@ export function NewConversationDialog({
                 <Input
                   value={groupName}
                   onChange={(event) => setGroupName(event.target.value)}
-                  placeholder="Group name"
-                  aria-label="Group name"
+                  placeholder={t('newConversation.groupNamePlaceholder')}
+                  aria-label={t('newConversation.groupNameAria')}
                   maxLength={100}
                   className="h-10 rounded-xl bg-secondary/40 text-[13px] font-semibold shadow-none focus-visible:ring-vivid-blue/20"
                 />
                 <p className="mt-1.5 text-[10.5px] font-medium text-muted-foreground">
-                  Add a photo and a name people will recognize.
+                  {t('newConversation.groupHint')}
                 </p>
               </div>
             </div>
@@ -244,14 +250,14 @@ export function NewConversationDialog({
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search people you follow"
-              aria-label="Search people you follow"
+              placeholder={t('newConversation.searchPlaceholder')}
+              aria-label={t('newConversation.searchAria')}
               className="h-10 rounded-xl bg-secondary/40 pl-9 text-[13px] font-medium shadow-none focus-visible:ring-vivid-blue/20"
             />
           </div>
           {mode === 'group' && selectedIds.length > 0 && (
             <p className="mt-2 text-[11px] font-semibold text-vivid-blue">
-              {selectedIds.length} selected
+              {t('newConversation.selectedCount', { count: selectedIds.length })}
             </p>
           )}
         </div>
@@ -263,7 +269,9 @@ export function NewConversationDialog({
             </div>
           ) : isError ? (
             <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
-              <p className="text-sm font-bold text-foreground">Could not load people</p>
+              <p className="text-sm font-bold text-foreground">
+                {t('newConversation.loadPeopleError')}
+              </p>
               <Button
                 type="button"
                 variant="link"
@@ -271,7 +279,7 @@ export function NewConversationDialog({
                 onClick={() => refetch()}
                 className="h-auto px-0 text-xs font-semibold text-vivid-blue"
               >
-                Try again
+                {t('newConversation.tryAgain')}
               </Button>
             </div>
           ) : following.length === 0 ? (
@@ -280,9 +288,11 @@ export function NewConversationDialog({
                 <UsersRound className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-bold text-foreground">No one to message yet</p>
+                <p className="text-sm font-bold text-foreground">
+                  {t('newConversation.emptyTitle')}
+                </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Follow people and they will show up here.
+                  {t('newConversation.emptyDescription')}
                 </p>
               </div>
               <Link
@@ -290,14 +300,18 @@ export function NewConversationDialog({
                 onClick={() => onOpenChange(false)}
                 className="text-xs font-bold text-vivid-blue hover:underline"
               >
-                Find people to follow
+                {t('newConversation.findPeople')}
               </Link>
             </div>
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center gap-2 px-6 py-10 text-center">
               <Search className="h-5 w-5 text-muted-foreground" />
-              <p className="text-sm font-bold text-foreground">No matches</p>
-              <p className="text-xs text-muted-foreground">Try a different name.</p>
+              <p className="text-sm font-bold text-foreground">
+                {t('newConversation.noMatchesTitle')}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {t('newConversation.noMatchesDescription')}
+              </p>
             </div>
           ) : (
             <div className="space-y-0.5">
@@ -408,13 +422,13 @@ export function NewConversationDialog({
               type="button"
               variant="brand"
               loading={createGroup.isPending}
-              loadingText="Create group"
+              loadingText={t('newConversation.createGroup')}
               onClick={handleCreateGroup}
               disabled={!canCreateGroup}
               className="w-full rounded-xl"
             >
               <UsersRound className="size-4" />
-              Create group
+              {t('newConversation.createGroup')}
             </Button>
           </div>
         )}

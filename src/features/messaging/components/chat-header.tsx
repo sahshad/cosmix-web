@@ -1,6 +1,7 @@
 'use client';
 
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { BadgeCheck, ChevronLeft, UsersRound } from 'lucide-react';
 import { IconButton, UserAvatar } from '@/components/shared';
 import { cn } from '@/lib/utils';
@@ -26,10 +27,11 @@ export function ChatHeader({
   onBack,
   onOpenInfo,
 }: ChatHeaderProps) {
+  const t = useTranslations('messaging');
   const isGroup = isGroupConversation(conversation);
   const partner = getConversationPartner(conversation, currentUserId);
-  const title = getConversationTitle(conversation, currentUserId);
-  const subtitle = getConversationSubtitle(conversation, currentUserId);
+  const title = getConversationTitle(conversation, currentUserId, t);
+  const subtitle = getConversationSubtitle(conversation, currentUserId, t);
   const avatar = useAvatar(conversation, currentUserId);
   const profileHref =
     !isGroup && partner?.username ? `/profile/${partner.username}` : undefined;
@@ -37,7 +39,7 @@ export function ChatHeader({
   return (
     <header className="flex h-14 shrink-0 items-center gap-2.5 border-b border-border bg-background px-3 sm:h-16 sm:rounded-md sm:border sm:bg-card sm:px-4 sm:shadow-[0_12px_45px_rgb(0,0,0,0.04)]">
       <IconButton
-        label="Back to conversations"
+        label={t('chat.back')}
         icon={ChevronLeft}
         iconClassName="size-5"
         onClick={onBack}
@@ -81,11 +83,11 @@ export function ChatHeader({
       {isGroup ? (
         <>
           <span className="hidden shrink-0 rounded-full bg-vivid-blue/10 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-vivid-blue sm:inline-flex">
-            Group
+            {t('conversation.type.group')}
           </span>
           {onOpenInfo && (
             <IconButton
-              label="Group info"
+              label={t('chat.groupInfo')}
               icon={UsersRound}
               iconClassName="size-4"
               onClick={onOpenInfo}
@@ -95,7 +97,7 @@ export function ChatHeader({
         </>
       ) : (
         <span className="hidden shrink-0 rounded-full bg-vivid-blue/10 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-vivid-blue sm:inline-flex">
-          Direct
+          {t('conversation.type.direct')}
         </span>
       )}
     </header>

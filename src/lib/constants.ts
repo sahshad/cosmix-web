@@ -19,8 +19,21 @@ export const BRAND_COLOR_YELLOW = '#f8b301';
 export const BRAND_COLOR_PURPLE = '#8b5cf6';
 
 // ─── Navigation ───────────────────────────────────────────────────────────────
+export type NavLabelKey =
+  | 'home'
+  | 'explore'
+  | 'messages'
+  | 'communities'
+  | 'verified'
+  | 'lists'
+  | 'bookmarks'
+  | 'trending'
+  | 'following'
+  | 'profile'
+  | 'settings';
+
 export interface NavItem {
-  label: string;
+  labelKey: NavLabelKey;
   icon: React.ElementType;
   href: string;
   matchAll?: string[];
@@ -28,18 +41,18 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', icon: Home, href: '/', matchAll: ['/', '/dashboard'] },
-  { label: 'Explore', icon: Compass, href: '/explore' },
-  // { label: 'Notifications', icon: Bell, href: '/notifications', badge: 3 },
-  { label: 'Messages', icon: MessageCircle, href: '/messages' },
-  { label: 'Communities', icon: Users, href: '/communities' },
-  { label: 'Verified', icon: ShieldCheck, href: '/verified' },
-  { label: 'Lists', icon: List, href: '/lists' },
-  { label: 'Bookmarks', icon: Bookmark, href: '/bookmarks' },
-  { label: 'Trending', icon: TrendingUp, href: '/trending' },
-  { label: 'Following', icon: Users, href: '/following' },
-  { label: 'Profile', icon: User, href: '/profile' },
-  { label: 'Settings', icon: Settings, href: '/settings' },
+  { labelKey: 'home', icon: Home, href: '/', matchAll: ['/', '/dashboard'] },
+  { labelKey: 'explore', icon: Compass, href: '/explore' },
+  // { labelKey: 'notifications', icon: Bell, href: '/notifications', badge: 3 },
+  { labelKey: 'messages', icon: MessageCircle, href: '/messages' },
+  { labelKey: 'communities', icon: Users, href: '/communities' },
+  { labelKey: 'verified', icon: ShieldCheck, href: '/verified' },
+  { labelKey: 'lists', icon: List, href: '/lists' },
+  { labelKey: 'bookmarks', icon: Bookmark, href: '/bookmarks' },
+  { labelKey: 'trending', icon: TrendingUp, href: '/trending' },
+  { labelKey: 'following', icon: Users, href: '/following' },
+  { labelKey: 'profile', icon: User, href: '/profile' },
+  { labelKey: 'settings', icon: Settings, href: '/settings' },
 ];
 
 // ─── React Query Keys ─────────────────────────────────────────────────────────

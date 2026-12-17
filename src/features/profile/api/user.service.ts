@@ -5,6 +5,9 @@ export const userService = {
   updateProfile: (data: UpdateProfileRequest) =>
     http.put<UserProfileResponse>("/users/me", data),
 
+  updatePreferredLocale: (preferredLocale: string) =>
+    http.patch<MessageResponse>("/users/me/preferences", { preferredLocale }),
+
   getByUsername: (username: string) =>
     http.get<UserProfileResponse>(`/users/username/${username}`),
 

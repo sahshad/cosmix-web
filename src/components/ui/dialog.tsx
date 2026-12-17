@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useTranslations } from "next-intl"
 import { XIcon } from "lucide-react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
@@ -54,6 +55,7 @@ function DialogContent({
   showCloseButton?: boolean;
   position?: "center" | "top-right";
 }) {
+  const t = useTranslations("common")
   const isCenter = position === "center";
   const isTopRight = position === "top-right";
 
@@ -78,7 +80,7 @@ function DialogContent({
             className="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-4 right-4 rounded-full p-1.5 opacity-70 transition-opacity hover:opacity-100 hover:bg-secondary focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none z-20"
           >
             <XIcon className="size-4" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{t("actions.close")}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>

@@ -1,6 +1,7 @@
 'use client';
 
 import { MoreHorizontal, TrendingUp } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { PanelCard } from '@/components/shared/panel-card';
 import { SectionHeader } from '@/components/shared/section-header';
 import { Button } from '@/components/ui/button';
@@ -27,11 +28,15 @@ interface TrendingPanelProps {
 
 export function TrendingPanel({
   trends = DEFAULT_TRENDS,
-  title = 'Trending Now',
+  title,
 }: TrendingPanelProps) {
+  const t = useTranslations('widgets');
+  const locale = useLocale();
+  const resolvedTitle = title ?? t('trendingPanel.title');
+
   return (
     <PanelCard>
-      <SectionHeader icon={TrendingUp} label={title} iconColor="#f8b301" />
+      <SectionHeader icon={TrendingUp} label={resolvedTitle} iconColor="#f8b301" />
       <div className="space-y-4">
         {trends.map((trend) => (
           <Button
@@ -49,7 +54,7 @@ export function TrendingPanel({
                   #{trend.tag}
                 </p>
                 <p className="text-[12px] font-medium text-muted-foreground mt-0.5">
-                  {formatCount(trend.posts)} posts
+                  {t('trendingPanel.posts', { count: formatCount(trend.posts, undefined, locale) })}
                 </p>
               </div>
             </div>

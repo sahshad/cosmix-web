@@ -1,0 +1,113 @@
+{
+  "loadingMore": "Loading more...",
+  "labels": {
+    "you": "You",
+    "youLower": "you",
+    "me": "ME"
+  },
+  "post": {
+    "createTitle": "Create post",
+    "editTitle": "Edit post",
+    "actions": {
+      "edit": "Edit post",
+      "delete": "Delete post",
+      "unfollow": "Unfollow {username}",
+      "mute": "Mute {username}",
+      "report": "Report post"
+    },
+    "stats": {
+      "likes": "{count} likes",
+      "comments": "{count} comments",
+      "shares": "{count} shares"
+    },
+    "delete": {
+      "title": "Delete post?",
+      "description": "This can't be undone. The post will be permanently removed.",
+      "confirm": "Delete"
+    }
+  },
+  "actions": {
+    "like": "Like post",
+    "unlike": "Unlike post",
+    "likeLabel": "Like",
+    "comment": "Comment",
+    "focusCommentInput": "Focus comment input",
+    "share": "Share post",
+    "shareLabel": "Share",
+    "bookmark": "Bookmark post",
+    "saveLabel": "Save",
+    "post": "Post",
+    "posting": "Posting…",
+    "save": "Save",
+    "saving": "Saving…"
+  },
+  "comments": {
+    "mostRelevant": "Most relevant",
+    "close": "Close comments",
+    "empty": "No comments yet. Be the first to reply.",
+    "loading": "Loading…",
+    "viewMore": "View more comments",
+    "placeholder": "Write a comment...",
+    "send": "Send",
+    "edited": "Edited",
+    "options": "Comment options",
+    "edit": "Edit",
+    "delete": "Delete",
+    "like": "Like comment",
+    "unlike": "Unlike comment",
+    "reply": "Reply",
+    "cancelReply": "Cancel reply",
+    "replyTargetFallback": "them",
+    "replyPlaceholder": "Reply to {name}…",
+    "viewReplies": "{count, plural, one {View # reply} other {View # replies}}",
+    "hideReplies": "{count, plural, one {Hide # reply} other {Hide # replies}}",
+    "deleteTitle": "Delete comment?",
+    "deleteDescription": "This can't be undone. The comment will be permanently removed.",
+    "deleteConfirm": "Delete"
+  },
+  "composer": {
+    "placeholder": "What's sparking your imagination today?",
+    "addImage": "Add image",
+    "addPhotoVideo": "Add photo/video",
+    "addCodeBlock": "Add code block",
+    "addEmoji": "Add emoji",
+    "openFullComposer": "Open full composer",
+    "maxFilesPerPost": "Up to {count} files per post"
+  },
+  "audience": {
+    "prefix": "to",
+    "public": "Public",
+    "publicDescription": "Anyone can see it",
+    "followers": "Followers",
+    "followersDescription": "Only people who follow you",
+    "private": "Private",
+    "privateDescription": "Only you can see it"
+  },
+  "media": {
+    "postAttachment": "Post attachment",
+    "attached": "Attached media",
+    "removeAttachment": "Remove attachment",
+    "previous": "Previous media",
+    "next": "Next media",
+    "notImageOrVideo": "{name} isn't an image or video",
+    "tooLarge": "{name} is larger than {size}",
+    "maxFiles": "You can attach up to {count} files per post",
+    "uploadFailed": "Failed to upload media"
+  },
+  "toasts": {
+    "postCreated": "Post created successfully!",
+    "postCreateFailed": "Failed to create post",
+    "postLikeFailed": "Failed to like post",
+    "postUpdated": "Post updated",
+    "postUpdateFailed": "Failed to update post",
+    "postDeleted": "Post deleted",
+    "postDeleteFailed": "Failed to delete post",
+    "commentLikeFailed": "Failed to like comment",
+    "commentUpdateFailed": "Failed to update comment",
+    "commentDeleted": "Comment deleted",
+    "commentDeleteFailed": "Failed to delete comment",
+    "commentAdded": "Comment added!",
+    "commentAddFailed": "Failed to add comment.",
+    "replyAddFailed": "Failed to add reply."
+  }
+}

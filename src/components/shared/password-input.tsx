@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ComponentProps } from "react";
+import { useTranslations } from "next-intl";
 import { Eye, EyeOff } from "lucide-react";
 import { IconButton } from "@/components/shared/icon-button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +14,7 @@ type PasswordInputProps = Omit<ComponentProps<typeof Input>, "type">;
  * for the toggle so callers only pass their input styling.
  */
 export function PasswordInput({ className, ...props }: PasswordInputProps) {
+  const t = useTranslations("common");
   const [visible, setVisible] = useState(false);
 
   return (
@@ -23,7 +25,7 @@ export function PasswordInput({ className, ...props }: PasswordInputProps) {
         {...props}
       />
       <IconButton
-        label={visible ? "Hide password" : "Show password"}
+        label={visible ? t("a11y.hidePassword") : t("a11y.showPassword")}
         icon={visible ? EyeOff : Eye}
         onClick={() => setVisible((current) => !current)}
         className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:bg-transparent hover:text-vivid-blue"

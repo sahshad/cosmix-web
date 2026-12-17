@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useState } from "react"
-import Link from "next/link"
+import { useTranslations } from "next-intl"
+import { Link, useRouter } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -9,13 +10,13 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Separator } from "@/components/ui/separator"
 import { Check, Heart } from "lucide-react"
 import { PasswordInput } from "@/components/shared"
-import { useRouter } from "next/navigation"
 import { useSignup } from '@/features/auth/hooks/useAuth'
 import { AuthThemeToggle } from "@/features/auth/components"
 import { toast } from "sonner"
 import { extractApiError } from "@/lib/error"
 
 export default function SignupPage() {
+  const t = useTranslations("auth")
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -32,7 +33,7 @@ export default function SignupPage() {
       password,
     }, {
       onSuccess: () => {
-        toast.success("Signup successful");
+        toast.success(t("signup.success"));
         router.replace("/");
       },
       onError: (error: unknown) => {
@@ -60,8 +61,8 @@ export default function SignupPage() {
           
           {/* Header */}
           <div className="mb-6">
-            <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">Create an account</h2>
-            <p className="text-muted-foreground font-medium text-[15px]">Join the platform to begin creating.</p>
+            <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">{t("signup.title")}</h2>
+            <p className="text-muted-foreground font-medium text-[15px]">{t("signup.description")}</p>
           </div>
 
           {/* Social Logins */}
@@ -73,7 +74,7 @@ export default function SignupPage() {
                  <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
                  <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
               </svg>
-              Google
+              {t("common.google")}
             </Button>
           </div>
           
@@ -81,7 +82,7 @@ export default function SignupPage() {
           <div className="relative mb-6 flex items-center">
              <Separator className="flex-1 opacity-60 bg-border/60" />
              <span className="shrink-0 px-4 text-[11px] font-black text-muted-foreground uppercase tracking-widest">
-                Or continue with
+                {t("common.orContinueWith")}
              </span>
              <Separator className="flex-1 opacity-60 bg-border/60" />
           </div>
@@ -90,12 +91,12 @@ export default function SignupPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="name" className="text-[13px] font-bold text-foreground pl-1">
-                Name
+                {t("common.name")}
               </Label>
               <Input
                 id="name"
                 type="text"
-                placeholder="Jane Doe"
+                placeholder={t("signup.namePlaceholder")}
                 value={name}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
                 className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
@@ -105,12 +106,12 @@ export default function SignupPage() {
 
             <div className="space-y-1.5">
               <Label htmlFor="email" className="text-[13px] font-bold text-foreground pl-1">
-                Email
+                {t("common.email")}
               </Label>
               <Input
                 id="email"
                 type="email"
-                placeholder="m@example.com"
+                placeholder={t("common.emailPlaceholder")}
                 value={email}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                 className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
@@ -121,12 +122,12 @@ export default function SignupPage() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between pl-1">
                 <Label htmlFor="password" className="text-[13px] font-bold text-foreground">
-                   Password
+                   {t("common.password")}
                 </Label>
               </div>
               <PasswordInput
                 id="password"
-                placeholder="Create a password"
+                placeholder={t("signup.passwordPlaceholder")}
                 value={password}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
                 className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
@@ -137,13 +138,13 @@ export default function SignupPage() {
               {password.length > 0 && (
                 <div className="mt-2 space-y-1.5 pt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-black pl-1">
                     <span className={`transition-colors flex items-center ${hasMinLength ? 'text-vivid-blue' : 'text-muted-foreground'}`}>
-                        {hasMinLength ? <Check className="w-3.5 h-3.5 mr-1" /> : <div className="w-3 h-3 inline-block mr-1.5 rounded-full border border-muted opacity-50" />}8+ chars
+                        {hasMinLength ? <Check className="w-3.5 h-3.5 mr-1" /> : <div className="w-3 h-3 inline-block mr-1.5 rounded-full border border-muted opacity-50" />}{t("signup.requirementMinLength")}
                     </span>
                     <span className={`transition-colors flex items-center ${hasUppercase ? 'text-vivid-blue' : 'text-muted-foreground'}`}>
-                        {hasUppercase ? <Check className="w-3.5 h-3.5 mr-1" /> : <div className="w-3 h-3 inline-block mr-1.5 rounded-full border border-muted opacity-50" />}Uppercase
+                        {hasUppercase ? <Check className="w-3.5 h-3.5 mr-1" /> : <div className="w-3 h-3 inline-block mr-1.5 rounded-full border border-muted opacity-50" />}{t("signup.requirementUppercase")}
                     </span>
                     <span className={`transition-colors flex items-center ${hasNumber ? 'text-vivid-blue' : 'text-muted-foreground'}`}>
-                        {hasNumber ? <Check className="w-3.5 h-3.5 mr-1" /> : <div className="w-3 h-3 inline-block mr-1.5 rounded-full border border-muted opacity-50" />}Number
+                        {hasNumber ? <Check className="w-3.5 h-3.5 mr-1" /> : <div className="w-3 h-3 inline-block mr-1.5 rounded-full border border-muted opacity-50" />}{t("signup.requirementNumber")}
                     </span>
                 </div>
               )}
@@ -158,14 +159,18 @@ export default function SignupPage() {
                 className="rounded-lg border-border data-[state=checked]:bg-vivid-blue data-[state=checked]:text-white data-[state=checked]:border-vivid-blue transition-all h-4.5 w-4.5"
               />
               <Label htmlFor="terms" className="text-[13px] text-muted-foreground font-medium leading-relaxed cursor-pointer select-none mt-0.5">
-                I agree to the{" "}
-                <Link href="/terms" className="text-vivid-blue font-bold hover:underline">
-                  Terms of Service
-                </Link>{" "}
-                and{" "}
-                <Link href="/privacy" className="text-vivid-blue font-bold hover:underline">
-                  Privacy Policy
-                </Link>
+                {t.rich("signup.termsAgreement", {
+                  terms: (chunks) => (
+                    <Link href="/terms" className="text-vivid-blue font-bold hover:underline">
+                      {chunks}
+                    </Link>
+                  ),
+                  privacy: (chunks) => (
+                    <Link href="/privacy" className="text-vivid-blue font-bold hover:underline">
+                      {chunks}
+                    </Link>
+                  ),
+                })}
               </Label>
             </div>
 
@@ -173,19 +178,19 @@ export default function SignupPage() {
               type="submit"
               variant="brand"
               loading={signupMutation.isPending}
-              loadingText="Creating account..."
+              loadingText={t("signup.creatingAccount")}
               disabled={!acceptTerms}
               className="w-full h-12 rounded-xl text-[15px] font-bold transition-all mt-4 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/25 hover:-translate-y-0.5"
             >
-              Sign Up
+              {t("signup.signUp")}
             </Button>
           </form>
 
           {/* Sign In Link */}
           <p className="mt-8 text-center text-[14px] font-medium text-muted-foreground">
-            Already have an account?{" "}
+            {t("signup.alreadyHaveAccount")}{" "}
             <Link href="/login" className="text-vivid-blue font-black hover:underline">
-              Sign in
+              {t("signup.signIn")}
             </Link>
           </p>
         </div>
@@ -210,9 +215,9 @@ export default function SignupPage() {
                       <Heart className="text-white w-7 h-7 fill-current" />
                   </div>
 
-                  <h2 className="text-foreground dark:text-white text-[32px] font-bold mb-4 tracking-tight">Expand your horizon.</h2>
+                  <h2 className="text-foreground dark:text-white text-[32px] font-bold mb-4 tracking-tight">{t("signup.heroTitle")}</h2>
                   <p className="text-muted-foreground dark:text-white/70 text-sm font-medium leading-relaxed max-w-85">
-                     A meticulous network designed for modern creators. Scale your ideas rapidly and securely.
+                     {t("signup.heroDescription")}
                   </p>
                   
                   {/* Mature Interactive Color Bars */}
@@ -224,7 +229,7 @@ export default function SignupPage() {
               </div>
 
               <div className="mt-12 mr-4 text-muted-foreground dark:text-white/30 text-[11px] font-bold tracking-widest uppercase text-right">
-                 DEVELOPERS COMMUNITY
+                 {t("signup.heroFooter")}
               </div>
           </div>
       </div>

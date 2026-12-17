@@ -7,7 +7,11 @@ import { CenteredLoader } from "@/components/shared"
 import { useCurrentUser } from "@/features/auth/hooks/useAuth"
 import { useAuthStore } from "@/features/auth/store"
 import { useRealtimeEvents } from "@/features/realtime/hooks/useRealtime"
-import { useEffect } from "react"
+import { getLocaleDirection, isAppLocale } from "@/i18n/config"
+import { setLocaleAction } from "@/actions/locale"
+import { useRouter } from "@/i18n/navigation"
+import { useLocale } from "next-intl"
+import { useEffect, useRef } from "react"
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   useRealtimeEvents()
@@ -16,6 +20,9 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
   // const setUser = useAuthStore((state) => state.setUser)
   const setIsAuthenticated = useAuthStore((state) => state.setIsAuthenticated)
+  const locale = useLocale()
+  const router = useRouter()
+  const syncedUserIdRef = useRef<string | null>(null)
 
   useEffect(() => {
     if (user) {
@@ -23,6 +30,23 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       setIsAuthenticated(true)
     }
   }, [user, setIsAuthenticated])
+
+  useEffect(() => {
+    if (!user || syncedUserIdRef.current === user.id) return
+
+    syncedUserIdRef.current = user.id
+    const preferred = user.preferredLocale
+    if (!preferred || !isAppLocale(preferred) || preferred === locale) return
+
+    void (async () => {
+      const updated = await setLocaleAction(preferred)
+      if (!updated) return
+
+      document.documentElement.lang = preferred
+      document.documentElement.dir = getLocaleDirection(preferred)
+      router.refresh()
+    })()
+  }, [user, locale, router])
 
   if (!isAuthenticated && isLoading) {
     return <CenteredLoader className="h-screen items-center" size="2xl" spinnerClassName="text-vivid-blue" />

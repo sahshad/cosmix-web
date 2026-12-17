@@ -8,8 +8,8 @@ import {
   Sun,
   WandSparklesIcon,
 } from 'lucide-react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   Sidebar,
   SidebarContent,
@@ -22,7 +22,7 @@ import {
   useSidebar,
   SidebarMenuBadge,
 } from '@/components/ui/sidebar';
-import { UserAvatar } from '@/components/shared';
+import { LanguageSwitcher, UserAvatar } from '@/components/shared';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,7 +31,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Separator } from '@/components/ui/separator';
 import { useLogout } from '@/features/auth/hooks/useAuth';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/i18n/navigation';
 import { useTheme } from 'next-themes';
 import { NAV_ITEMS } from '@/lib/constants';
 import { useCurrentUser } from '@/features/auth/hooks/useAuth';
@@ -39,6 +39,9 @@ import { useUnreadCount } from '@/features/messaging/hooks/useMessaging';
 import { cn, formatCount, getAvatarPalette, getInitials } from '@/lib/utils';
 
 export function AppSidebar() {
+  const t = useTranslations('nav');
+  const tCommon = useTranslations('common');
+  const locale = useLocale();
   const { state, setOpenMobile } = useSidebar();
   const { data: user } = useCurrentUser();
   const { data: unreadMessages = 0 } = useUnreadCount();
@@ -72,6 +75,7 @@ export function AppSidebar() {
           ? item.matchAll.includes(pathname)
           : pathname === item.href;
         const badge = item.href === '/messages' ? unreadMessages : (item.badge ?? 0);
+        const label = t(item.labelKey);
 
         return (
           <SidebarMenuItem key={item.href}>
@@ -79,7 +83,7 @@ export function AppSidebar() {
               asChild
               isActive={isActive}
               className={`h-11 rounded-xl transition-all duration-300 relative group overflow-hidden text-muted-foreground hover:text-foreground hover:bg-transparent active:bg-transparent font-medium data-[active=true]:bg-vivid-blue/6 data-[active=true]:text-vivid-blue data-[active=true]:hover:text-vivid-blue data-[active=true]:font-semibold ${isCollapsed ? 'justify-center p-0 mt-1' : ''}`}
-              tooltip={item.label}
+              tooltip={label}
               onClick={() => setOpenMobile(false)}
             >
               <Link
@@ -96,10 +100,10 @@ export function AppSidebar() {
                 />
                 {!isCollapsed && (
                   <>
-                    <span className="text-[14px] truncate">{item.label}</span>
+                    <span className="text-[14px] truncate">{label}</span>
                     {badge > 0 && (
                       <SidebarMenuBadge className="bg-vivid-red text-white font-bold opacity-100 group-hover:scale-110 transition-transform">
-                        {formatCount(badge)}
+                        {formatCount(badge, undefined, locale)}
                       </SidebarMenuBadge>
                     )}
                   </>
@@ -129,7 +133,7 @@ export function AppSidebar() {
             </div>
             {!isCollapsed && (
               <span className="font-sans text-lg font-bold tracking-[0.2em] text-foreground transition-all duration-300 animate-in fade-in slide-in-from-left-2">
-                COSMIX
+                {t('brand')}
               </span>
             )}
           </Link>
@@ -147,7 +151,7 @@ export function AppSidebar() {
           <SidebarMenuItem>
             {isCollapsed && (
               <SidebarMenuButton
-                tooltip="Create Post"
+                tooltip={t('createPost')}
                 className="h-10 w-10 p-0 flex items-center justify-center rounded-xl bg-foreground text-background hover:bg-vivid-blue hover:text-white mx-auto shadow-md transition-all"
               >
                 <WandSparklesIcon className="h-5 w-5" />
@@ -155,6 +159,12 @@ export function AppSidebar() {
             )}
           </SidebarMenuItem>
         </SidebarMenu>
+
+        {!isCollapsed && (
+          <div className="px-2 pb-1">
+            <LanguageSwitcher />
+          </div>
+        )}
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -189,10 +199,10 @@ export function AppSidebar() {
                 className="flex items-center gap-3"
                 onClick={() => setOpenMobile(false)}
               >
-                <UserAvatar src={avatarUrl} alt="User" fallback={displayName?.[0] || 'U'} size="md" />
+                <UserAvatar src={avatarUrl} alt={tCommon('labels.user')} fallback={displayName?.[0] || tCommon('labels.fallbackInitial')} size="md" />
                 <div>
                   <p className="text-sm font-bold">{displayName}</p>
-                  <p className="text-xs text-muted-foreground">View profile</p>
+                  <p className="text-xs text-muted-foreground">{t('viewProfile')}</p>
                 </div>
               </Link>
             </DropdownMenuItem>
@@ -204,7 +214,7 @@ export function AppSidebar() {
             >
               <Link href="/settings" className="flex items-center w-full">
                 <Settings className="h-4 w-4 mr-3" />
-                Settings & Privacy
+                {t('settingsPrivacy')}
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -219,7 +229,7 @@ export function AppSidebar() {
               ) : (
                 <Moon className="h-4 w-4 mr-3" />
               )}
-              Toggle Theme
+              {t('toggleTheme')}
             </DropdownMenuItem>
             <Separator className="my-1" />
             <DropdownMenuItem
@@ -230,7 +240,7 @@ export function AppSidebar() {
               }}
             >
               <LogOut className="h-4 w-4 mr-3" />
-              Log out
+              {t('logout')}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

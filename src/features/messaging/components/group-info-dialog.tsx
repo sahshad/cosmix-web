@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Camera,
   Check,
@@ -29,6 +30,7 @@ import {
   canManageGroup,
   getConversationMemberCount,
   getConversationTitle,
+  type MessagingTranslator,
 } from '../lib/conversation';
 import { useAvatarUpload } from '../hooks/useAvatarUpload';
 import {
@@ -48,10 +50,10 @@ interface GroupInfoDialogProps {
   onLeft: () => void;
 }
 
-function roleLabel(role?: string): string {
-  if (role === 'owner') return 'Owner';
-  if (role === 'admin') return 'Admin';
-  return 'Member';
+function roleLabel(role: string | undefined, t: MessagingTranslator): string {
+  if (role === 'owner') return t('conversation.roles.owner');
+  if (role === 'admin') return t('conversation.roles.admin');
+  return t('conversation.roles.member');
 }
 
 function roleIcon(role?: string) {
@@ -68,6 +70,7 @@ export function GroupInfoDialog({
   onUpdated,
   onLeft,
 }: GroupInfoDialogProps) {
+  const t = useTranslations('messaging');
   const [name, setName] = useState('');
   const [addOpen, setAddOpen] = useState(false);
   const [addQuery, setAddQuery] = useState('');
@@ -101,9 +104,7 @@ export function GroupInfoDialog({
     !avatarUpload.isUploading &&
     !updateGroup.isPending;
 
-  const addMembersLabel = `Add ${selectedIds.length > 0 ? selectedIds.length : ''} ${
-    selectedIds.length === 1 ? 'member' : 'members'
-  }`.replace(/\s+/g, ' ');
+  const addMembersLabel = t('group.addMembers', { count: selectedIds.length });
 
   const availableFollowing = useMemo(() => {
     const term = addQuery.trim().toLowerCase();
@@ -133,8 +134,9 @@ export function GroupInfoDialog({
 
   if (!conversation) return null;
 
-  const title = getConversationTitle(conversation, currentUserId);
+  const title = getConversationTitle(conversation, currentUserId, t);
   const memberCount = getConversationMemberCount(conversation);
+  const currentRoleLabel = roleLabel(conversation.currentUserRole, t);
   const palette = getAvatarPalette(conversation.name || title);
   const avatarSrc = avatarUpload.avatarUrl || originalAvatarUrl;
 
@@ -170,7 +172,7 @@ export function GroupInfoDialog({
           avatarUpload.commit();
           avatarUpload.reset(updated.avatarUrl ?? '');
           onUpdated(updated);
-          toast.success('Group updated');
+          toast.success(t('toasts.groupUpdated'));
         },
       }
     );
@@ -193,7 +195,7 @@ export function GroupInfoDialog({
         setSelectedIds([]);
         setAddQuery('');
         setAddOpen(false);
-        toast.success('Members added');
+        toast.success(t('toasts.membersAdded'));
       },
     });
   };
@@ -209,7 +211,7 @@ export function GroupInfoDialog({
             (participant) => participant.id !== memberToRemove.id
           ),
         });
-        toast.success('Member removed');
+        toast.success(t('toasts.memberRemoved'));
         setMemberToRemove(null);
       },
     });
@@ -221,6 +223,7 @@ export function GroupInfoDialog({
         setLeaveOpen(false);
         onLeft();
         onOpenChange(false);
+        toast.success(t('toasts.leftGroup'));
       },
     });
   };
@@ -230,8 +233,10 @@ export function GroupInfoDialog({
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent className="gap-0 p-0 sm:max-w-md">
           <DialogHeader className="border-b border-border/70 px-5 py-4 pr-12">
-            <DialogTitle>Group info</DialogTitle>
-            <DialogDescription>{memberCount} members</DialogDescription>
+            <DialogTitle>{t('group.infoTitle')}</DialogTitle>
+            <DialogDescription>
+              {t('conversation.memberCount', { count: memberCount })}
+            </DialogDescription>
           </DialogHeader>
 
           <div className="min-h-0 flex-1 overflow-y-auto" style={{ maxHeight: '70dvh' }}>
@@ -242,7 +247,9 @@ export function GroupInfoDialog({
                   variant="ghost"
                   onClick={() => avatarInputRef.current?.click()}
                   disabled={!canManage || avatarUpload.isUploading}
-                  aria-label={canManage ? 'Change group avatar' : 'Group avatar'}
+                  aria-label={
+                    canManage ? t('group.changeAvatar') : t('group.avatarAria')
+                  }
                   className={cn(
                     'group relative h-auto w-auto shrink-0 rounded-2xl p-0 hover:bg-transparent',
                     !canManage && 'cursor-default'
@@ -281,7 +288,7 @@ export function GroupInfoDialog({
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                       maxLength={100}
-                      aria-label="Group name"
+                      aria-label={t('group.nameAria')}
                       className="h-10 rounded-xl bg-secondary/40 text-[13px] font-semibold shadow-none focus-visible:ring-vivid-blue/20"
                     />
                   ) : (
@@ -290,8 +297,9 @@ export function GroupInfoDialog({
                     </p>
                   )}
                   <p className="mt-1.5 text-[10.5px] font-medium text-muted-foreground">
-                    {roleLabel(conversation.currentUserRole)}
-                    {conversation.createdBy === currentUserId ? ' · created by you' : ''}
+                    {conversation.createdBy === currentUserId
+                      ? t('group.roleCreatedByYou', { role: currentRoleLabel })
+                      : currentRoleLabel}
                   </p>
                 </div>
               </div>
@@ -314,13 +322,13 @@ export function GroupInfoDialog({
                     size="sm"
                     variant="brand"
                     loading={updateGroup.isPending}
-                    loadingText="Save changes"
+                    loadingText={t('group.saveChanges')}
                     onClick={handleSave}
                     disabled={!canSave}
                     className="rounded-lg"
                   >
                     <Check className="size-3.5" />
-                    Save changes
+                    {t('group.saveChanges')}
                   </Button>
                 </div>
               )}
@@ -329,7 +337,7 @@ export function GroupInfoDialog({
             <div className="border-b border-border/70 p-4">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                  Members
+                  {t('group.members')}
                 </p>
                 {canManage && (
                   <Button
@@ -340,7 +348,7 @@ export function GroupInfoDialog({
                     className="h-8 rounded-full px-3 text-[11px] font-semibold"
                   >
                     <UserPlus className="h-3.5 w-3.5" />
-                    Add
+                    {t('group.add')}
                   </Button>
                 )}
               </div>
@@ -352,8 +360,8 @@ export function GroupInfoDialog({
                     <Input
                       value={addQuery}
                       onChange={(event) => setAddQuery(event.target.value)}
-                      placeholder="Search people"
-                      aria-label="Search people to add"
+                      placeholder={t('group.searchPeoplePlaceholder')}
+                      aria-label={t('group.searchPeopleAria')}
                       className="h-9 rounded-xl bg-background pl-8 text-[12px] shadow-none"
                     />
                   </div>
@@ -361,7 +369,7 @@ export function GroupInfoDialog({
                   <div className="mt-2 max-h-44 space-y-0.5 overflow-y-auto">
                     {availableFollowing.length === 0 ? (
                       <p className="px-2 py-3 text-center text-[11px] text-muted-foreground">
-                        No more people to add.
+                        {t('group.noMorePeople')}
                       </p>
                     ) : (
                       availableFollowing.map((user) => {
@@ -473,19 +481,21 @@ export function GroupInfoDialog({
                           </p>
                           {isSelf && (
                             <span className="text-[10px] font-bold text-vivid-blue">
-                              You
+                              {t('group.you')}
                             </span>
                           )}
                         </div>
                         <div className="flex items-center gap-1 text-[10.5px] font-medium text-muted-foreground">
                           {RoleIcon && <RoleIcon className="h-3 w-3" />}
-                          <span>{roleLabel(participant.role)}</span>
+                          <span>{roleLabel(participant.role, t)}</span>
                         </div>
                       </div>
 
                       {canRemove && (
                         <IconButton
-                          label={`Remove ${participant.displayName}`}
+                          label={t('group.removeMemberAria', {
+                            name: participant.displayName,
+                          })}
                           icon={UserMinus}
                           iconClassName="size-3.5"
                           size="icon-xs"
@@ -507,7 +517,7 @@ export function GroupInfoDialog({
                 className="w-full rounded-xl border-vivid-red/30 text-vivid-red hover:bg-vivid-red/10 hover:text-vivid-red"
               >
                 <UsersRound className="h-4 w-4" />
-                Leave group
+                {t('group.leave')}
               </Button>
             </div>
           </div>
@@ -519,13 +529,15 @@ export function GroupInfoDialog({
         onOpenChange={(next) => {
           if (!next) setMemberToRemove(null);
         }}
-        title="Remove member?"
+        title={t('group.removeConfirmTitle')}
         description={
           memberToRemove
-            ? `${memberToRemove.displayName} will no longer have access to this group.`
+            ? t('group.removeConfirmDescription', {
+                name: memberToRemove.displayName,
+              })
             : undefined
         }
-        confirmLabel="Remove"
+        confirmLabel={t('group.removeConfirmLabel')}
         destructive
         isConfirming={removeParticipant.isPending}
         onConfirm={handleRemoveMember}
@@ -534,9 +546,9 @@ export function GroupInfoDialog({
       <ConfirmDialog
         open={leaveOpen}
         onOpenChange={setLeaveOpen}
-        title="Leave group?"
-        description="You will stop receiving messages from this group."
-        confirmLabel="Leave"
+        title={t('group.leaveConfirmTitle')}
+        description={t('group.leaveConfirmDescription')}
+        confirmLabel={t('group.leaveConfirmLabel')}
         destructive
         isConfirming={leaveGroup.isPending}
         onConfirm={handleLeave}

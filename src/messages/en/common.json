@@ -1,0 +1,49 @@
+{
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving...",
+    "delete": "Delete",
+    "edit": "Edit",
+    "confirm": "Confirm",
+    "retry": "Retry",
+    "send": "Send",
+    "follow": "Follow",
+    "following": "Following",
+    "unfollow": "Unfollow",
+    "view": "View",
+    "hide": "Hide",
+    "close": "Close",
+    "loading": "Loading...",
+    "loadingMore": "Loading more...",
+    "markAllAsRead": "Mark all as read",
+    "pleaseWait": "Please wait…"
+  },
+  "a11y": {
+    "toggleTheme": "Toggle theme",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "moreOptions": "More options",
+    "notifications": "Notifications",
+    "resizePanels": "Resize panels",
+    "toggleSidebar": "Toggle Sidebar",
+    "sidebarTitle": "Sidebar",
+    "sidebarDescription": "Displays the mobile sidebar.",
+    "language": "Language"
+  },
+  "labels": {
+    "user": "User",
+    "you": "You",
+    "youLower": "you",
+    "someone": "Someone",
+    "unknown": "Unknown",
+    "notification": "Notification",
+    "confirm": "Confirm",
+    "fallbackInitial": "U"
+  },
+  "units": {
+    "posts": "posts",
+    "members": "members",
+    "replies": "replies"
+  }
+}

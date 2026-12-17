@@ -1,5 +1,9 @@
+import { useTranslations } from "next-intl";
 import { uploadToCloudinary } from "@/actions/upload";
 import { MediaItem } from "../types";
+
+/** Translator scoped to the `feed` namespace, as returned by `useTranslations("feed")`. */
+export type FeedTranslator = ReturnType<typeof useTranslations<"feed">>;
 
 export const MAX_MEDIA_ITEMS = 10;
 
@@ -17,18 +21,18 @@ function formatMb(bytes: number): string {
 }
 
 /** Client-side pre-check so oversized/invalid files are rejected instantly, without a round-trip. */
-function validateMediaFile(file: File): string | null {
+function validateMediaFile(file: File, t: FeedTranslator): string | null {
   const isImage = file.type.startsWith("image/");
   const isVideo = isVideoFile(file);
 
   if (!isImage && !isVideo) {
-    return `${file.name} isn't an image or video`;
+    return t("media.notImageOrVideo", { name: file.name });
   }
   if (isImage && file.size > MAX_IMAGE_SIZE_BYTES) {
-    return `${file.name} is larger than ${formatMb(MAX_IMAGE_SIZE_BYTES)}`;
+    return t("media.tooLarge", { name: file.name, size: formatMb(MAX_IMAGE_SIZE_BYTES) });
   }
   if (isVideo && file.size > MAX_VIDEO_SIZE_BYTES) {
-    return `${file.name} is larger than ${formatMb(MAX_VIDEO_SIZE_BYTES)}`;
+    return t("media.tooLarge", { name: file.name, size: formatMb(MAX_VIDEO_SIZE_BYTES) });
   }
   return null;
 }
@@ -36,19 +40,20 @@ function validateMediaFile(file: File): string | null {
 /** Validates newly-picked files against per-file rules and the per-post attachment cap. */
 export function pickMediaFiles(
   incoming: File[],
-  currentCount: number
+  currentCount: number,
+  t: FeedTranslator
 ): { valid: File[]; errors: string[] } {
   const errors: string[] = [];
   const valid: File[] = [];
 
   for (const file of incoming) {
-    const error = validateMediaFile(file);
+    const error = validateMediaFile(file, t);
     if (error) {
       errors.push(error);
       continue;
     }
     if (currentCount + valid.length >= MAX_MEDIA_ITEMS) {
-      errors.push(`You can attach up to ${MAX_MEDIA_ITEMS} files per post`);
+      errors.push(t("media.maxFiles", { count: MAX_MEDIA_ITEMS }));
       break;
     }
     valid.push(file);
@@ -62,7 +67,7 @@ type UploadMediaResult =
   | { success: false; error: string };
 
 /** Uploads multiple files to Cloudinary in parallel, preserving input order. */
-export async function uploadMediaFiles(files: File[]): Promise<UploadMediaResult> {
+export async function uploadMediaFiles(files: File[], t: FeedTranslator): Promise<UploadMediaResult> {
   const results = await Promise.all(
     files.map((file) => {
       const formData = new FormData();
@@ -73,7 +78,7 @@ export async function uploadMediaFiles(files: File[]): Promise<UploadMediaResult
 
   const failed = results.find((res) => !res.success);
   if (failed && !failed.success) {
-    return { success: false, error: failed.error || "Failed to upload media" };
+    return { success: false, error: failed.error || t("media.uploadFailed") };
   }
 
   const items = results.map((res) => {

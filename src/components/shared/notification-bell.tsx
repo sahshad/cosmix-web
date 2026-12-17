@@ -2,6 +2,7 @@
 
 import { Bell } from "lucide-react";
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { NotificationDialog } from "./notification-dialog";
 import { Button } from "@/components/ui/button";
 import { cn, formatCount, formatRelativeTime } from "@/lib/utils";
@@ -18,6 +19,8 @@ interface NotificationItemProps {
 }
 
 function NotificationItem({ notification }: NotificationItemProps) {
+  const locale = useLocale();
+
   return (
     <div
       className={cn(
@@ -33,7 +36,7 @@ function NotificationItem({ notification }: NotificationItemProps) {
           {notification.title}
         </p>
         <p className="text-sm text-muted-foreground truncate">{notification.body}</p>
-        <p className="text-xs text-muted-foreground mt-1">{formatRelativeTime(notification.createdAt)}</p>
+        <p className="text-xs text-muted-foreground mt-1">{formatRelativeTime(notification.createdAt, locale)}</p>
       </div>
     </div>
   );
@@ -54,6 +57,8 @@ function NotificationList({
   fetchNextPage,
   listRef
 }: NotificationListProps) {
+  const t = useTranslations("notifications");
+
   const handleScroll = useCallback(() => {
     const element = listRef.current;
     if (!element || !hasNextPage || isFetchingNextPage) return;
@@ -71,7 +76,7 @@ function NotificationList({
       ))}
       {isFetchingNextPage && (
         <div className="py-4 text-center text-muted-foreground">
-          Loading more...
+          {t("loadingMore")}
         </div>
       )}
     </div>
@@ -88,6 +93,8 @@ export function NotificationBell({
   className?: string;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const t = useTranslations("notifications");
+  const locale = useLocale();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -148,13 +155,13 @@ export function NotificationBell({
           "relative h-9 w-9 rounded-full hover:bg-secondary",
           className
         )}
-        aria-label="Notifications"
+        aria-label={t("ariaLabel")}
         aria-expanded={isOpen}
       >
         <Bell className="size-5 text-muted-foreground" />
         {liveUnreadCount > 0 && (
           <span className="absolute top-0 right-0 text-[10px] rounded-full min-w-4 h-4 px-1 flex items-center justify-center bg-red-600 text-white tabular-nums">
-            {formatCount(liveUnreadCount, { max: 99 })}
+            {formatCount(liveUnreadCount, { max: 99 }, locale)}
           </span>
         )}
       </Button>
@@ -162,16 +169,16 @@ export function NotificationBell({
       <NotificationDialog
         open={isOpen}
         onClose={handleClose}
-        title="Notifications"
+        title={t("title")}
         position="top-right"
         className={cn(dialogWidth, maxHeight)}
-        actionLabel="Mark all as read"
+        actionLabel={t("markAllAsRead")}
         onAction={markAllAsRead}
       >
         {isLoading ? (
-          <div className="py-8 text-center text-muted-foreground">Loading...</div>
+          <div className="py-8 text-center text-muted-foreground">{t("loading")}</div>
         ) : notifications.length === 0 ? (
-          <div className="py-8 text-center text-muted-foreground">No notifications yet</div>
+          <div className="py-8 text-center text-muted-foreground">{t("empty")}</div>
         ) : (
           <NotificationList
             notifications={notifications}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Heart, Pencil, Reply, Trash2 } from "lucide-react";
 import { ConfirmDialog, InlineEditField, OptionsMenu, UserAvatar } from "@/components/shared";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,8 @@ interface CommentNodeProps {
 }
 
 export function CommentNode({ comment, depth, postId, composerUser }: CommentNodeProps) {
+  const t = useTranslations("feed");
+  const locale = useLocale();
   const [repliesOpen, setRepliesOpen] = useState(false);
   const [replyBoxOpen, setReplyBoxOpen] = useState(false);
   const [replyText, setReplyText] = useState("");
@@ -65,7 +68,7 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
           setReplyBoxOpen(false);
           setRepliesOpen(true);
         },
-        onError: () => toast.error("Failed to add reply."),
+        onError: () => toast.error(t("toasts.replyAddFailed")),
       }
     );
   };
@@ -92,25 +95,25 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
                 </span>
                 <span className="text-muted-foreground/50 text-[4px] self-center">●</span>
                 <span className="text-muted-foreground text-[11px]">
-                  {formatRelativeTime(comment.createdAt)}
+                  {formatRelativeTime(comment.createdAt, locale)}
                 </span>
                 {comment.updatedAt && (
                   <>
                     <span className="text-muted-foreground/50 text-[4px] self-center">●</span>
-                    <span className="text-muted-foreground text-[11px] shrink-0">Edited</span>
+                    <span className="text-muted-foreground text-[11px] shrink-0">{t("comments.edited")}</span>
                   </>
                 )}
               </div>
               {comment.isOwner && !isEditing && (
                 <OptionsMenu
                   size="sm"
-                  ariaLabel="Comment options"
+                  ariaLabel={t("comments.options")}
                   triggerClassName="-mt-0.5 -mr-1"
                   items={[
-                    { icon: Pencil, label: "Edit", onClick: startEdit },
+                    { icon: Pencil, label: t("comments.edit"), onClick: startEdit },
                     {
                       icon: Trash2,
-                      label: "Delete",
+                      label: t("comments.delete"),
                       onClick: () => setIsDeleteConfirmOpen(true),
                       disabled: isDeleting,
                       destructive: true,
@@ -147,7 +150,7 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
               variant="ghost"
               size="xs"
               onClick={() => toggleLike({ id: comment.id, isLiked: comment.isLiked })}
-              aria-label={comment.isLiked ? "Unlike comment" : "Like comment"}
+              aria-label={comment.isLiked ? t("comments.unlike") : t("comments.like")}
               aria-pressed={comment.isLiked}
               className={cn(
                 "h-auto gap-1 px-0 text-[11.5px] font-medium hover:bg-transparent transition-colors",
@@ -155,7 +158,7 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
               )}
             >
               <Heart className={cn("size-3", comment.isLiked && "fill-current")} />
-              {formatCount(comment.likesCount)}
+              {formatCount(comment.likesCount, undefined, locale)}
             </Button>
             {depth < 2 && (
               <Button
@@ -163,7 +166,7 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
                 variant="ghost"
                 size="xs"
                 onClick={() => setReplyBoxOpen((v) => !v)}
-                aria-label={replyBoxOpen ? "Cancel reply" : "Reply"}
+                aria-label={replyBoxOpen ? t("comments.cancelReply") : t("comments.reply")}
                 aria-expanded={replyBoxOpen}
                 className="h-auto w-auto p-0 text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors"
               >
@@ -179,8 +182,9 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
                 aria-expanded={repliesOpen}
                 className="h-auto px-0 text-[11.5px] font-medium text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors"
               >
-                {repliesOpen ? "Hide" : "View"} {formatCount(comment.repliesCount)}{" "}
-                {comment.repliesCount === 1 ? "reply" : "replies"}
+                {t(repliesOpen ? "comments.hideReplies" : "comments.viewReplies", {
+                  count: comment.repliesCount,
+                })}
               </Button>
             )}
           </div>
@@ -192,7 +196,9 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
                 value={replyText}
                 onChange={setReplyText}
                 onSubmit={handleReplySubmit}
-                placeholder={`Reply to ${comment.user?.displayName?.split(" ")[0] ?? "them"}…`}
+                placeholder={t("comments.replyPlaceholder", {
+                  name: comment.user?.displayName?.split(" ")[0] ?? t("comments.replyTargetFallback"),
+                })}
                 isSubmitting={isSubmittingReply}
                 compact
                 autoFocus
@@ -223,9 +229,9 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
       <ConfirmDialog
         open={isDeleteConfirmOpen}
         onOpenChange={setIsDeleteConfirmOpen}
-        title="Delete comment?"
-        description="This can't be undone. The comment will be permanently removed."
-        confirmLabel="Delete"
+        title={t("comments.deleteTitle")}
+        description={t("comments.deleteDescription")}
+        confirmLabel={t("comments.deleteConfirm")}
         destructive
         isConfirming={isDeleting}
         onConfirm={() =>

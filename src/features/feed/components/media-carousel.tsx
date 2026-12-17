@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ImageIcon, Video } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { IconButton } from "@/components/shared";
 import { cn } from "@/lib/utils";
 import { Media } from "../types";
@@ -12,6 +13,7 @@ interface MediaCarouselProps {
 }
 
 export function MediaCarousel({ items }: MediaCarouselProps) {
+  const t = useTranslations("feed");
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +55,7 @@ export function MediaCarousel({ items }: MediaCarouselProps) {
             ) : (
               <Image
                 src={item.url}
-                alt="Post attachment"
+                alt={t("media.postAttachment")}
                 fill
                 sizes="(max-width: 640px) 100vw, 600px"
                 className="object-cover"
@@ -75,7 +77,7 @@ export function MediaCarousel({ items }: MediaCarouselProps) {
         <>
           {activeIndex > 0 && (
             <IconButton
-              label="Previous media"
+              label={t("media.previous")}
               icon={ChevronLeft}
               iconClassName="size-4.5"
               onClick={() => scrollToIndex(activeIndex - 1)}
@@ -84,7 +86,7 @@ export function MediaCarousel({ items }: MediaCarouselProps) {
           )}
           {activeIndex < items.length - 1 && (
             <IconButton
-              label="Next media"
+              label={t("media.next")}
               icon={ChevronRight}
               iconClassName="size-4.5"
               onClick={() => scrollToIndex(activeIndex + 1)}

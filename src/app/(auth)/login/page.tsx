@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useState } from "react"
-import Link from "next/link"
+import { useTranslations } from "next-intl"
+import { Link, useRouter } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -12,9 +13,9 @@ import { useLogin } from "@/features/auth/hooks/useAuth"
 import { AuthThemeToggle, AuthLogo } from "@/features/auth/components"
 import { toast } from "sonner"
 import { extractApiError } from "@/lib/error"
-import { useRouter } from "next/navigation"
 
 export default function LoginPage() {
+  const t = useTranslations("auth")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const loginMutation = useLogin()
@@ -28,7 +29,7 @@ export default function LoginPage() {
       password,
     }, {
       onSuccess: () => {
-        toast.success("Login successful")
+        toast.success(t("login.success"))
         router.replace("/")
       },
       onError: (error: unknown) => {
@@ -61,10 +62,10 @@ export default function LoginPage() {
                   </div>
 
                   <h2 className="text-foreground dark:text-white text-[32px] font-bold mb-4 tracking-tight flex items-center gap-3">
-                      Welcome to Cosmix <Sparkles className="w-6 h-6 text-vivid-yellow" />
+                      {t("login.heroTitle")} <Sparkles className="w-6 h-6 text-vivid-yellow" />
                   </h2>
                   <p className="text-muted-foreground dark:text-white/70 text-sm font-medium leading-relaxed max-w-85">
-                     A vibrant layer for authentic connections. We blend high-performance infrastructure with a universe of color.
+                     {t("login.heroDescription")}
                   </p>
                   
                   {/* Mature Interactive Color Bars */}
@@ -76,7 +77,7 @@ export default function LoginPage() {
               </div>
               
               <div className="mt-12 ml-4 text-muted-foreground dark:text-white/30 text-[11px] font-bold tracking-widest uppercase">
-                 © 2024 COSMIX STUDIOS
+                 {t("login.copyright")}
               </div>
           </div>
       </div>
@@ -92,8 +93,8 @@ export default function LoginPage() {
 
           {/* Header */}
           <div className="mb-8">
-            <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">Welcome back</h2>
-            <p className="text-muted-foreground font-medium text-[15px]">Please enter your details to sign in.</p>
+            <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">{t("login.title")}</h2>
+            <p className="text-muted-foreground font-medium text-[15px]">{t("login.description")}</p>
           </div>
 
           {/* Social Logins */}
@@ -105,7 +106,7 @@ export default function LoginPage() {
                  <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
                  <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
               </svg>
-              Google
+              {t("common.google")}
             </Button>
           </div>
           
@@ -113,7 +114,7 @@ export default function LoginPage() {
           <div className="relative mb-6 flex items-center">
              <Separator className="flex-1 opacity-60 bg-border/60" />
              <span className="shrink-0 px-4 text-[11px] font-black text-muted-foreground uppercase tracking-widest">
-                Or continue with
+                {t("common.orContinueWith")}
              </span>
              <Separator className="flex-1 opacity-60 bg-border/60" />
           </div>
@@ -122,12 +123,12 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="email" className="text-[13px] font-bold text-foreground pl-1">
-                Email
+                {t("common.email")}
               </Label>
               <Input
                 id="email"
                 type="email"
-                placeholder="m@example.com"
+                placeholder={t("common.emailPlaceholder")}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
@@ -138,15 +139,15 @@ export default function LoginPage() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between pl-1">
                 <Label htmlFor="password" className="text-[13px] font-bold text-foreground">
-                   Password
+                   {t("common.password")}
                 </Label>
                 <Link href="/forgot-password" className="text-[12px] font-black text-vivid-blue hover:underline transition-colors">
-                  Forgot password?
+                   {t("login.forgotPassword")}
                 </Link>
               </div>
               <PasswordInput
                 id="password"
-                placeholder="Enter your password"
+                placeholder={t("login.passwordPlaceholder")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
@@ -158,18 +159,18 @@ export default function LoginPage() {
               type="submit"
               variant="brand"
               loading={loginMutation.isPending}
-              loadingText="Signing in..."
+              loadingText={t("login.signingIn")}
               className="w-full h-12 rounded-xl text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
             >
-              Sign In
+              {t("login.signIn")}
             </Button>
           </form>
 
           {/* Sign Up Link */}
           <p className="mt-8 text-center text-[14px] font-medium text-muted-foreground">
-             Don&apos;t have an account?{" "}
+             {t("login.noAccount")}{" "}
             <Link href="/signup" className="text-vivid-blue font-black hover:underline">
-              Sign up
+              {t("login.signUp")}
             </Link>
           </p>
 

@@ -1,5 +1,6 @@
 import React from "react";
 import { TrendingUp } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { formatCount } from "@/lib/utils";
 
 const trendingTopics = [
@@ -11,11 +12,14 @@ const trendingTopics = [
 ];
 
 export function TrendingTopics() {
+  const t = useTranslations("explore");
+  const locale = useLocale();
+
   return (
     <div>
       <h2 className="text-lg font-extrabold mb-4 flex items-center gap-2 text-foreground">
         <TrendingUp className="h-5 w-5 text-vivid-blue" />
-        Trending in Cosmos
+        {t("trendingTopics.title")}
       </h2>
       <div className="flex gap-4 overflow-x-auto py-4 -mx-6 px-6 lg:mx-0 lg:px-0 custom-scrollbar snap-x">
         {trendingTopics.map((topic, idx) => (
@@ -29,7 +33,7 @@ export function TrendingTopics() {
                 #{topic.tag}
               </span>
               <span className="text-sm font-medium text-white/80">
-                {formatCount(topic.posts)} posts
+                {t("trendingTopics.posts", { count: formatCount(topic.posts, undefined, locale) })}
               </span>
             </div>
           </div>

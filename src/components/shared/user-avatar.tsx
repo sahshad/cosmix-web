@@ -1,4 +1,5 @@
 import { CSSProperties } from 'react';
+import { useTranslations } from 'next-intl';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 
@@ -34,8 +35,8 @@ const sizeMap = {
  */
 export function UserAvatar({
   src,
-  alt = 'User',
-  fallback = 'U',
+  alt,
+  fallback,
   size = 'md',
   showOnlineDot = false,
   ringOnHover = false,
@@ -44,6 +45,10 @@ export function UserAvatar({
   imageClassName,
   fallbackClassName,
 }: UserAvatarProps) {
+  const t = useTranslations('common');
+  const resolvedAlt = alt ?? t('labels.user');
+  const resolvedFallback = fallback ?? t('labels.fallbackInitial');
+
   return (
     <div className="relative shrink-0">
       <Avatar
@@ -54,8 +59,8 @@ export function UserAvatar({
         )}
         style={{ '--ring-color': `${ringColor}4d` } as RingColorStyle}
       >
-        <AvatarImage src={src} alt={alt} className={imageClassName} />
-        <AvatarFallback className={fallbackClassName}>{fallback}</AvatarFallback>
+        <AvatarImage src={src} alt={resolvedAlt} className={imageClassName} />
+        <AvatarFallback className={fallbackClassName}>{resolvedFallback}</AvatarFallback>
       </Avatar>
       {showOnlineDot && (
         <div

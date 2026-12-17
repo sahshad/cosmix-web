@@ -1,0 +1,8 @@
+{
+  "title": "Notifications",
+  "markAllAsRead": "Mark all as read",
+  "loading": "Loading...",
+  "empty": "No notifications yet",
+  "loadingMore": "Loading more...",
+  "ariaLabel": "Notifications"
+}

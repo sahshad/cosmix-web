@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { useTranslations } from 'next-intl';
 import { MapPin, Link as LinkIcon, X } from 'lucide-react';
 import { useCurrentUser } from '@/features/auth/hooks/useAuth';
 import { useEditProfileForm } from '../hooks/useEditProfileForm';
@@ -25,6 +26,7 @@ interface EditProfileDialogProps {
 const BIO_MAX_LENGTH = 500;
 
 export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps) {
+  const t = useTranslations('profile');
   const { data: user } = useCurrentUser();
   const form = useEditProfileForm({ open, user, onSaved: () => onOpenChange(false) });
 
@@ -37,13 +39,13 @@ export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent showCloseButton={false} className="p-0 gap-0 max-h-[90dvh] overflow-hidden flex flex-col">
         <DialogHeader className="shrink-0 bg-background flex-row items-start justify-between gap-4 space-y-0 px-6 pt-5 pb-4 border-b border-border">
-            <DialogTitle>Edit profile</DialogTitle>
+            <DialogTitle>{t('editDialog.title')}</DialogTitle>
           <DialogClose
             className="shrink-0 p-1.5 text-muted-foreground opacity-70 transition-opacity hover:opacity-100 hover:text-foreground"
             disabled={form.isSaving}
           >
             <X className="size-4" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{t('editDialog.close')}</span>
           </DialogClose>
         </DialogHeader>
 
@@ -61,7 +63,7 @@ export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps
 
           <div className="space-y-1.5">
             <Label htmlFor="displayName" className="text-[13px] font-bold text-foreground pl-1">
-              Display name
+              {t('editDialog.displayNameLabel')}
             </Label>
             <Input
               id="displayName"
@@ -76,7 +78,7 @@ export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps
 
           <div className="space-y-1.5">
             <Label htmlFor="username" className="text-[13px] font-bold text-foreground pl-1">
-              Username
+              {t('editDialog.usernameLabel')}
             </Label>
             <div className="relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground text-[14px] font-bold">
@@ -96,7 +98,7 @@ export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps
           <div className="space-y-1.5">
             <div className="flex items-center justify-between pl-1">
               <Label htmlFor="bio" className="text-[13px] font-bold text-foreground">
-                Bio
+                {t('editDialog.bioLabel')}
               </Label>
               <span className="text-[11px] font-bold text-muted-foreground">
                 {form.bio.length}/{BIO_MAX_LENGTH}
@@ -104,7 +106,7 @@ export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps
             </div>
             <Textarea
               id="bio"
-              placeholder="Tell people about yourself"
+              placeholder={t('editDialog.bioPlaceholder')}
               value={form.bio}
               onChange={(e) => form.setBio(e.target.value.slice(0, BIO_MAX_LENGTH))}
               maxLength={BIO_MAX_LENGTH}
@@ -115,14 +117,14 @@ export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="website" className="text-[13px] font-bold text-foreground pl-1">
-                Website
+                {t('editDialog.websiteLabel')}
               </Label>
               <div className="relative">
                 <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-vivid-green" />
                 <Input
                   id="website"
                   type="text"
-                  placeholder="yoursite.com"
+                  placeholder={t('editDialog.websitePlaceholder')}
                   value={form.website}
                   onChange={(e) => form.setWebsite(e.target.value)}
                   maxLength={255}
@@ -133,14 +135,14 @@ export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps
 
             <div className="space-y-1.5">
               <Label htmlFor="location" className="text-[13px] font-bold text-foreground pl-1">
-                Location
+                {t('editDialog.locationLabel')}
               </Label>
               <div className="relative">
                 <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-vivid-red" />
                 <Input
                   id="location"
                   type="text"
-                  placeholder="San Francisco, CA"
+                  placeholder={t('editDialog.locationPlaceholder')}
                   value={form.location}
                   onChange={(e) => form.setLocation(e.target.value)}
                   maxLength={255}
@@ -152,7 +154,7 @@ export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps
 
           <div className="space-y-1.5">
             <Label htmlFor="dateOfBirth" className="text-[13px] font-bold text-foreground pl-1">
-              Date of birth
+              {t('editDialog.dateOfBirthLabel')}
             </Label>
             <Input
               id="dateOfBirth"
@@ -173,18 +175,18 @@ export function EditProfileDialog({ open, onOpenChange }: EditProfileDialogProps
               onClick={() => handleOpenChange(false)}
               disabled={form.isSaving}
             >
-              Cancel
+              {t('editDialog.cancel')}
             </Button>
             <Button
               type="submit"
               size="sm"
               variant="brand"
               loading={form.isSaving}
-              loadingText="Saving..."
+              loadingText={t('editDialog.saving')}
               className="h-9 rounded-xl font-bold"
               disabled={form.isUploadingAvatar || form.isUploadingCover}
             >
-              Save changes
+              {t('editDialog.saveChanges')}
             </Button>
           </DialogFooter>
         </form>

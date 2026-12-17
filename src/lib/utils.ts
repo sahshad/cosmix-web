@@ -39,38 +39,32 @@ export function getAvatarPalette(seed?: string) {
   return AVATAR_PALETTE[hash % AVATAR_PALETTE.length]
 }
 
-export function formatRelativeTime(input: unknown): string {
+export function formatRelativeTime(input: unknown, locale: string): string {
   if (!input) return ""
   const date = new Date(input as string | number | Date)
   if (Number.isNaN(date.getTime())) return ""
 
+  const formatter = new Intl.RelativeTimeFormat(locale, { numeric: "auto" })
   const diffSec = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000))
-  if (diffSec < 60) return "now"
+  if (diffSec < 60) return formatter.format(0, "second")
 
   const diffMin = Math.floor(diffSec / 60)
-  if (diffMin < 60) return `${diffMin}m`
+  if (diffMin < 60) return formatter.format(-diffMin, "minute")
 
   const diffHour = Math.floor(diffMin / 60)
-  if (diffHour < 24) return `${diffHour}h`
+  if (diffHour < 24) return formatter.format(-diffHour, "hour")
 
   const diffDay = Math.floor(diffHour / 24)
-  if (diffDay < 7) return `${diffDay}d`
+  if (diffDay < 7) return formatter.format(-diffDay, "day")
 
   const diffWeek = Math.floor(diffDay / 7)
-  if (diffDay < 30) return `${diffWeek}w`
+  if (diffDay < 30) return formatter.format(-diffWeek, "week")
 
   const diffMonth = Math.floor(diffDay / 30)
-  if (diffMonth < 12) return `${diffMonth}mo`
+  if (diffMonth < 12) return formatter.format(-diffMonth, "month")
 
-  return `${Math.floor(diffDay / 365)}y`
+  return formatter.format(-Math.floor(diffDay / 365), "year")
 }
-
-const COMPACT_UNITS = [
-  { threshold: 1e12, suffix: "t" },
-  { threshold: 1e9, suffix: "b" },
-  { threshold: 1e6, suffix: "m" },
-  { threshold: 1e3, suffix: "k" },
-]
 
 export interface FormatCountOptions {
   /** Caps the rendered value: anything above `max` renders as "<max>+". */
@@ -87,29 +81,24 @@ function toCountNumber(value: unknown): number | null {
 }
 
 /**
- * Formats a count compactly: 1234 -> "1.2k", 1500000 -> "1.5m", 999 -> "999".
- * Values under 1000 are shown as-is, one decimal is used below ten units
- * ("1.2k") and none from ten units up ("12k").
+ * Formats a count compactly using locale-aware notation:
+ * 1234 -> "1.2K", 1500000 -> "1.5M", 999 -> "999".
  */
-export function formatCount(value: unknown, options: FormatCountOptions = {}): string {
+export function formatCount(
+  value: unknown,
+  options: FormatCountOptions | undefined,
+  locale: string
+): string {
   const count = toCountNumber(value)
-  if (count === null) return "0"
+  if (count === null) return new Intl.NumberFormat(locale).format(0)
 
-  const { max } = options
-  if (max !== undefined && count > max) return `${max}+`
-
-  const sign = count < 0 ? "-" : ""
-  const abs = Math.abs(count)
-
-  if (abs < 1000) return `${sign}${Math.round(abs)}`
-
-  for (let i = COMPACT_UNITS.length - 1; i >= 0; i--) {
-    const { threshold, suffix } = COMPACT_UNITS[i]
-    const scaled = abs / threshold
-    const rounded = Number(scaled.toFixed(scaled < 10 ? 1 : 0))
-    // Rounding can overflow into the next unit (999_999 -> 1000k -> 1m).
-    if (rounded < 1000) return `${sign}${rounded}${suffix}`
+  const { max } = options ?? {}
+  if (max !== undefined && count > max) {
+    return `${new Intl.NumberFormat(locale).format(max)}+`
   }
 
-  return `${sign}${Math.round(abs)}`
+  return new Intl.NumberFormat(locale, {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(count)
 }

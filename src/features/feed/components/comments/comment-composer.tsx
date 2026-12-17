@@ -1,6 +1,7 @@
 "use client";
 
 import { RefObject } from "react";
+import { useTranslations } from "next-intl";
 import { Send } from "lucide-react";
 import { UserAvatar } from "@/components/shared";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,7 @@ export function CommentComposer({
   autoFocus,
   inputRef,
 }: CommentComposerProps) {
+  const t = useTranslations("feed");
   const palette = getAvatarPalette(avatarUser.username);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -82,7 +84,7 @@ export function CommentComposer({
           "shrink-0 rounded-[6px] shadow-none disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100",
           compact ? "size-8" : "size-9"
         )}
-        aria-label="Send"
+        aria-label={t("comments.send")}
       >
         <Send className={compact ? "size-3" : "size-3.5"} />
       </Button>

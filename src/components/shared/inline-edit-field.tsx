@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -34,6 +35,8 @@ export function InlineEditField({
   textareaClassName,
   variant = "button",
 }: InlineEditFieldProps) {
+  const t = useTranslations("common");
+
   return (
     <div className={className}>
       <Textarea
@@ -53,7 +56,7 @@ export function InlineEditField({
             onClick={onCancel}
             disabled={isSaving}
           >
-            Cancel
+            {t("actions.cancel")}
           </Button>
           <Button
             type="button"
@@ -62,10 +65,10 @@ export function InlineEditField({
             onClick={onSave}
             disabled={isSaving || !value.trim()}
             loading={isSaving}
-            loadingText="Saving..."
+            loadingText={t("actions.saving")}
             className="shadow-none"
           >
-            Save
+            {t("actions.save")}
           </Button>
         </div>
       ) : (
@@ -78,7 +81,7 @@ export function InlineEditField({
             disabled={isSaving}
             className="h-auto px-0 text-[11.5px] font-semibold text-muted-foreground hover:bg-transparent hover:text-foreground"
           >
-            Cancel
+            {t("actions.cancel")}
           </Button>
           <Button
             type="button"
@@ -87,10 +90,10 @@ export function InlineEditField({
             onClick={onSave}
             disabled={isSaving || !value.trim()}
             loading={isSaving}
-            loadingText="Save"
+            loadingText={t("actions.save")}
             className="h-auto px-0 text-[11.5px] font-semibold hover:bg-transparent hover:text-vivid-blue"
           >
-            Save
+            {t("actions.save")}
           </Button>
         </div>
       )}

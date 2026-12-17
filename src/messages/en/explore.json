@@ -1,0 +1,20 @@
+{
+  "search": {
+    "placeholder": "Search people, topics, or keywords..."
+  },
+  "trendingTopics": {
+    "title": "Trending in Cosmos",
+    "posts": "{count} posts"
+  },
+  "discoverCreators": {
+    "title": "Discover Creators"
+  },
+  "feed": {
+    "title": "Explore Feed"
+  },
+  "sidebar": {
+    "topCommunities": "Top Communities",
+    "members": "{count} members",
+    "popularTopics": "Popular Topics"
+  }
+}

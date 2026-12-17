@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { ProfileHeader, ProfileData, ProfileTabs, ProfileGallery } from '@/features/profile/components';
 import { TrendingPanel } from '@/components/widgets/trending-panel';
 import { SuggestedUsers } from '@/components/widgets/suggested-users';
@@ -11,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { useSidebar } from '@/components/ui/sidebar';
 
 export default function ProfilePage() {
+  const t = useTranslations('profile');
   const { data: user, isLoading: isUserLoading } = useCurrentUser();
   const { data: posts = [], isLoading: isPostsLoading } = useUserPosts(user?.id);
   const { mutate: toggleLike } = useLikePost();
@@ -90,9 +92,9 @@ export default function ProfilePage() {
         )}
       >
         <ProfileGallery posts={posts} onSelectPost={setScrollToPostId} />
-        <SuggestedUsers title="Picks for You" iconColor="var(--brand-primary)" />
+        <SuggestedUsers title={t('sidebar.picksForYou')} iconColor="var(--brand-primary)" />
         <TrendingPanel
-          title="Trending in Cosmos"
+          title={t('sidebar.trendingInCosmos')}
           trends={[
             { tag: 'CosmixDesign', posts: 12000, rank: '01' },
             { tag: 'MatureWeb', posts: 8000, rank: '02' },

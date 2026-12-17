@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -27,12 +28,14 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
+  confirmLabel,
+  cancelLabel,
   onConfirm,
   isConfirming = false,
   destructive = false,
 }: ConfirmDialogProps) {
+  const t = useTranslations("common");
+
   return (
     <Dialog open={open} onOpenChange={(next) => !isConfirming && onOpenChange(next)}>
       <DialogContent className="sm:max-w-sm">
@@ -47,16 +50,16 @@ export function ConfirmDialog({
             onClick={() => onOpenChange(false)}
             disabled={isConfirming}
           >
-            {cancelLabel}
+            {cancelLabel ?? t("actions.cancel")}
           </Button>
           <Button
             type="button"
             variant={destructive ? "destructive" : "default"}
             onClick={onConfirm}
             loading={isConfirming}
-            loadingText="Please wait…"
+            loadingText={t("actions.pleaseWait")}
           >
-            {confirmLabel}
+            {confirmLabel ?? t("actions.confirm")}
           </Button>
         </DialogFooter>
       </DialogContent>

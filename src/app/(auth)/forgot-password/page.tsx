@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useState } from "react"
-import Link from "next/link"
+import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -12,6 +13,7 @@ import { toast } from "sonner"
 import { extractApiError } from "@/lib/error"
 
 export default function ForgotPasswordPage() {
+  const t = useTranslations("auth")
   const [email, setEmail] = useState("")
   const [submitted, setSubmitted] = useState(false)
   const forgotPasswordMutation = useForgotPassword()
@@ -48,9 +50,9 @@ export default function ForgotPasswordPage() {
             <>
               {/* Header */}
               <div className="mb-8">
-                <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">Forgot your password?</h2>
+                <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">{t("forgotPassword.title")}</h2>
                 <p className="text-muted-foreground font-medium text-[15px]">
-                  Enter the email associated with your account and we&apos;ll send you a link to reset your password.
+                  {t("forgotPassword.description")}
                 </p>
               </div>
 
@@ -58,12 +60,12 @@ export default function ForgotPasswordPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="email" className="text-[13px] font-bold text-foreground pl-1">
-                    Email
+                    {t("common.email")}
                   </Label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="m@example.com"
+                    placeholder={t("common.emailPlaceholder")}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
@@ -75,10 +77,10 @@ export default function ForgotPasswordPage() {
                   type="submit"
                   variant="brand"
                   loading={forgotPasswordMutation.isPending}
-                  loadingText="Sending link..."
+                  loadingText={t("forgotPassword.sendingLink")}
                   className="w-full h-12 rounded-xl text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
                 >
-                  Send reset link
+                  {t("forgotPassword.sendResetLink")}
                 </Button>
               </form>
             </>
@@ -86,19 +88,18 @@ export default function ForgotPasswordPage() {
             <AuthStatusPanel
               icon={Mail}
               tone="info"
-              title="Check your email"
-              description={
-                <>
-                  If an account exists for <span className="text-foreground font-bold">{email}</span>, we&apos;ve sent a link to reset your password. The link expires in 15 minutes.
-                </>
-              }
+              title={t("forgotPassword.sentTitle")}
+              description={t.rich("forgotPassword.sentDescription", {
+                email,
+                strong: (chunks) => <span className="text-foreground font-bold">{chunks}</span>,
+              })}
             >
               <Button
                 variant="outline"
                 className="mt-8 h-11 rounded-xl border-border hover:border-vivid-blue/40 hover:text-vivid-blue font-bold"
                 onClick={() => setSubmitted(false)}
               >
-                Use a different email
+                {t("forgotPassword.useDifferentEmail")}
               </Button>
             </AuthStatusPanel>
           )}
@@ -109,7 +110,7 @@ export default function ForgotPasswordPage() {
             className="mt-8 flex items-center justify-center gap-1.5 text-[14px] font-bold text-muted-foreground hover:text-vivid-blue transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to login
+            {t("common.backToLogin")}
           </Link>
 
         </div>

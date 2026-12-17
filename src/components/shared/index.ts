@@ -13,3 +13,4 @@ export { PanelCard } from './panel-card';
 export { EmptyState } from './empty-state';
 export { UserListItem } from './user-list-item';
 export { Spinner, CenteredLoader } from './spinner';
+export { LanguageSwitcher } from './language-switcher';

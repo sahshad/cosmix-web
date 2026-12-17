@@ -1,3 +1,5 @@
+import type { MessagingTranslator } from './conversation';
+
 function toDate(value?: string): Date | null {
   if (!value) return null;
   const date = new Date(value);
@@ -12,14 +14,21 @@ function isSameDay(a: Date, b: Date): boolean {
   );
 }
 
-export function formatMessageTime(value?: string): string {
+export function formatMessageTime(
+  value: string | undefined,
+  locale: string
+): string {
   const date = toDate(value);
   if (!date) return '';
 
-  return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  return date.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });
 }
 
-export function formatMessageDate(value?: string): string {
+export function formatMessageDate(
+  value: string | undefined,
+  locale: string,
+  t: MessagingTranslator
+): string {
   const date = toDate(value);
   if (!date) return '';
 
@@ -27,10 +36,10 @@ export function formatMessageDate(value?: string): string {
   const yesterday = new Date(today);
   yesterday.setDate(today.getDate() - 1);
 
-  if (isSameDay(date, today)) return 'Today';
-  if (isSameDay(date, yesterday)) return 'Yesterday';
+  if (isSameDay(date, today)) return t('message.today');
+  if (isSameDay(date, yesterday)) return t('message.yesterday');
 
-  return date.toLocaleDateString([], {
+  return date.toLocaleDateString(locale, {
     month: 'short',
     day: 'numeric',
     year: date.getFullYear() === today.getFullYear() ? undefined : 'numeric',

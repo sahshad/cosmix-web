@@ -11,6 +11,7 @@ export type User = {
   bio?: string;
   website?: string;
   location?: string;
+  preferredLocale?: string;
   dateOfBirth: string;
   lastSeenAt?: string;
   followersCount: number;

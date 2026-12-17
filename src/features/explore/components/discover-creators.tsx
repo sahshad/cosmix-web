@@ -1,5 +1,6 @@
 import React from 'react';
 import { Users } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { Card } from '@/components/ui/card';
 import { UserListItem } from '@/components/shared';
 
@@ -11,11 +12,13 @@ const suggestedCreators = [
 ];
 
 export function DiscoverCreators() {
+    const t = useTranslations('explore');
+
     return (
         <div>
             <h2 className="text-lg font-extrabold mb-4 flex items-center gap-2 text-foreground">
                 <Users className="h-5 w-5 text-vivid-green" />
-                Discover Creators
+                {t('discoverCreators.title')}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {suggestedCreators.map((creator) => (

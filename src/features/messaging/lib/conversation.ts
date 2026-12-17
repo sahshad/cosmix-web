@@ -1,4 +1,7 @@
+import type { useTranslations } from 'next-intl';
 import type { Conversation, MessagingUser } from '../types';
+
+export type MessagingTranslator = ReturnType<typeof useTranslations<'messaging'>>;
 
 export function isGroupConversation(conversation: Conversation): boolean {
   return conversation.type === 'group';
@@ -24,14 +27,19 @@ export function getConversationPartner(
 
 export function getConversationTitle(
   conversation: Conversation,
-  currentUserId?: string
+  currentUserId: string | undefined,
+  t: MessagingTranslator
 ): string {
   if (isGroupConversation(conversation)) {
-    return conversation.name?.trim() || 'Group chat';
+    return conversation.name?.trim() || t('conversation.groupChat');
   }
 
   const partner = getConversationPartner(conversation, currentUserId);
-  return partner?.displayName || partner?.username || 'Conversation';
+  return (
+    partner?.displayName ||
+    partner?.username ||
+    t('conversation.fallbackTitle')
+  );
 }
 
 export function getConversationAvatarUrl(
@@ -47,45 +55,60 @@ export function getConversationAvatarUrl(
 
 export function getConversationAvatarSeed(
   conversation: Conversation,
-  currentUserId?: string
+  currentUserId: string | undefined,
+  t: MessagingTranslator
 ): string {
   if (isGroupConversation(conversation)) {
-    return conversation.name?.trim() || getConversationTitle(conversation, currentUserId);
+    return (
+      conversation.name?.trim() ||
+      getConversationTitle(conversation, currentUserId, t)
+    );
   }
 
   const partner = getConversationPartner(conversation, currentUserId);
-  return partner?.username || partner?.displayName || 'Conversation';
+  return (
+    partner?.username ||
+    partner?.displayName ||
+    t('conversation.fallbackTitle')
+  );
 }
 
 export function getConversationPreview(
   conversation: Conversation,
-  currentUserId?: string
+  currentUserId: string | undefined,
+  t: MessagingTranslator
 ): string {
   const lastMessage = conversation.lastMessage;
-  if (!lastMessage) return 'No messages yet';
+  if (!lastMessage) return t('conversation.noMessagesYet');
 
   if (isGroupConversation(conversation)) {
     const sender = lastMessage.sender;
     const senderName =
       lastMessage.senderId === currentUserId
-        ? 'You'
-        : sender?.displayName || sender?.username || 'Someone';
+        ? t('conversation.you')
+        : sender?.displayName ||
+          sender?.username ||
+          t('conversation.someone');
 
-    return `${senderName}: ${lastMessage.content}`;
+    return t('conversation.senderPrefix', {
+      sender: senderName,
+      content: lastMessage.content,
+    });
   }
 
   return lastMessage.senderId === currentUserId
-    ? `You: ${lastMessage.content}`
+    ? t('conversation.youPrefix', { content: lastMessage.content })
     : lastMessage.content;
 }
 
 export function getConversationSubtitle(
   conversation: Conversation,
-  currentUserId?: string
+  currentUserId: string | undefined,
+  t: MessagingTranslator
 ): string {
   if (isGroupConversation(conversation)) {
     const count = conversation.participants.length;
-    return `${count} member${count === 1 ? '' : 's'}`;
+    return t('conversation.memberCount', { count });
   }
 
   const partner = getConversationPartner(conversation, currentUserId);

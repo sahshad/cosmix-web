@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { useRouter } from '@/i18n/navigation';
 import {
   Calendar,
   MapPin,
@@ -36,11 +37,11 @@ export interface ProfileData {
   isVerified: boolean;
 }
 
-function formatJoinDate(dateString?: string): string | undefined {
+function formatJoinDate(dateString: string | undefined, locale: string): string | undefined {
   if (!dateString) return undefined;
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return undefined;
-  return `Joined ${date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`;
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(date);
 }
 
 interface ProfileHeaderProps {
@@ -58,8 +59,11 @@ export function ProfileHeader({
 }: ProfileHeaderProps) {
   const [editOpen, setEditOpen] = useState(false);
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations('profile');
   const createConversation = useCreateDirectConversation();
-  const joinDate = formatJoinDate(profile.createdAt);
+  const joinDateValue = formatJoinDate(profile.createdAt, locale);
+  const joinDate = joinDateValue ? t('header.joined', { date: joinDateValue }) : undefined;
   const authorPalette = getAvatarPalette(profile?.username || profile?.displayName);
 
   const handleMessage = () => {
@@ -79,7 +83,7 @@ export function ProfileHeader({
         {profile.coverImageUrl ? (
           <Image
             src={profile.coverImageUrl}
-            alt="Profile Banner"
+            alt={t('header.bannerAlt')}
             fill
             sizes="(max-width: 1024px) 100vw, 800px"
             priority
@@ -112,12 +116,12 @@ export function ProfileHeader({
                 size="sm"
                 variant="brand"
                 loading={createConversation.isPending}
-                loadingText="Message"
+                loadingText={t('header.message')}
                 onClick={handleMessage}
                 className="h-8 rounded-full px-4 text-[11px] font-extrabold uppercase tracking-wider"
               >
                 <MessageCircle className="size-3.5" />
-                Message
+                {t('header.message')}
               </Button>
             )}
 
@@ -128,7 +132,7 @@ export function ProfileHeader({
                 className="h-10 rounded-full border border-border font-extrabold px-4 transition-all shadow-md active:scale-95 text-[11px] uppercase tracking-wider"
               >
                 <Pencil className="h-3 w-3" />
-                Edit Profile
+                {t('header.editProfile')}
               </Button>
             ) : (
               <FollowButton
@@ -199,10 +203,10 @@ export function ProfileHeader({
               className="group h-auto gap-1.5 px-0 hover:bg-transparent"
             >
               <span className="text-base font-bold text-foreground group-hover:underline">
-                {formatCount(profile.following)}
+                {formatCount(profile.following, undefined, locale)}
               </span>
               <span className="text-[12px] font-bold text-muted-foreground uppercase tracking-wider">
-                Following
+                {t('header.following')}
               </span>
             </Button>
             <Button
@@ -212,10 +216,10 @@ export function ProfileHeader({
               className="group h-auto gap-1.5 px-0 hover:bg-transparent"
             >
               <span className="text-base font-bold text-foreground group-hover:underline">
-                {formatCount(profile.followers)}
+                {formatCount(profile.followers, undefined, locale)}
               </span>
               <span className="text-[12px] font-bold text-muted-foreground uppercase tracking-wider">
-                Followers
+                {t('header.followers')}
               </span>
             </Button>
           </div>

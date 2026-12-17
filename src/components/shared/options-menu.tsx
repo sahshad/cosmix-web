@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Fragment, ReactNode } from "react";
 import { LucideIcon, MoreHorizontal } from "lucide-react";
 import {
@@ -58,10 +59,12 @@ export function OptionsMenu({
   size = "md",
   align = "end",
   side,
-  ariaLabel = "More options",
+  ariaLabel,
   triggerClassName,
 }: OptionsMenuProps) {
+  const t = useTranslations("common");
   const s = SIZE_STYLES[size];
+  const label = ariaLabel ?? t("a11y.moreOptions");
 
   return (
     <DropdownMenu>
@@ -69,7 +72,7 @@ export function OptionsMenu({
         <Button
           variant="ghost"
           size="icon"
-          aria-label={ariaLabel}
+          aria-label={label}
           className={cn(
             s.trigger,
             "rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground shrink-0",

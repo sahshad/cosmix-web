@@ -1,11 +1,13 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { NotificationBell, IconButton } from '@/components/shared';
 
 export function MobileHeader() {
+  const t = useTranslations('nav');
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
 
@@ -39,12 +41,12 @@ export function MobileHeader() {
     >
       <div className="flex items-center gap-4">
         <SidebarTrigger className="h-9 w-9 bg-secondary/50 rounded-lg text-vivid-blue" />
-        <span className="text-sm font-black tracking-widest text-vivid-blue">COSMIX</span>
+        <span className="text-sm font-black tracking-widest text-vivid-blue">{t('brand')}</span>
       </div>
 
       <div className="flex items-center gap-3">
         <IconButton
-          label="Search"
+          label={t('search')}
           icon={Search}
           iconClassName="size-5"
           className="h-9 w-9 text-muted-foreground hover:bg-secondary"

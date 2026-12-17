@@ -1,5 +1,6 @@
 import React from 'react';
 import { Compass } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { PostCard, PostData } from '@/features/feed/components';
 
 // const discoverPosts: PostData[] = [
@@ -62,11 +63,13 @@ import { PostCard, PostData } from '@/features/feed/components';
 // ];
 
 export function ExploreFeed({ posts, onLike }: { posts: PostData[]; onLike: (postId: number | string, isLiked: boolean) => void }) {
+    const t = useTranslations('explore');
+
     return (
         <div>
             <h2 className="text-lg font-extrabold mb-4 flex items-center gap-2 text-foreground">
                 <Compass className="h-5 w-5 text-vivid-yellow" />
-                Explore Feed
+                {t('feed.title')}
             </h2>
             <div className="space-y-8">
                 {posts.map((post) => (

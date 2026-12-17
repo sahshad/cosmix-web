@@ -1,26 +1,26 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server";
 
-export function proxy(req: NextRequest) {
-  const refreshToken = req.cookies.get("refresh_token")?.value
-  const { pathname } = req.nextUrl
+export default function proxy(req: NextRequest) {
+  const refreshToken = req.cookies.get("refresh_token")?.value;
+  const { pathname } = req.nextUrl;
 
   const isAuthRoute =
-    pathname.startsWith("/login") || pathname.startsWith("/signup")
+    pathname === "/login" || pathname.startsWith("/login/") ||
+    pathname === "/signup" || pathname.startsWith("/signup/");
 
-  const isProtectedRoute =
-    pathname === "/" || pathname.startsWith("/profile")
+  const isProtectedRoute = pathname === "/" || pathname.startsWith("/profile");
 
   if (refreshToken && isAuthRoute) {
-    return NextResponse.redirect(new URL("/", req.url))
+    return NextResponse.redirect(new URL("/", req.url));
   }
 
   if (!refreshToken && isProtectedRoute) {
-    return NextResponse.redirect(new URL("/login", req.url))
+    return NextResponse.redirect(new URL("/login", req.url));
   }
 
-  return NextResponse.next()
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/", "/profile/:path*", "/login", "/signup"],
-}
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+};

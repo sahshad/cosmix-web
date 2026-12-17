@@ -1,5 +1,6 @@
 import React from 'react';
 import { Users, Star, Activity } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { PanelCard } from '@/components/shared/panel-card';
 import { SectionHeader } from '@/components/shared/section-header';
 import { cn, formatCount } from '@/lib/utils';
@@ -8,11 +9,14 @@ interface ExploreSidebarProps {
 }
 
 export function ExploreSidebar({className}:ExploreSidebarProps) {
+    const t = useTranslations('explore');
+    const locale = useLocale();
+
     return (
         <div className={cn("space-y-8 hidden lg:block lg:h-full lg:min-h-0 lg:overflow-y-auto lg:pr-1", className)}>
             {/* Top Communities */}
             <PanelCard>
-                <SectionHeader icon={Star} label="Top Communities" iconColor="#8b5cf6" />
+                <SectionHeader icon={Star} label={t('sidebar.topCommunities')} iconColor="#8b5cf6" />
                 <div className="space-y-4">
                     {[
                         { name: 'Frontend Devs', members: 124000, color: 'var(--brand-primary)' },
@@ -26,7 +30,7 @@ export function ExploreSidebar({className}:ExploreSidebarProps) {
                                 </div>
                                 <div>
                                     <p className="font-bold text-[14px] text-foreground">{community.name}</p>
-                                    <p className="text-[12px] font-medium text-muted-foreground">{formatCount(community.members)} members</p>
+                                    <p className="text-[12px] font-medium text-muted-foreground">{t('sidebar.members', { count: formatCount(community.members, undefined, locale) })}</p>
                                 </div>
                             </div>
                         </div>
@@ -36,7 +40,7 @@ export function ExploreSidebar({className}:ExploreSidebarProps) {
 
             {/* Popular Topics - List Format */}
             <PanelCard>
-                <SectionHeader icon={Activity} label="Popular Topics" iconColor="#f84b4b" />
+                <SectionHeader icon={Activity} label={t('sidebar.popularTopics')} iconColor="#f84b4b" />
                 <div className="space-y-4">
                     {[
                         { topic: 'Artificial Intelligence', category: 'Technology' },

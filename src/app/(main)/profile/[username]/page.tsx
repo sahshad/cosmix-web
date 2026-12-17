@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { isAxiosError } from 'axios';
 import { ProfileHeader, ProfileData, ProfileTabs, ProfileGallery } from '@/features/profile/components';
 import { TrendingPanel } from '@/components/widgets/trending-panel';
@@ -14,6 +15,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/shared';
 
 export default function UserProfilePage() {
+  const t = useTranslations('profile');
   const { username } = useParams<{ username: string }>();
   const { data: currentUser } = useCurrentUser();
   const {
@@ -76,7 +78,7 @@ export default function UserProfilePage() {
   if (notFound) {
     return (
       <div className="max-w-312.5 mx-auto px-3 py-3 sm:p-6">
-        <EmptyState message={`No one goes by @${username} here.`} />
+        <EmptyState message={t('notFound.message', { username })} />
       </div>
     );
   }
@@ -115,9 +117,9 @@ export default function UserProfilePage() {
       {/* Right Column */}
       <div className="space-y-3 sm:space-y-8 hidden lg:block lg:h-full lg:min-h-0 lg:overflow-y-auto lg:pr-1">
         <ProfileGallery posts={posts} onSelectPost={setScrollToPostId} />
-        <SuggestedUsers title="Picks for You" iconColor="var(--brand-primary)" />
+        <SuggestedUsers title={t('sidebar.picksForYou')} iconColor="var(--brand-primary)" />
         <TrendingPanel
-          title="Trending in Cosmos"
+          title={t('sidebar.trendingInCosmos')}
           trends={[
             { tag: 'CosmixDesign', posts: 12000, rank: '01' },
             { tag: 'MatureWeb', posts: 8000, rank: '02' },

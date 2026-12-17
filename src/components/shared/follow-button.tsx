@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useEffect, useState } from 'react';
@@ -17,6 +18,7 @@ export default function FollowButton({
   disabled,
   className,
 }: FollowButtonProps) {
+  const t = useTranslations('common');
   const [isFollowing, setIsFollowing] = useState(initialFollowing);
 
   // Keeps the button in sync when isFollowing arrives asynchronously (e.g. after a profile fetch).
@@ -44,7 +46,7 @@ export default function FollowButton({
         className
       )}
     >
-      {isFollowing ? 'Following' : 'Follow'}
+      {isFollowing ? t('actions.following') : t('actions.follow')}
     </Button>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import { useTranslations } from 'next-intl';
 import { getAvatarPalette, getInitials } from '@/lib/utils';
 import {
   getConversationAvatarSeed,
@@ -22,26 +23,30 @@ export function useAvatar(
   conversation?: Conversation | null,
   currentUserId?: string
 ): ConversationAvatar {
+  const t = useTranslations('messaging');
+
   return useMemo(() => {
     if (!conversation) {
       return {
         src: undefined,
-        alt: 'Conversation',
+        alt: t('conversation.fallbackTitle'),
         fallback: '?',
         palette: getAvatarPalette(),
         isGroup: false,
       };
     }
 
-    const title = getConversationTitle(conversation, currentUserId);
+    const title = getConversationTitle(conversation, currentUserId, t);
     const isGroup = isGroupConversation(conversation);
 
     return {
       src: getConversationAvatarUrl(conversation, currentUserId),
       alt: title,
       fallback: getInitials(title),
-      palette: getAvatarPalette(getConversationAvatarSeed(conversation, currentUserId)),
+      palette: getAvatarPalette(
+        getConversationAvatarSeed(conversation, currentUserId, t)
+      ),
       isGroup,
     };
-  }, [conversation, currentUserId]);
+  }, [conversation, currentUserId, t]);
 }

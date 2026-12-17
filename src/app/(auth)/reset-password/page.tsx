@@ -1,8 +1,9 @@
 "use client"
 
 import React, { Suspense, useState } from "react"
-import Link from "next/link"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useTranslations } from "next-intl"
+import { useSearchParams } from "next/navigation"
+import { Link, useRouter } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { CheckCircle2, XCircle } from "lucide-react"
@@ -13,6 +14,7 @@ import { toast } from "sonner"
 import { extractApiError } from "@/lib/error"
 
 function ResetPasswordForm() {
+  const t = useTranslations("auth")
   const searchParams = useSearchParams()
   const token = searchParams.get("token") ?? ""
   const router = useRouter()
@@ -28,7 +30,7 @@ function ResetPasswordForm() {
     e.preventDefault()
 
     if (newPassword !== confirmPassword) {
-      toast.error("New passwords do not match")
+      toast.error(t("resetPassword.mismatchToast"))
       return
     }
 
@@ -64,45 +66,45 @@ function ResetPasswordForm() {
             <AuthStatusPanel
               icon={CheckCircle2}
               tone="success"
-              title="Password reset"
-              description="Your password has been changed successfully. You can now sign in with your new password."
+              title={t("resetPassword.successTitle")}
+              description={t("resetPassword.successDescription")}
             >
               <Button
                 variant="brand"
                 className="mt-8 w-full h-12 rounded-xl text-[15px] font-bold transition-all shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
                 onClick={() => router.replace("/login")}
               >
-                Continue to login
+                {t("common.continueToLogin")}
               </Button>
             </AuthStatusPanel>
           ) : !token ? (
             <AuthStatusPanel
               icon={XCircle}
               tone="error"
-              title="Invalid reset link"
-              description="This password reset link is missing or malformed. Please request a new one."
+              title={t("resetPassword.invalidTitle")}
+              description={t("resetPassword.invalidDescription")}
             >
               <Link href="/forgot-password" className="mt-8 text-[14px] font-black text-vivid-blue hover:underline">
-                Request a new link
+                {t("resetPassword.requestNewLink")}
               </Link>
             </AuthStatusPanel>
           ) : (
             <>
               <div className="mb-8">
-                <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">Reset your password</h2>
+                <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">{t("resetPassword.title")}</h2>
                 <p className="text-muted-foreground font-medium text-[15px]">
-                  Choose a new password for your account.
+                  {t("resetPassword.description")}
                 </p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="newPassword" className="text-[13px] font-bold text-foreground pl-1">
-                    New password
+                    {t("resetPassword.newPassword")}
                   </Label>
                   <PasswordInput
                     id="newPassword"
-                    placeholder="Create a new password"
+                    placeholder={t("resetPassword.newPasswordPlaceholder")}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     minLength={8}
@@ -114,18 +116,18 @@ function ResetPasswordForm() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="confirmPassword" className="text-[13px] font-bold text-foreground pl-1">
-                    Confirm new password
+                    {t("resetPassword.confirmPassword")}
                   </Label>
                   <PasswordInput
                     id="confirmPassword"
-                    placeholder="Re-enter your new password"
+                    placeholder={t("resetPassword.confirmPasswordPlaceholder")}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
                     required
                   />
                   {!passwordsMatch && (
-                    <p className="text-[12px] font-bold text-destructive pl-1 pt-1">Passwords do not match</p>
+                    <p className="text-[12px] font-bold text-destructive pl-1 pt-1">{t("resetPassword.mismatchInline")}</p>
                   )}
                 </div>
 
@@ -133,11 +135,11 @@ function ResetPasswordForm() {
                   type="submit"
                   variant="brand"
                   loading={resetPasswordMutation.isPending}
-                  loadingText="Resetting..."
+                  loadingText={t("resetPassword.resetting")}
                   disabled={!passwordsMatch}
                   className="w-full h-12 rounded-xl text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
                 >
-                  Reset password
+                  {t("resetPassword.submit")}
                 </Button>
               </form>
             </>
@@ -148,7 +150,7 @@ function ResetPasswordForm() {
               href="/login"
               className="mt-8 text-center text-[14px] font-bold text-muted-foreground hover:text-vivid-blue transition-colors"
             >
-              Back to login
+              {t("common.backToLogin")}
             </Link>
           )}
 

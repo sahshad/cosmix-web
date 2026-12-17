@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "../ui/dialog";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,7 @@ interface NotificationDialogProps {
 export function NotificationDialog({
     open,
     onClose,
-    title = "Notification",
+    title,
     message,
     children,
     actionLabel,
@@ -28,11 +29,14 @@ export function NotificationDialog({
     className,
     position = "center"
 }: NotificationDialogProps) {
+    const t = useTranslations("common");
+    const resolvedTitle = title ?? t("labels.notification");
+
     return (
         <Dialog open={open} onOpenChange={onClose}>
             <DialogContent showCloseButton={true} position={position} className={cn(position === "top-right" ? "md:max-w-md" : "sm:max-w-sm", className)}>
                 <DialogHeader className="shrink-0 bg-background/95 backdrop-blur-sm border-b border-border px-6 py-4">
-                    <DialogTitle>{title}</DialogTitle>
+                    <DialogTitle>{resolvedTitle}</DialogTitle>
                     {message && <DialogDescription>{message}</DialogDescription>}
                 </DialogHeader>
                 <div className="flex-1 overflow-y-auto p-2">
@@ -47,7 +51,7 @@ export function NotificationDialog({
                                 onClose();
                             }}
                         >
-                            {actionLabel || "Confirm"}
+                            {actionLabel ?? t("labels.confirm")}
                         </Button>
                     </DialogFooter>
                 )}

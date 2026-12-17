@@ -1,0 +1,58 @@
+{
+  "header": {
+    "bannerAlt": "Profile Banner",
+    "message": "Message",
+    "editProfile": "Edit Profile",
+    "joined": "Joined {date}",
+    "following": "Following",
+    "followers": "Followers"
+  },
+  "tabs": {
+    "posts": "Posts",
+    "replies": "Replies",
+    "likes": "Likes",
+    "emptyPosts": "No posts yet.",
+    "emptyReplies": "No cosmic replies yet.",
+    "emptyLikes": "No cosmic likes yet.",
+    "loadingMore": "Loading more..."
+  },
+  "gallery": {
+    "title": "Glimpses of Cosmos",
+    "openPostAria": "Open post",
+    "itemAlt": "Gallery item"
+  },
+  "editDialog": {
+    "title": "Edit profile",
+    "close": "Close",
+    "displayNameLabel": "Display name",
+    "usernameLabel": "Username",
+    "bioLabel": "Bio",
+    "bioPlaceholder": "Tell people about yourself",
+    "websiteLabel": "Website",
+    "websitePlaceholder": "yoursite.com",
+    "locationLabel": "Location",
+    "locationPlaceholder": "San Francisco, CA",
+    "dateOfBirthLabel": "Date of birth",
+    "cancel": "Cancel",
+    "saveChanges": "Save changes",
+    "saving": "Saving..."
+  },
+  "imageFields": {
+    "changeCoverAria": "Change cover image",
+    "coverAlt": "Cover",
+    "changeAvatarAria": "Change avatar",
+    "uploadHint": "Click the cover or avatar to upload a new photo."
+  },
+  "notFound": {
+    "message": "No one goes by @{username} here."
+  },
+  "sidebar": {
+    "picksForYou": "Picks for You",
+    "trendingInCosmos": "Trending in Cosmos"
+  },
+  "toasts": {
+    "followError": "Failed to update follow status",
+    "uploadFailed": "Failed to upload image",
+    "profileUpdated": "Profile updated"
+  }
+}

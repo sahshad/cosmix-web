@@ -1,8 +1,9 @@
 "use client"
 
 import React, { Suspense, useState } from "react"
-import Link from "next/link"
+import { useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
+import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -14,6 +15,7 @@ import { toast } from "sonner"
 import { extractApiError } from "@/lib/error"
 
 function VerifyEmailForm() {
+  const t = useTranslations("auth")
   const searchParams = useSearchParams()
   const token = searchParams.get("token") ?? ""
 
@@ -54,46 +56,46 @@ function VerifyEmailForm() {
             <AuthStatusPanel
               icon={CheckCircle2}
               tone="success"
-              title="Email verified"
-              description="Your email has been verified. You can now sign in to your account."
+              title={t("verifyEmail.successTitle")}
+              description={t("verifyEmail.successDescription")}
             >
               <Button
                 asChild
                 variant="brand"
                 className="mt-8 w-full h-12 rounded-xl text-[15px] font-bold transition-all shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
               >
-                <Link href="/login">Continue to login</Link>
+                <Link href="/login">{t("common.continueToLogin")}</Link>
               </Button>
             </AuthStatusPanel>
           ) : !token ? (
             <AuthStatusPanel
               icon={XCircle}
               tone="error"
-              title="Invalid verification link"
-              description="This verification link is missing or malformed. Please check your email for the correct link, or sign up again."
+              title={t("verifyEmail.invalidTitle")}
+              description={t("verifyEmail.invalidDescription")}
             >
               <Link href="/login" className="mt-8 text-[14px] font-black text-vivid-blue hover:underline">
-                Back to login
+                {t("common.backToLogin")}
               </Link>
             </AuthStatusPanel>
           ) : (
             <>
               <div className="mb-8">
-                <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">Verify your email</h2>
+                <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">{t("verifyEmail.title")}</h2>
                 <p className="text-muted-foreground font-medium text-[15px]">
-                  Confirm your account details below to finish verifying your email address.
+                  {t("verifyEmail.description")}
                 </p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="email" className="text-[13px] font-bold text-foreground pl-1">
-                    Email
+                    {t("common.email")}
                   </Label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="m@example.com"
+                    placeholder={t("common.emailPlaceholder")}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
@@ -103,11 +105,11 @@ function VerifyEmailForm() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="password" className="text-[13px] font-bold text-foreground pl-1">
-                    Password
+                    {t("common.password")}
                   </Label>
                   <PasswordInput
                     id="password"
-                    placeholder="Enter your account password"
+                    placeholder={t("verifyEmail.passwordPlaceholder")}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="h-12 rounded-xl bg-secondary/30 border border-border hover:border-vivid-blue/50 focus:border-vivid-blue focus:bg-background transition-all text-[15px] px-4 shadow-none"
@@ -119,10 +121,10 @@ function VerifyEmailForm() {
                   type="submit"
                   variant="brand"
                   loading={verifyEmailMutation.isPending}
-                  loadingText="Verifying..."
+                  loadingText={t("verifyEmail.verifying")}
                   className="w-full h-12 rounded-xl text-[15px] font-bold transition-all mt-6 shadow-lg shadow-vivid-blue/20 hover:shadow-xl hover:shadow-vivid-blue/30 hover:-translate-y-0.5"
                 >
-                  Verify email
+                  {t("verifyEmail.submit")}
                 </Button>
               </form>
             </>
