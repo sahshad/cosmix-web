@@ -9,10 +9,12 @@ import { getLocaleDirection } from '@/i18n/config';
 import './globals.css';
 import { Instrument_Serif, Inter } from 'next/font/google';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const _inter = Inter({ subsets: ["latin"] });
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const _instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument-serif",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('metadata');
@@ -32,7 +34,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang={locale} dir={getLocaleDirection(locale)} suppressHydrationWarning>
-      <body className={`font-sans antialiased`}>
+      <body className={`${inter.variable} ${instrumentSerif.variable} font-sans antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Providers>
             {children}
