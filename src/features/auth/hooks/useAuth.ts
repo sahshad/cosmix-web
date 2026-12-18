@@ -18,7 +18,10 @@ export function useLogin() {
 
   return useMutation<LoginResponse, unknown, LoginRequest>({
     mutationFn: async (request: LoginRequest) => {
-      const response = await authService.login(request);
+      const response = await authService.login({
+        ...request,
+        email: request.email.trim(),
+      });
       return response;
     },
     onSuccess: (response: LoginResponse) => {
@@ -32,7 +35,12 @@ export function useLogin() {
 
 export function useSignup() {
   return useMutation({
-    mutationFn: (data: SignupRequest) => authService.signup(data),
+    mutationFn: (data: SignupRequest) =>
+      authService.signup({
+        ...data,
+        displayName: data.displayName.trim(),
+        email: data.email.trim(),
+      }),
   });
 }
 

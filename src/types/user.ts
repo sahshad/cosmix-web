@@ -12,7 +12,7 @@ export type User = {
   website?: string;
   location?: string;
   preferredLocale?: string;
-  dateOfBirth: string;
+  dateOfBirth?: string;
   lastSeenAt?: string;
   followersCount: number;
   followingCount: number;
