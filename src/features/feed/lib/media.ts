@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { uploadToCloudinary } from "@/actions/upload";
+import { deleteFromCloudinary, uploadToCloudinary } from "@/actions/upload";
 import { MediaItem } from "../types";
 
 /** Translator scoped to the `feed` namespace, as returned by `useTranslations("feed")`. */
@@ -78,6 +78,11 @@ export async function uploadMediaFiles(files: File[], t: FeedTranslator): Promis
 
   const failed = results.find((res) => !res.success);
   if (failed && !failed.success) {
+    await Promise.allSettled(
+      results.flatMap((res) =>
+        res.success ? [deleteFromCloudinary(res.data.publicId)] : []
+      )
+    );
     return { success: false, error: failed.error || t("media.uploadFailed") };
   }
 

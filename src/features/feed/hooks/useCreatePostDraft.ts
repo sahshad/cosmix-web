@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { deleteFromCloudinary } from "@/actions/upload";
 import { MediaItem } from "../types";
 import { useCreatePost } from "./useFeed";
 import { isVideoFile, pickMediaFiles, uploadMediaFiles } from "../lib/media";
@@ -26,7 +27,15 @@ export function useCreatePostDraft({
   const [content, setContent] = useState("");
   const [media, setMedia] = useState<DraftMedia[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { mutate: createPost } = useCreatePost();
+  const { mutateAsync: createPost } = useCreatePost();
+  const mediaRef = useRef(media);
+  mediaRef.current = media;
+
+  useEffect(() => {
+    return () => {
+      mediaRef.current.forEach((item) => URL.revokeObjectURL(item.url));
+    };
+  }, []);
 
   const handleFilesSelect = (files: File[]) => {
     if (files.length === 0) return;
@@ -40,20 +49,29 @@ export function useCreatePostDraft({
   };
 
   const handleRemoveMedia = (index: number) => {
-    setMedia((prev) => prev.filter((_, i) => i !== index));
+    setMedia((prev) => {
+      const removed = prev[index];
+      if (removed) URL.revokeObjectURL(removed.url);
+      return prev.filter((_, i) => i !== index);
+    });
   };
 
   const reset = () => {
     setContent("");
-    setMedia([]);
+    setMedia((prev) => {
+      prev.forEach((item) => URL.revokeObjectURL(item.url));
+      return [];
+    });
   };
 
   const canSubmit = content.trim().length > 0 || media.length > 0;
 
   const handleSubmit = async () => {
-    if (!canSubmit) return;
+    const trimmedContent = content.trim();
+    if (!trimmedContent && media.length === 0) return;
 
     setIsSubmitting(true);
+    let uploadedItems: MediaItem[] = [];
     try {
       let mediaItems: MediaItem[] = [];
       if (media.length > 0) {
@@ -63,19 +81,18 @@ export function useCreatePostDraft({
           return;
         }
         mediaItems = uploadRes.items;
+        uploadedItems = uploadRes.items;
       }
 
-      createPost(
-        { content, media: mediaItems },
-        {
-          onSuccess: () => {
-            reset();
-            onCreated?.();
-          },
-          onError: () => onError?.(),
-        }
-      );
+      await createPost({ content: trimmedContent, media: mediaItems });
+      reset();
+      onCreated?.();
     } catch (error) {
+      if (uploadedItems.length > 0) {
+        await Promise.allSettled(
+          uploadedItems.map((item) => deleteFromCloudinary(item.publicId))
+        );
+      }
       console.error(error);
       onError?.();
     } finally {

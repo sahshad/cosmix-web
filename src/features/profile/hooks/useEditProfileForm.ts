@@ -52,6 +52,19 @@ export function useEditProfileForm({
   isOpenRef.current = open;
 
   useEffect(() => {
+    return () => {
+      if (pendingAvatarIdRef.current) {
+        deleteFromCloudinary(pendingAvatarIdRef.current).catch(() => {});
+        pendingAvatarIdRef.current = null;
+      }
+      if (pendingCoverIdRef.current) {
+        deleteFromCloudinary(pendingCoverIdRef.current).catch(() => {});
+        pendingCoverIdRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     if (open && user) {
       setDisplayName(user.displayName ?? '');
       setUsername(user.username ?? '');

@@ -13,6 +13,7 @@ import { UserAvatar } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { deleteFromCloudinary } from "@/actions/upload";
 import { MediaItem } from "../types";
 import { useCurrentUser } from "@/features/auth/hooks/useAuth";
 import { dicebearUrl, getInitials } from "@/lib/utils";
@@ -49,6 +50,12 @@ interface MediaState {
   isVideo: boolean;
 }
 
+function revokeMediaUrls(items: MediaState[]) {
+  items.forEach((item) => {
+    if (item.file) URL.revokeObjectURL(item.url);
+  });
+}
+
 export function PostComposerDialog({
   open,
   onOpenChange,
@@ -70,8 +77,10 @@ export function PostComposerDialog({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { data: user } = useCurrentUser();
-  const { mutate: updatePost } = useUpdatePost();
-  const { mutate: createPost } = useCreatePost();
+  const { mutateAsync: updatePost } = useUpdatePost();
+  const { mutateAsync: createPost } = useCreatePost();
+  const mediaRef = useRef(media);
+  mediaRef.current = media;
 
   const avatarUrl = user?.avatarUrl ?? dicebearUrl("cosmix");
   const displayName = user?.displayName || t("labels.you");
@@ -79,10 +88,17 @@ export function PostComposerDialog({
   useAutoGrowTextarea(textareaRef, content);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      revokeMediaUrls(mediaRef.current);
+      mediaRef.current = [];
+      setMedia([]);
+      return;
+    }
+
+    revokeMediaUrls(mediaRef.current);
     setContent(initialContent);
     setAudience(initialAudience);
-    setMedia(
+    const nextMedia =
       initialFiles.length > 0
         ? initialFiles.map((file) => ({ file, url: URL.createObjectURL(file), isVideo: isVideoFile(file) }))
         : initialMedia.map((item) => ({
@@ -91,11 +107,18 @@ export function PostComposerDialog({
             type: item.type,
             duration: item.duration,
             isVideo: item.type === "video",
-          }))
-    );
+          }));
+    mediaRef.current = nextMedia;
+    setMedia(nextMedia);
     if (fileInputRef.current) fileInputRef.current.value = "";
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  useEffect(() => {
+    return () => {
+      revokeMediaUrls(mediaRef.current);
+    };
+  }, []);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
@@ -111,15 +134,22 @@ export function PostComposerDialog({
   };
 
   const handleRemoveMedia = (index: number) => {
-    setMedia((prev) => prev.filter((_, i) => i !== index));
+    setMedia((prev) => {
+      const removed = prev[index];
+      if (removed?.file) URL.revokeObjectURL(removed.url);
+      return prev.filter((_, i) => i !== index);
+    });
   };
 
   const handleOpenChange = (next: boolean) => {
     if (!isSubmitting) onOpenChange(next);
   };
 
-  const resolveMediaItems = async (): Promise<MediaItem[] | null> => {
-    if (media.length === 0) return [];
+  const resolveMediaItems = async (): Promise<{
+    items: MediaItem[];
+    uploaded: MediaItem[];
+  } | null> => {
+    if (media.length === 0) return { items: [], uploaded: [] };
 
     const filesToUpload = media.filter((m) => m.file).map((m) => m.file!);
     let uploaded: MediaItem[] = [];
@@ -133,48 +163,43 @@ export function PostComposerDialog({
     }
 
     let uploadedIndex = 0;
-    return media.map((m) =>
+    const items = media.map((m) =>
       m.file
         ? uploaded[uploadedIndex++]
         : { publicId: m.publicId!, url: m.url, type: m.type!, duration: m.duration }
     );
+    return { items, uploaded };
   };
 
   const handleSubmit = async () => {
     if (!content.trim() && media.length === 0) return;
+    if (isEdit && !postId) return;
 
     setIsSubmitting(true);
+    let uploadedItems: MediaItem[] = [];
     try {
-      const mediaItems = await resolveMediaItems();
-      if (mediaItems === null) return;
+      const resolved = await resolveMediaItems();
+      if (resolved === null) return;
+      const { items: mediaItems, uploaded } = resolved;
+      uploadedItems = uploaded;
 
       if (isEdit) {
-        if (!postId) return;
-        updatePost(
-          { id: postId, content: content.trim(), media: mediaItems },
-          {
-            onSuccess: () => {
-              onOpenChange(false);
-              toast.success(t("toasts.postUpdated"));
-            },
-            onError: () => toast.error(t("toasts.postUpdateFailed")),
-          }
-        );
+        await updatePost({ id: postId!, content: content.trim(), media: mediaItems });
+        onOpenChange(false);
+        toast.success(t("toasts.postUpdated"));
         return;
       }
 
-      createPost(
-        { content, media: mediaItems },
-        {
-          onSuccess: () => {
-            onOpenChange(false);
-            onCreated?.();
-            toast.success(t("toasts.postCreated"));
-          },
-          onError: () => toast.error(t("toasts.postCreateFailed")),
-        }
-      );
+      await createPost({ content: content.trim(), media: mediaItems });
+      onOpenChange(false);
+      onCreated?.();
+      toast.success(t("toasts.postCreated"));
     } catch (error) {
+      if (uploadedItems.length > 0) {
+        await Promise.allSettled(
+          uploadedItems.map((item) => deleteFromCloudinary(item.publicId))
+        );
+      }
       console.error(error);
       toast.error(isEdit ? t("toasts.postUpdateFailed") : t("toasts.postCreateFailed"));
     } finally {

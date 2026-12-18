@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { deleteFromCloudinary, uploadToCloudinary } from '@/actions/upload';
 
 interface UseAvatarUploadOptions {
@@ -27,6 +27,15 @@ export function useAvatarUpload({ onError }: UseAvatarUploadOptions = {}) {
     },
     [discardPending]
   );
+
+  useEffect(() => {
+    return () => {
+      const publicId = pendingPublicIdRef.current;
+      if (!publicId) return;
+      pendingPublicIdRef.current = null;
+      deleteFromCloudinary(publicId).catch(() => {});
+    };
+  }, []);
 
   const commit = useCallback(() => {
     pendingPublicIdRef.current = null;
