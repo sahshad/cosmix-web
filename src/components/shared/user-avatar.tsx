@@ -54,7 +54,7 @@ export function UserAvatar({
       <Avatar
         className={cn(
           sizeMap[size],
-          ringOnHover && 'ring-2 ring-transparent transition-all group-hover:ring-[var(--ring-color)]',
+          ringOnHover && 'ring-2 ring-transparent transition-all group-hover:ring-(--ring-color)',
           className
         )}
         style={{ '--ring-color': `${ringColor}4d` } as RingColorStyle}
