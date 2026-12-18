@@ -4,5 +4,12 @@
     "description": "The page you are looking for has drifted into deep space or never existed. Let's get you back to the home orbit.",
     "returnHome": "Return to Home",
     "footer": "Cosmix Orbit Control"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error interrupted this page. Try again or return home.",
+    "retry": "Try again",
+    "returnHome": "Return to Home",
+    "footer": "Cosmix Orbit Control"
   }
 }

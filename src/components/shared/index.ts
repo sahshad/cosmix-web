@@ -11,6 +11,7 @@ export { IconButton } from './icon-button';
 export { PasswordInput } from './password-input';
 export { PanelCard } from './panel-card';
 export { EmptyState } from './empty-state';
+export { QueryErrorState } from './query-error-state';
 export { UserListItem } from './user-list-item';
 export { Spinner, CenteredLoader } from './spinner';
 export { LanguageSwitcher } from './language-switcher';
