@@ -19,22 +19,19 @@ import type {
   UpdateGroupConversationInput,
 } from '../types';
 
+export const getConversationItems = (response: ConversationListResponse) =>
+  response.conversations ?? [];
+
 export function useConversations(limit = 20) {
   return useInfiniteQuery(
     createInfiniteQueryOptions<Conversation, ConversationListResponse>({
       queryKey: MESSAGING_QUERY_KEYS.conversations,
       fetchPage: (page, pageLimit) => messagingService.getConversations(page, pageLimit),
       limit,
-      getItems: (response) => response.conversations,
+      getItems: getConversationItems,
       getPagination: (response) => response.pagination,
     })
   );
-}
-
-export function flattenConversationPages(
-  data: InfiniteData<ConversationListResponse> | undefined
-): Conversation[] {
-  return data?.pages.flatMap((page) => page.conversations ?? []) ?? [];
 }
 
 export function useMessages(conversationId?: string, limit = 30) {

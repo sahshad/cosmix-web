@@ -12,8 +12,8 @@ import {
   NewConversationDialog,
 } from '@/features/messaging/components';
 import {
-  flattenConversationPages,
   flattenMessagePages,
+  getConversationItems,
   useConversations,
   useMarkConversationRead,
   useMessages,
@@ -22,6 +22,7 @@ import {
 } from '@/features/messaging/hooks/useMessaging';
 import { useMessagingStore } from '@/features/messaging/store';
 import type { Conversation } from '@/features/messaging/types';
+import { flattenInfinitePages } from '@/lib/infinite-query';
 import { cn } from '@/lib/utils';
 
 export default function MessagesPage() {
@@ -38,7 +39,7 @@ export default function MessagesPage() {
 
   const conversationsQuery = useConversations();
   const conversations = useMemo(
-    () => flattenConversationPages(conversationsQuery.data),
+    () => flattenInfinitePages(conversationsQuery.data, getConversationItems),
     [conversationsQuery.data]
   );
   const { data: unreadCount = 0 } = useUnreadCount();

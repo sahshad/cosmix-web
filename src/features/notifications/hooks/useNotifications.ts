@@ -2,10 +2,10 @@
 
 import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { notificationService } from '../api/notification.service';
-import { createInfiniteQueryOptions, flattenInfinitePages } from '@/lib/infinite-query';
+import { createInfiniteQueryOptions } from '@/lib/infinite-query';
 import { Notification, GetNotificationsResponse } from '@/types';
 
-const getNotifications = (response: GetNotificationsResponse) => response.notifications ?? [];
+export const getNotificationItems = (response: GetNotificationsResponse) => response.notifications ?? [];
 const getNotificationsPagination = (response: GetNotificationsResponse) => response.pagination;
 
 export function useNotifications(page: number = 1, limit: number = 20, enabled: boolean = false) {
@@ -22,13 +22,9 @@ export function useInfiniteNotifications(limit: number = 10, enabled: boolean = 
     fetchPage: (page, limit) => notificationService.getNotifications(page, limit),
     limit,
     enabled,
-    getItems: getNotifications,
+    getItems: getNotificationItems,
     getPagination: getNotificationsPagination,
   }));
-}
-
-export function flattenNotificationPages(data: { pages: GetNotificationsResponse[]; pageParams: number[] } | undefined): Notification[] {
-  return flattenInfinitePages(data, getNotifications);
 }
 
 export function useUnreadCount() {

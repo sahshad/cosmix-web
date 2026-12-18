@@ -10,7 +10,8 @@
     "title": "Discover Creators"
   },
   "feed": {
-    "title": "Explore Feed"
+    "title": "Explore Feed",
+    "empty": "No posts to explore yet."
   },
   "sidebar": {
     "topCommunities": "Top Communities",

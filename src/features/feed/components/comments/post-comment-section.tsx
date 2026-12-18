@@ -3,11 +3,12 @@
 import { RefObject, useState } from "react";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
-import { EmptyState, IconButton } from "@/components/shared";
+import { EmptyState, IconButton, QueryErrorState } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useCurrentUser } from "@/features/auth/hooks/useAuth";
-import { useComments, useCreateComment, flattenCommentPages } from "../../hooks/useComments";
+import { useComments, useCreateComment, getCommentItems } from "../../hooks/useComments";
+import { flattenInfinitePages } from "@/lib/infinite-query";
 import { User } from "@/types";
 import { CommentComposer } from "./comment-composer";
 import { CommentNode } from "./comment-node";
@@ -33,12 +34,14 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
   const {
     data,
     isLoading: isLoadingComments,
+    isError,
+    refetch,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
   } = useComments(postId);
 
-  const comments = flattenCommentPages(data);
+  const comments = flattenInfinitePages(data, getCommentItems);
 
   const { mutate: submitComment, isPending: isSubmittingComment } = useCreateComment(postId);
 
@@ -77,20 +80,31 @@ export function PostCommentSection({ postId, composerRef, onClose }: PostComment
       <div className="px-5 sm:px-6 max-h-95 overflow-y-auto">
         {isLoadingComments ? (
           <CommentListSkeleton count={2} />
-        ) : comments.length === 0 ? (
-          <EmptyState message={t("comments.empty")} variant="inline" className="pb-4" />
         ) : (
-          <div className="flex flex-col gap-4">
-            {comments.map((comment) => (
-              <CommentNode
-                key={comment.id}
-                comment={comment}
-                depth={0}
-                postId={postId}
-                composerUser={composerUser}
+          <>
+            {isError && (
+              <QueryErrorState
+                variant="inline"
+                onRetry={() => { void refetch(); }}
+                className="pb-4"
               />
-            ))}
-          </div>
+            )}
+            {comments.length === 0 ? (
+              !isError && <EmptyState message={t("comments.empty")} variant="inline" className="pb-4" />
+            ) : (
+              <div className="flex flex-col gap-4">
+                {comments.map((comment) => (
+                  <CommentNode
+                    key={comment.id}
+                    comment={comment}
+                    depth={0}
+                    postId={postId}
+                    composerUser={composerUser}
+                  />
+                ))}
+              </div>
+            )}
+          </>
         )}
 
         {hasNextPage && (

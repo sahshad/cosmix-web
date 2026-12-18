@@ -1,15 +1,13 @@
 import {
     useInfiniteQuery,
     useMutation,
-    useQuery,
     useQueryClient,
     QueryClient,
 } from '@tanstack/react-query';
 import { postService } from '../api/post.service';
 import { CommentResponse, GetCommentsResponse } from '../types';
-import { QUERY_KEYS } from '@/lib/constants';
 import { omitUndefined } from '@/lib/utils';
-import { applyOptimisticUpdate, createInfiniteQueryOptions, flattenInfinitePages, updateCachedItems } from '@/lib/infinite-query';
+import { applyOptimisticUpdate, createInfiniteQueryOptions, updateCachedItems } from '@/lib/infinite-query';
 
 const COMMENTS_PAGE_SIZE = 4;
 const REPLIES_LIMIT = 20;
@@ -22,7 +20,7 @@ const COMMENT_CACHE_KEYS = [COMMENTS_KEY, REPLIES_KEY];
 
 const COMMENT_LIST_KEYS = COMMENT_CACHE_KEYS.map((key) => [key]);
 
-const getComments = (response: GetCommentsResponse) => response.comments ?? [];
+export const getCommentItems = (response: GetCommentsResponse) => response.comments ?? [];
 const getCommentsPagination = (response: GetCommentsResponse) => response.pagination;
 
 const setComments = (response: GetCommentsResponse, comments: CommentResponse[]): GetCommentsResponse => ({
@@ -42,7 +40,7 @@ const patchCommentInCaches = (
     COMMENT_LIST_KEYS.forEach((queryKey) => {
         updateCachedItems<CommentResponse, GetCommentsResponse>(queryClient, queryKey, {
             itemId: id,
-            getItems: getComments,
+            getItems: getCommentItems,
             setItems: setComments,
             getItemId: (comment) => comment.id,
             updater,
@@ -55,24 +53,20 @@ export const useComments = (postId: number | string) => {
         queryKey: [COMMENTS_KEY, postId],
         fetchPage: (page, limit) => postService.getComments(postId, page, limit),
         limit: COMMENTS_PAGE_SIZE,
-        getItems: getComments,
+        getItems: getCommentItems,
         getPagination: getCommentsPagination,
     }));
 };
 
-export const flattenCommentPages = (data: { pages: GetCommentsResponse[]; pageParams: number[] } | undefined): CommentResponse[] => {
-    return flattenInfinitePages(data, getComments);
-};
-
 export const useReplies = (commentId: string, enabled: boolean) => {
-    return useQuery({
+    return useInfiniteQuery(createInfiniteQueryOptions<CommentResponse, GetCommentsResponse>({
         queryKey: [REPLIES_KEY, commentId],
-        queryFn: async () => {
-            const response = await postService.getReplies(commentId, 1, REPLIES_LIMIT);
-            return response.comments ?? [];
-        },
+        fetchPage: (page, limit) => postService.getReplies(commentId, page, limit),
+        limit: REPLIES_LIMIT,
         enabled,
-    });
+        getItems: getCommentItems,
+        getPagination: getCommentsPagination,
+    }));
 };
 
 export const useCreateComment = (postId: number | string) => {
@@ -84,7 +78,7 @@ export const useCreateComment = (postId: number | string) => {
             return response.comment;
         },
         onSuccess: (_comment, variables) => {
-            queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.feed] });
+            queryClient.invalidateQueries({ queryKey: ['feed'] });
             queryClient.invalidateQueries({ queryKey: [COMMENTS_KEY, postId] });
             if (variables.parentCommentId) {
                 queryClient.invalidateQueries({ queryKey: [REPLIES_KEY, variables.parentCommentId] });
@@ -110,7 +104,7 @@ export const useToggleCommentLike = () => {
                 COMMENT_LIST_KEYS,
                 {
                     itemId: id,
-                    getItems: getComments,
+                    getItems: getCommentItems,
                     setItems: setComments,
                     getItemId: (comment) => comment.id,
                     updater: (comment) => ({

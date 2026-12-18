@@ -10,10 +10,11 @@ import { TrendingPanel } from '@/components/widgets/trending-panel';
 import { SuggestedUsers } from '@/components/widgets/suggested-users';
 import { useCurrentUser } from '@/features/auth/hooks/useAuth';
 import { useToggleFollow, useUserByUsername } from '@/features/profile/hooks/useUser';
-import { useInfiniteUserPosts, useLikePost, flattenFeedPages } from '@/features/feed/hooks/useFeed';
+import { useInfiniteUserPosts, useLikePost, getPostItems } from '@/features/feed/hooks/useFeed';
+import { flattenInfinitePages } from '@/lib/infinite-query';
 import { useInfiniteScroll } from '@/hooks';
 import { Skeleton } from '@/components/ui/skeleton';
-import { EmptyState } from '@/components/shared';
+import { EmptyState, QueryErrorState } from '@/components/shared';
 
 export default function UserProfilePage() {
   const t = useTranslations('profile');
@@ -25,13 +26,16 @@ export default function UserProfilePage() {
     isLoading: isUserLoading,
     isError,
     error,
+    refetch: refetchUser,
   } = useUserByUsername(username);
-  const { 
-    data, 
-    isLoading: isPostsLoading, 
-    fetchNextPage, 
-    hasNextPage, 
-    isFetchingNextPage 
+  const {
+    data,
+    isLoading: isPostsLoading,
+    isError: isPostsError,
+    refetch: refetchPosts,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
   } = useInfiniteUserPosts(user?.id, 10);
   const { mutate: toggleLike } = useLikePost();
   const { mutate: toggleFollow, isPending: isFollowPending } = useToggleFollow();
@@ -44,7 +48,7 @@ export default function UserProfilePage() {
     threshold: 400,
   });
 
-  const posts = flattenFeedPages(data);
+  const posts = flattenInfinitePages(data, getPostItems);
 
   const notFound = isError && isAxiosError(error) && error.response?.status === 404;
   const isMe = !!currentUser && !!user && currentUser.id === user.id;
@@ -91,6 +95,14 @@ export default function UserProfilePage() {
     );
   }
 
+  if (isError) {
+    return (
+      <div className="max-w-312.5 mx-auto px-3 py-3 sm:p-6">
+        <QueryErrorState onRetry={() => { void refetchUser(); }} />
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-3 sm:gap-8 px-3 py-3 sm:p-6 max-w-312.5 mx-auto lg:h-svh animate-fade-in-up">
       {/* Left Column */}
@@ -115,8 +127,10 @@ export default function UserProfilePage() {
         <ProfileTabs
           posts={posts}
           onLike={handleLike}
-          isLoading={isPostsLoading}
+          isLoading={isUserLoading || isPostsLoading}
           isFetchingNextPage={isFetchingNextPage}
+          isError={isPostsError}
+          onRetry={() => { void refetchPosts(); }}
           scrollToPostId={scrollToPostId}
           onScrolledToPost={() => setScrollToPostId(null)}
         />

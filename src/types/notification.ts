@@ -1,3 +1,5 @@
+import type { Pagination } from './common';
+
 export interface Notification {
   id: string;
   type: string;
@@ -12,12 +14,7 @@ export interface Notification {
 export interface GetNotificationsResponse {
   notifications: Notification[];
   unreadCount: number;
-  pagination: {
-    totalCount: number;
-    page: number;
-    limit: number;
-    totalPages: number;
-  };
+  pagination: Pagination;
 }
 
 export interface MarkAsReadResponse {

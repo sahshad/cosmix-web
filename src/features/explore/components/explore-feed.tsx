@@ -1,6 +1,7 @@
 import React from 'react';
 import { Compass } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { EmptyState } from '@/components/shared';
 import { PostCard, PostData } from '@/features/feed/components';
 
 // const discoverPosts: PostData[] = [
@@ -71,11 +72,15 @@ export function ExploreFeed({ posts, onLike }: { posts: PostData[]; onLike: (pos
                 <Compass className="h-5 w-5 text-vivid-yellow" />
                 {t('feed.title')}
             </h2>
-            <div className="space-y-8">
-                {posts.map((post) => (
-                    <PostCard key={post.id} post={post} onLike={(postId) => onLike(postId, post.isLiked)} />
-                ))}
-            </div>
+            {posts.length === 0 ? (
+                <EmptyState message={t('feed.empty')} />
+            ) : (
+                <div className="space-y-8">
+                    {posts.map((post) => (
+                        <PostCard key={post.id} post={post} onLike={(postId) => onLike(postId, post.isLiked)} />
+                    ))}
+                </div>
+            )}
         </div>
     );
 }

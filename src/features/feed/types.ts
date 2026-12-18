@@ -1,4 +1,5 @@
 import { User } from "@/types/user";
+import type { Pagination } from "@/types/common";
 
 export interface MediaItem {
     publicId: string;
@@ -54,13 +55,6 @@ export interface CommentResponse {
     parentCommentId: string;
 }
 
-export interface PostPagination {
-    totalCount: number;
-    page: number;
-    limit: number;
-    totalPages: number;
-}
-
 export interface MessageResponse {
     message: string;
 }
@@ -71,7 +65,7 @@ export interface GetPostResponse {
 
 export interface GetPostsResponse {
     posts: PostResponse[];
-    pagination: PostPagination;
+    pagination: Pagination;
 }
 
 export interface GetCommentResponse {
@@ -80,5 +74,5 @@ export interface GetCommentResponse {
 
 export interface GetCommentsResponse {
     comments: CommentResponse[];
-    pagination: PostPagination;
+    pagination: Pagination;
 }

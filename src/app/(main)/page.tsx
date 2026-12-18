@@ -7,9 +7,11 @@ import { RightSidebar } from '@/components/widgets/right-sidebar';
 import { CreatePost } from '@/features/feed/components/create-post';
 import { PostCard, PostData } from '@/features/feed/components/post-card';
 import { PostFeedSkeleton } from '@/features/feed/components/post-card-skeleton';
-import { useInfiniteFeed, useLikePost, flattenFeedPages } from '@/features/feed/hooks/useFeed';
+import { useInfiniteFeed, useLikePost, getPostItems } from '@/features/feed/hooks/useFeed';
+import { flattenInfinitePages } from '@/lib/infinite-query';
 import { useCurrentUser } from '@/features/auth/hooks/useAuth';
 import { useInfiniteScroll } from '@/hooks';
+import { EmptyState, QueryErrorState } from '@/components/shared';
 import { useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 
@@ -18,6 +20,8 @@ export default function DashboardPage() {
   const {
     data,
     isLoading,
+    isError,
+    refetch,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage
@@ -32,7 +36,7 @@ export default function DashboardPage() {
   });
   const { state: sidebarState } = useSidebar()
 
-  const posts = flattenFeedPages(data);
+  const posts = flattenInfinitePages(data, getPostItems);
   const handleLike = (postId: number | string, isLiked: boolean) => {
     toggleLike(
       { id: postId, isLiked },
@@ -65,6 +69,10 @@ export default function DashboardPage() {
         <div className="space-y-3 sm:space-y-8">
           {isLoading ? (
             <PostFeedSkeleton />
+          ) : isError ? (
+            <QueryErrorState onRetry={() => { void refetch(); }} />
+          ) : posts.length === 0 ? (
+            <EmptyState message={t('empty')} />
           ) : (
             <>
               {posts.map((post: PostData) => (

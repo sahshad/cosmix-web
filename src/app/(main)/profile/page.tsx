@@ -7,19 +7,42 @@ import { ProfileHeader, ProfileData, ProfileTabs, ProfileGallery } from '@/featu
 import { TrendingPanel } from '@/components/widgets/trending-panel';
 import { SuggestedUsers } from '@/components/widgets/suggested-users';
 import { useCurrentUser } from '@/features/auth/hooks/useAuth';
-import { useUserPosts, useLikePost } from '@/features/feed/hooks/useFeed';
+import { useInfiniteUserPosts, useLikePost, getPostItems } from '@/features/feed/hooks/useFeed';
+import { flattenInfinitePages } from '@/lib/infinite-query';
 import { Skeleton } from '@/components/ui/skeleton';
+import { QueryErrorState } from '@/components/shared';
+import { useInfiniteScroll } from '@/hooks';
 import { cn } from '@/lib/utils';
 import { useSidebar } from '@/components/ui/sidebar';
 
 export default function ProfilePage() {
   const t = useTranslations('profile');
   const feedT = useTranslations('feed');
-  const { data: user, isLoading: isUserLoading } = useCurrentUser();
-  const { data: posts = [], isLoading: isPostsLoading } = useUserPosts(user?.id);
+  const {
+    data: user,
+    isLoading: isUserLoading,
+    isError: isUserError,
+    refetch: refetchUser,
+  } = useCurrentUser();
+  const {
+    data,
+    isLoading: isPostsLoading,
+    isError: isPostsError,
+    refetch: refetchPosts,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfiniteUserPosts(user?.id, 10);
   const { mutate: toggleLike } = useLikePost();
   const [scrollToPostId, setScrollToPostId] = useState<number | string | null>(null);
-  const { state: sidebarState } = useSidebar()
+  const { state: sidebarState } = useSidebar();
+  const { listRef } = useInfiniteScroll({
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
+    threshold: 400,
+  });
+  const posts = flattenInfinitePages(data, getPostItems);
 
 
   const profile: ProfileData | null = user
@@ -53,7 +76,7 @@ export default function ProfilePage() {
     <div
       className={cn(
         'grid grid-cols-1 gap-3 sm:gap-8 px-3 py-3 sm:p-6 max-w-312.5 mx-auto lg:h-svh animate-fade-in-up min-w-0',
-        'transition-[grid-template-colums] duration-500 ease-in-out',
+        'transition-[grid-template-columns] duration-500 ease-in-out',
         sidebarState === 'collapsed'
           ? 'lg:grid-cols-[minmax(0,1fr)_480px]'
           : 'lg:grid-cols-[minmax(0,1fr)_380px]'
@@ -61,13 +84,16 @@ export default function ProfilePage() {
     >
       {/* Main - Profile & Tabs Data */}
       <div
+        ref={listRef}
         className={cn(
           "space-y-3 sm:space-y-6 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:pr-1",
           'transition-[padding] duration-500 ease-in-out',
           sidebarState === 'collapsed' ? "px-8" : ""
         )}
       >
-        {isUserLoading || !profile ? (
+        {isUserError ? (
+          <QueryErrorState onRetry={() => { void refetchUser(); }} />
+        ) : isUserLoading || !profile ? (
           <div className="-mx-3 sm:mx-0 rounded-none sm:rounded-[2.5rem] bg-card shadow-[0_12px_45px_rgb(0,0,0,0.04)] overflow-hidden">
             <Skeleton className="h-44 sm:h-56 w-full rounded-none" />
             <div className="px-4 sm:px-8 pb-8 pt-4 space-y-4">
@@ -79,13 +105,18 @@ export default function ProfilePage() {
         ) : (
           <ProfileHeader profile={profile} />
         )}
-        <ProfileTabs
-          posts={posts}
-          onLike={handleLike}
-          isLoading={isPostsLoading}
-          scrollToPostId={scrollToPostId}
-          onScrolledToPost={() => setScrollToPostId(null)}
-        />
+        {!isUserError && (
+          <ProfileTabs
+            posts={posts}
+            onLike={handleLike}
+            isLoading={isUserLoading || isPostsLoading}
+            isFetchingNextPage={isFetchingNextPage}
+            isError={isPostsError}
+            onRetry={() => { void refetchPosts(); }}
+            scrollToPostId={scrollToPostId}
+            onScrolledToPost={() => setScrollToPostId(null)}
+          />
+        )}
       </div>
 
       {/* Right Sidebar - Gallery & Suggestion */}

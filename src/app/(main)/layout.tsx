@@ -3,7 +3,7 @@
 import { AppSidebar } from "@/components/layout/sidebar"
 import { MobileHeader } from "@/components/layout/mobile-header"
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
-import { CenteredLoader } from "@/components/shared"
+import { CenteredLoader, QueryErrorState } from "@/components/shared"
 import { useCurrentUser } from "@/features/auth/hooks/useAuth"
 import { useAuthStore } from "@/features/auth/store"
 import { useRealtimeEvents } from "@/features/realtime/hooks/useRealtime"
@@ -24,7 +24,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     },
   })
 
-  const { isLoading, data: user } = useCurrentUser()
+  const { isLoading, isError, data: user, refetch } = useCurrentUser()
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
   // const setUser = useAuthStore((state) => state.setUser)
   const setIsAuthenticated = useAuthStore((state) => state.setIsAuthenticated)
@@ -56,7 +56,17 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     })()
   }, [user, locale, router])
 
-  if (!isAuthenticated && isLoading) {
+  useEffect(() => {
+    if (!isLoading && !isError && !user && !isAuthenticated) {
+      router.replace('/login')
+    }
+  }, [isLoading, isError, user, isAuthenticated, router])
+
+  if (isError) {
+    return <QueryErrorState variant="page" onRetry={() => { void refetch() }} />
+  }
+
+  if (!isAuthenticated && (isLoading || !user)) {
     return <CenteredLoader className="h-screen items-center" size="2xl" spinnerClassName="text-vivid-blue" />
   }
 

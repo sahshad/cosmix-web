@@ -5,9 +5,11 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { NotificationDialog } from "./notification-dialog";
+import { QueryErrorState } from "./query-error-state";
 import { Button } from "@/components/ui/button";
 import { cn, formatCount, formatRelativeTime } from "@/lib/utils";
-import { useInfiniteNotifications, useMarkAllAsRead, useUnreadCount, flattenNotificationPages } from "@/features/notifications/hooks/useNotifications";
+import { useInfiniteNotifications, useMarkAllAsRead, useUnreadCount, getNotificationItems } from "@/features/notifications/hooks/useNotifications";
+import { flattenInfinitePages } from "@/lib/infinite-query";
 import { Notification } from "@/types";
 
 const NOTIFICATION_LIMIT = 10;
@@ -100,8 +102,15 @@ export function NotificationBell({
   const dialogRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage, refetch } =
-    useInfiniteNotifications(NOTIFICATION_LIMIT, isOpen);
+  const {
+    data,
+    isLoading,
+    isError,
+    refetch,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfiniteNotifications(NOTIFICATION_LIMIT, isOpen);
   const { mutate: markAllAsRead, isPending: isMarkingAllAsRead } = useMarkAllAsRead();
   const { data: liveUnreadCount = 0 } = useUnreadCount();
 
@@ -147,7 +156,7 @@ export function NotificationBell({
     }
   }, [isOpen, refetch]);
 
-  const notifications = flattenNotificationPages(data);
+  const notifications = flattenInfinitePages(data, getNotificationItems);
   const dialogWidth = width === "mobile" ? "" : "w-[420px]";
   const maxHeight = width === "mobile" ? MAX_HEIGHT_MOBILE : MAX_HEIGHT_DESKTOP;
 
@@ -187,6 +196,12 @@ export function NotificationBell({
       >
         {isLoading ? (
           <div className="py-8 text-center text-muted-foreground">{t("loading")}</div>
+        ) : isError ? (
+          <QueryErrorState
+            variant="inline"
+            onRetry={() => { void refetch(); }}
+            className="justify-center py-8"
+          />
         ) : notifications.length === 0 ? (
           <div className="py-8 text-center text-muted-foreground">{t("empty")}</div>
         ) : (

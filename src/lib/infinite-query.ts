@@ -1,11 +1,10 @@
 import { QueryClient, QueryKey, UseInfiniteQueryOptions } from '@tanstack/react-query';
+import type { Pagination } from '@/types/common';
 
-export interface PaginationInfo {
-  page: number;
-  limit: number;
-  totalPages: number;
-  totalCount: number;
-}
+export type InfinitePages<TResponse> = {
+  pages: TResponse[];
+  pageParams: number[];
+};
 
 export interface InfiniteQueryConfig<TData, TResponse> {
   queryKey: readonly unknown[];
@@ -13,7 +12,7 @@ export interface InfiniteQueryConfig<TData, TResponse> {
   limit?: number;
   enabled?: boolean;
   getItems: (response: TResponse) => TData[];
-  getPagination: (response: TResponse) => PaginationInfo;
+  getPagination: (response: TResponse) => Pagination;
 }
 
 export function createInfiniteQueryOptions<TData, TResponse>(
@@ -36,7 +35,7 @@ export function createInfiniteQueryOptions<TData, TResponse>(
 }
 
 export function flattenInfinitePages<TData, TResponse>(
-  data: { pages: TResponse[]; pageParams: number[] } | undefined,
+  data: InfinitePages<TResponse> | undefined,
   getItems: (response: TResponse) => TData[]
 ): TData[] {
   return data?.pages.flatMap((page) => getItems(page)) ?? [];

@@ -3,18 +3,20 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Heart, Pencil, Reply, Trash2 } from "lucide-react";
-import { ConfirmDialog, InlineEditField, OptionsMenu, UserAvatar } from "@/components/shared";
+import { ConfirmDialog, InlineEditField, OptionsMenu, QueryErrorState, UserAvatar } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { CommentResponse } from "../../types";
 import { cn, formatCount, formatRelativeTime, getAvatarPalette, getInitials } from "@/lib/utils";
 import {
+  getCommentItems,
   useCreateComment,
   useDeleteComment,
   useReplies,
   useToggleCommentLike,
   useUpdateComment,
 } from "../../hooks/useComments";
+import { flattenInfinitePages } from "@/lib/infinite-query";
 import { useInlineEdit } from "@/hooks/useInlineEdit";
 import { User } from "@/types";
 import { CommentComposer } from "./comment-composer";
@@ -39,7 +41,16 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
 
   const { mutate: toggleLike } = useToggleCommentLike();
   const { mutate: submitReply, isPending: isSubmittingReply } = useCreateComment(postId);
-  const { data: replies = [], isLoading: isLoadingReplies } = useReplies(comment.id, repliesOpen);
+  const {
+    data: repliesData,
+    isLoading: isLoadingReplies,
+    isError: isRepliesError,
+    refetch: refetchReplies,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useReplies(comment.id, repliesOpen);
+  const replies = flattenInfinitePages(repliesData, getCommentItems);
   const { mutate: updateComment, isPending: isUpdating } = useUpdateComment();
   const { mutate: deleteComment, isPending: isDeleting } = useDeleteComment();
   const {
@@ -217,16 +228,38 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
             <div className="mt-3">
               {isLoadingReplies ? (
                 <CommentListSkeleton count={1} />
+              ) : isRepliesError ? (
+                <QueryErrorState
+                  variant="inline"
+                  onRetry={() => { void refetchReplies(); }}
+                  className="py-2"
+                />
               ) : (
-                replies.map((reply) => (
-                  <CommentNode
-                    key={reply.id}
-                    comment={reply}
-                    depth={depth + 1}
-                    postId={postId}
-                    composerUser={composerUser}
-                  />
-                ))
+                <>
+                  {replies.map((reply) => (
+                    <CommentNode
+                      key={reply.id}
+                      comment={reply}
+                      depth={depth + 1}
+                      postId={postId}
+                      composerUser={composerUser}
+                    />
+                  ))}
+                  {hasNextPage && (
+                    <Button
+                      type="button"
+                      variant="link"
+                      size="sm"
+                      onClick={() => { void fetchNextPage(); }}
+                      disabled={isFetchingNextPage}
+                      className="mt-2 h-auto px-0 text-[12px] font-medium"
+                    >
+                      {isFetchingNextPage
+                        ? t("comments.loading")
+                        : t("comments.viewMoreReplies")}
+                    </Button>
+                  )}
+                </>
               )}
             </div>
           )}

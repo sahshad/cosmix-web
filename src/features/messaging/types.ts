@@ -1,3 +1,5 @@
+import type { Pagination } from '@/types/common';
+
 export type ConversationType = 'direct' | 'group';
 export type ConversationRole = 'owner' | 'admin' | 'member';
 
@@ -47,16 +49,9 @@ export interface UpdateGroupConversationInput {
   avatarUrl?: string;
 }
 
-export interface MessagingPagination {
-  page: number;
-  limit: number;
-  totalPages: number;
-  totalCount: number;
-}
-
 export interface ConversationListResponse {
   conversations: Conversation[];
-  pagination: MessagingPagination;
+  pagination: Pagination;
 }
 
 export interface ConversationResponse {
@@ -69,7 +64,7 @@ export interface RemoveGroupParticipantResponse {
 
 export interface MessageListResponse {
   messages: ChatMessage[];
-  pagination: MessagingPagination;
+  pagination: Pagination;
 }
 
 export interface MessageResponse {

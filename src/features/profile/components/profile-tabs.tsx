@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PostCard, PostData } from '@/features/feed/components/post-card';
 import { PostFeedSkeleton } from '@/features/feed/components/post-card-skeleton';
-import { EmptyState } from '@/components/shared';
+import { EmptyState, QueryErrorState } from '@/components/shared';
 import { cn } from '@/lib/utils';
 
 interface ProfileTabsProps {
@@ -16,6 +16,8 @@ interface ProfileTabsProps {
   scrollToPostId?: number | string | null;
   onScrolledToPost?: () => void;
   isFetchingNextPage?: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
 const tabTriggerClass =
@@ -23,9 +25,10 @@ const tabTriggerClass =
   'data-[state=active]:bg-transparent  data-[state=active]:border-vivid-blue ' +
   'dark:data-[state=active]:bg-transparent dark:data-[state=active]:border-vivid-blue';
 
-function PostsPanel({ posts, onLike, isLoading, isFetchingNextPage }: ProfileTabsProps) {
+function PostsPanel({ posts, onLike, isLoading, isFetchingNextPage, isError, onRetry }: ProfileTabsProps) {
   const t = useTranslations('profile');
   if (isLoading) return <PostFeedSkeleton count={2} className="space-y-6" />;
+  if (isError) return <QueryErrorState onRetry={onRetry} />;
   if (posts.length === 0) return <EmptyState message={t('tabs.emptyPosts')} />;
   return (
     <div className="space-y-6">
@@ -47,6 +50,9 @@ export function ProfileTabs({
   isLoading,
   scrollToPostId,
   onScrolledToPost,
+  isFetchingNextPage,
+  isError,
+  onRetry,
 }: ProfileTabsProps) {
   const t = useTranslations('profile');
   const trackRef = useRef<HTMLDivElement>(null);
@@ -90,7 +96,14 @@ export function ProfileTabs({
           className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth"
         >
           <div className="w-full shrink-0 snap-center">
-            <PostsPanel posts={posts} onLike={onLike} isLoading={isLoading} />
+            <PostsPanel
+              posts={posts}
+              onLike={onLike}
+              isLoading={isLoading}
+              isFetchingNextPage={isFetchingNextPage}
+              isError={isError}
+              onRetry={onRetry}
+            />
           </div>
           <div className="w-full shrink-0 snap-center">
             <EmptyState message={t('tabs.emptyReplies')} />
@@ -128,7 +141,14 @@ export function ProfileTabs({
 
         <TabsContent value="posts" className="mt-6">
           <div ref={desktopPostsRef}>
-            <PostsPanel posts={posts} onLike={onLike} isLoading={isLoading} />
+            <PostsPanel
+              posts={posts}
+              onLike={onLike}
+              isLoading={isLoading}
+              isFetchingNextPage={isFetchingNextPage}
+              isError={isError}
+              onRetry={onRetry}
+            />
           </div>
         </TabsContent>
         <TabsContent value="replies">

@@ -1,5 +1,6 @@
 {
   "loadingMore": "Loading more...",
+  "empty": "No posts yet. Be the first to share something.",
   "labels": {
     "you": "You",
     "youLower": "you",
@@ -47,6 +48,7 @@
     "empty": "No comments yet. Be the first to reply.",
     "loading": "Loading…",
     "viewMore": "View more comments",
+    "viewMoreReplies": "View more replies",
     "placeholder": "Write a comment...",
     "send": "Send",
     "edited": "Edited",

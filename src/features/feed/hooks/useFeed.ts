@@ -2,11 +2,11 @@ import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from '@tansta
 import { postService } from '../api/post.service';
 import { MediaItem, PostResponse as PostData, GetPostsResponse } from '../types';
 import { omitUndefined } from '@/lib/utils';
-import { applyOptimisticUpdate, createInfiniteQueryOptions, flattenInfinitePages, updateCachedItems } from '@/lib/infinite-query';
+import { applyOptimisticUpdate, createInfiniteQueryOptions, updateCachedItems } from '@/lib/infinite-query';
 
 const POST_LIST_KEY_PREFIXES = ['feed', 'user-posts'];
 
-const getPosts = (response: GetPostsResponse) => response.posts ?? [];
+export const getPostItems = (response: GetPostsResponse) => response.posts ?? [];
 const getPostsPagination = (response: GetPostsResponse) => response.pagination;
 
 const setPosts = (response: GetPostsResponse, posts: PostData[]): GetPostsResponse => ({
@@ -25,7 +25,7 @@ const patchPostInLists = (
     POST_LIST_KEYS.forEach((queryKey) => {
         updateCachedItems<PostData, GetPostsResponse>(queryClient, queryKey, {
             itemId: id,
-            getItems: getPosts,
+            getItems: getPostItems,
             setItems: setPosts,
             getItemId: (post) => post.id,
             updater,
@@ -48,7 +48,7 @@ export const useInfiniteFeed = (limit: number = 20) => {
         queryKey: ['feed'],
         fetchPage: (page, limit) => postService.getFeed(page, limit),
         limit,
-        getItems: getPosts,
+        getItems: getPostItems,
         getPagination: getPostsPagination,
     }));
 };
@@ -70,13 +70,9 @@ export const useInfiniteUserPosts = (userId: string | undefined, limit: number =
         fetchPage: (page, limit) => postService.getUserPosts(userId as string, page, limit),
         limit,
         enabled: !!userId,
-        getItems: getPosts,
+        getItems: getPostItems,
         getPagination: getPostsPagination,
     }));
-};
-
-export const flattenFeedPages = (data: { pages: GetPostsResponse[]; pageParams: number[] } | undefined): PostData[] => {
-  return flattenInfinitePages(data, getPosts);
 };
 
 export const useCreatePost = () => {
@@ -108,7 +104,7 @@ export const useLikePost = () => {
         onMutate: async ({ id, isLiked }) => {
             const restore = await applyOptimisticUpdate<PostData, GetPostsResponse>(queryClient, POST_LIST_KEYS, {
                 itemId: id,
-                getItems: getPosts,
+                getItems: getPostItems,
                 setItems: setPosts,
                 getItemId: (post) => post.id,
                 updater: (post) => ({
@@ -159,6 +155,8 @@ export const useDeletePost = () => {
         },
         onSuccess: ({ id }) => {
             patchPostInLists(queryClient, id, () => null);
+            queryClient.removeQueries({ queryKey: ['comments', id] });
+            queryClient.removeQueries({ queryKey: ['replies'] });
             POST_LIST_KEYS.forEach((queryKey) => {
                 queryClient.invalidateQueries({ queryKey });
             });

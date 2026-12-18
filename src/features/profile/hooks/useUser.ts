@@ -9,6 +9,7 @@ export function useUpdateProfile() {
     mutationFn: (data: UpdateProfileRequest) => userService.updateProfile(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["me"] });
+      queryClient.invalidateQueries({ queryKey: ["user", "username"] });
     },
   });
 }
@@ -81,6 +82,7 @@ export function useToggleFollow() {
       return { previousUserQueries };
     },
     onSuccess: ({ userId }) => {
+      queryClient.invalidateQueries({ queryKey: ["me"] });
       queryClient.invalidateQueries({ queryKey: ["followers", userId] });
       queryClient.invalidateQueries({ queryKey: ["following", userId] });
     },

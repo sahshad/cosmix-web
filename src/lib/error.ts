@@ -20,10 +20,11 @@ export function extractApiError(
 
   if (error instanceof AxiosError) {
 
-    const data = error.response?.data as ApiErrorResponse;
+    const data: unknown = error.response?.data;
 
-    if (data?.message) {
-      return data;
+    if (data && typeof data === 'object' && typeof (data as { message?: unknown }).message === 'string') {
+      const { code, message, field } = data as ApiErrorResponse;
+      return { code, message, field };
     }
 
     return {
