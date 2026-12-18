@@ -12,10 +12,11 @@ import { PasswordInput } from "@/components/shared"
 import { useVerifyEmail } from "@/features/auth/hooks/useAuth"
 import { AuthThemeToggle, AuthBackgroundBlobs, AuthLogo, AuthStatusPanel } from "@/features/auth/components"
 import { toast } from "sonner"
-import { extractApiError } from "@/lib/error"
+import { useApiErrorMessage } from "@/hooks/useApiErrorMessage"
 
 function VerifyEmailForm() {
   const t = useTranslations("auth")
+  const getApiErrorMessage = useApiErrorMessage()
   const searchParams = useSearchParams()
   const token = searchParams.get("token") ?? ""
 
@@ -34,8 +35,7 @@ function VerifyEmailForm() {
           setVerified(true)
         },
         onError: (error: unknown) => {
-          const apiError = extractApiError(error)
-          toast.error(apiError.message)
+          toast.error(getApiErrorMessage(error))
         },
       }
     )

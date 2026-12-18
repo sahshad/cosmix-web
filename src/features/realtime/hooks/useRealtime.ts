@@ -2,7 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { authService } from '@/features/auth/api/auth.service';
+import {
+  handleInvalidSession,
+  isAuthRefreshError,
+  refreshAccessToken,
+} from '@/features/auth/lib/token-refresh';
 import { useAuthStore } from '@/features/auth/store';
 import { MESSAGING_QUERY_KEYS } from '@/features/messaging/lib/query-keys';
 import { getRealtimeSocket } from '../lib/realtime-socket';
@@ -53,11 +57,11 @@ export function useRealtimeEvents({
 
     socket.setTokenRefreshHandler(async () => {
       try {
-        const { accessToken } = await authService.refresh();
-        useAuthStore.getState().setToken(accessToken);
-        return accessToken;
-      } catch {
-        useAuthStore.getState().logout();
+        return await refreshAccessToken();
+      } catch (error) {
+        if (isAuthRefreshError(error) && error.kind === 'invalid') {
+          handleInvalidSession();
+        }
         return null;
       }
     });

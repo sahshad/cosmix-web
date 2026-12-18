@@ -9,6 +9,7 @@ import {
   ResetPasswordRequest,
 } from "../types";
 import { useAuthStore } from "../store";
+import { resetAuthRefreshState } from "../lib/token-refresh";
 
 export function useLogin() {
   // const setUser = useAuthStore((s) => s.setUser);
@@ -22,6 +23,7 @@ export function useLogin() {
     },
     onSuccess: (response: LoginResponse) => {
       // setUser(response.user);
+      resetAuthRefreshState();
       setIsAuthenticated(true);
       setToken(response.accessToken);
     },
@@ -50,6 +52,7 @@ export function useLogout() {
   return useMutation({
     mutationFn: () => authService.logout(),
     onSuccess: () => {
+      resetAuthRefreshState();
       logout();
       queryClient.clear();
     },

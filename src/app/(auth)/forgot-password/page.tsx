@@ -10,10 +10,11 @@ import { ArrowLeft, Mail } from "lucide-react"
 import { useForgotPassword } from "@/features/auth/hooks/useAuth"
 import { AuthThemeToggle, AuthBackgroundBlobs, AuthLogo, AuthStatusPanel } from "@/features/auth/components"
 import { toast } from "sonner"
-import { extractApiError } from "@/lib/error"
+import { useApiErrorMessage } from "@/hooks/useApiErrorMessage"
 
 export default function ForgotPasswordPage() {
   const t = useTranslations("auth")
+  const getApiErrorMessage = useApiErrorMessage()
   const [email, setEmail] = useState("")
   const [submitted, setSubmitted] = useState(false)
   const forgotPasswordMutation = useForgotPassword()
@@ -28,8 +29,7 @@ export default function ForgotPasswordPage() {
           setSubmitted(true)
         },
         onError: (error: unknown) => {
-          const apiError = extractApiError(error)
-          toast.error(apiError.message)
+          toast.error(getApiErrorMessage(error))
         },
       }
     )

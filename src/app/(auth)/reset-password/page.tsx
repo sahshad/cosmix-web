@@ -11,10 +11,11 @@ import { PasswordInput } from "@/components/shared"
 import { useResetPassword } from "@/features/auth/hooks/useAuth"
 import { AuthThemeToggle, AuthBackgroundBlobs, AuthLogo, AuthStatusPanel } from "@/features/auth/components"
 import { toast } from "sonner"
-import { extractApiError } from "@/lib/error"
+import { useApiErrorMessage } from "@/hooks/useApiErrorMessage"
 
 function ResetPasswordForm() {
   const t = useTranslations("auth")
+  const getApiErrorMessage = useApiErrorMessage()
   const searchParams = useSearchParams()
   const token = searchParams.get("token") ?? ""
   const router = useRouter()
@@ -44,8 +45,7 @@ function ResetPasswordForm() {
           setReset(true)
         },
         onError: (error: unknown) => {
-          const apiError = extractApiError(error)
-          toast.error(apiError.message)
+          toast.error(getApiErrorMessage(error))
         },
       }
     )

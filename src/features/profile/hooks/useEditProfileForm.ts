@@ -5,7 +5,7 @@ import {
   deleteFromCloudinaryByUrl,
 } from '@/actions/upload';
 import type { CloudinaryFolder } from '@/lib/cloudinary';
-import { extractApiError } from '@/lib/error';
+import { useApiErrorMessage } from '@/hooks/useApiErrorMessage';
 import { User } from '@/types/user';
 import { useUpdateProfile } from './useUser';
 
@@ -28,6 +28,7 @@ export function useEditProfileForm({
   onSaveError,
 }: UseEditProfileFormArgs) {
   const updateProfileMutation = useUpdateProfile();
+  const getApiErrorMessage = useApiErrorMessage();
 
   const [displayName, setDisplayName] = useState('');
   const [username, setUsername] = useState('');
@@ -162,8 +163,7 @@ export function useEditProfileForm({
           onSaved();
         },
         onError: (error: unknown) => {
-          const apiError = extractApiError(error);
-          onSaveError?.(apiError.message);
+          onSaveError?.(getApiErrorMessage(error));
         },
       }
     );

@@ -13,10 +13,11 @@ import { PasswordInput } from "@/components/shared"
 import { useSignup } from '@/features/auth/hooks/useAuth'
 import { AuthThemeToggle } from "@/features/auth/components"
 import { toast } from "sonner"
-import { extractApiError } from "@/lib/error"
+import { useApiErrorMessage } from "@/hooks/useApiErrorMessage"
 
 export default function SignupPage() {
   const t = useTranslations("auth")
+  const getApiErrorMessage = useApiErrorMessage()
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -37,8 +38,7 @@ export default function SignupPage() {
         router.replace("/");
       },
       onError: (error: unknown) => {
-        const apiError = extractApiError(error);
-        toast.error(apiError.message);
+        toast.error(getApiErrorMessage(error));
       }
     })
   }

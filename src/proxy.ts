@@ -9,8 +9,10 @@ export default function proxy(req: NextRequest) {
     pathname === "/signup" || pathname.startsWith("/signup/");
 
   const isProtectedRoute = pathname === "/" || pathname.startsWith("/profile");
+  const isReauthRequest =
+    pathname === "/login" && req.nextUrl.searchParams.get("reauth") === "1";
 
-  if (refreshToken && isAuthRoute) {
+  if (refreshToken && isAuthRoute && !isReauthRequest) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
