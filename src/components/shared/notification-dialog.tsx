@@ -14,6 +14,8 @@ interface NotificationDialogProps {
     children?: ReactNode;
     actionLabel?: string;
     onAction?: () => void;
+    actionLoading?: boolean;
+    closeOnAction?: boolean;
     className?: string;
     position?: "center" | "top-right";
 }
@@ -26,6 +28,8 @@ export function NotificationDialog({
     children,
     actionLabel,
     onAction,
+    actionLoading,
+    closeOnAction = true,
     className,
     position = "center"
 }: NotificationDialogProps) {
@@ -46,9 +50,11 @@ export function NotificationDialog({
                     <DialogFooter className="shrink-0 border-t border-border bg-background/95 backdrop-blur-sm p-4 flex-row flex items-center justify-end">
                         <Button
                             type="button"
+                            loading={actionLoading}
+                            disabled={actionLoading}
                             onClick={() => {
                                 onAction?.();
-                                onClose();
+                                if (closeOnAction) onClose();
                             }}
                         >
                             {actionLabel ?? t("labels.confirm")}

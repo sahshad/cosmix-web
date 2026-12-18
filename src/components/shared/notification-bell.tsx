@@ -3,6 +3,7 @@
 import { Bell } from "lucide-react";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { NotificationDialog } from "./notification-dialog";
 import { Button } from "@/components/ui/button";
 import { cn, formatCount, formatRelativeTime } from "@/lib/utils";
@@ -101,7 +102,7 @@ export function NotificationBell({
 
   const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage, refetch } =
     useInfiniteNotifications(NOTIFICATION_LIMIT, isOpen);
-  const { mutate: markAllAsRead } = useMarkAllAsRead();
+  const { mutate: markAllAsRead, isPending: isMarkingAllAsRead } = useMarkAllAsRead();
   const { data: liveUnreadCount = 0 } = useUnreadCount();
 
   const handleClose = useCallback(() => {
@@ -114,6 +115,13 @@ export function NotificationBell({
     setIsOpen(nextOpen);
     onOpenChange?.(nextOpen);
   }, [isOpen, onOpenChange]);
+
+  const handleMarkAllAsRead = useCallback(() => {
+    markAllAsRead(undefined, {
+      onSuccess: handleClose,
+      onError: () => toast.error(t("markAllAsReadError")),
+    });
+  }, [handleClose, markAllAsRead, t]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -173,7 +181,9 @@ export function NotificationBell({
         position="top-right"
         className={cn(dialogWidth, maxHeight)}
         actionLabel={t("markAllAsRead")}
-        onAction={markAllAsRead}
+        onAction={handleMarkAllAsRead}
+        actionLoading={isMarkingAllAsRead}
+        closeOnAction={false}
       >
         {isLoading ? (
           <div className="py-8 text-center text-muted-foreground">{t("loading")}</div>

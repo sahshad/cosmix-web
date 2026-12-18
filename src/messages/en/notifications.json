@@ -4,5 +4,6 @@
   "loading": "Loading...",
   "empty": "No notifications yet",
   "loadingMore": "Loading more...",
-  "ariaLabel": "Notifications"
+  "ariaLabel": "Notifications",
+  "markAllAsReadError": "Failed to mark notifications as read"
 }
