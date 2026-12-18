@@ -101,17 +101,14 @@ export function ProfileHeader({
       {/* Profile Meta */}
       <div className="px-4 sm:px-8 relative pb-8">
         <div className="flex justify-between items-end -mt-20 sm:-mt-24 mb-6">
-          <div className="relative">
-            <UserAvatar
-              src={profile.avatarUrl}
-              alt={profile.displayName}
-              fallback={getInitials(profile.displayName)}
-              className="h-28 w-28 sm:h-36 sm:w-36 border-[6px] border-background shadow-2xl overflow-hidden bg-background"
-              imageClassName="object-cover"
-              fallbackClassName={cn(authorPalette.bg, authorPalette.text, "text-5xl")}
-            />
-            {/* <div className="absolute bottom-2 right-2 h-5 w-5 bg-vivid-green border-4 border-background rounded-full shadow-[0_0_15px_rgba(17,166,87,0.3)]" /> */}
-          </div>
+          <UserAvatar
+            src={profile.avatarUrl}
+            alt={profile.displayName}
+            fallback={getInitials(profile.displayName)}
+            className="h-28 w-28 sm:h-36 sm:w-36 border-[6px] border-background shadow-2xl overflow-hidden bg-background"
+            imageClassName="object-cover"
+            fallbackClassName={cn(authorPalette.bg, authorPalette.text, "text-5xl")}
+          />
           <div className="flex items-center gap-2 sm:pb-2">
             {!profile.isMe && isFollowing && (
               <Button

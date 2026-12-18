@@ -155,9 +155,6 @@ export function CommentNode({ comment, depth, postId, composerUser }: CommentNod
           </div>
 
           <div className="flex items-center gap-3 mt-1 ml-1">
-            {/* <span className="text-muted-foreground text-[11px]">
-              {formatRelativeTime(comment.createdAt)}
-            </span> */}
             <Button
               type="button"
               variant="ghost"

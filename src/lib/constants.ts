@@ -11,14 +11,6 @@ import {
   Settings,
 } from 'lucide-react';
 
-// ─── Brand ────────────────────────────────────────────────────────────────────
-export const BRAND_COLOR = 'var(--brand-primary)';
-export const BRAND_COLOR_GREEN = '#11a657';
-export const BRAND_COLOR_RED = '#f84b4b';
-export const BRAND_COLOR_YELLOW = '#f8b301';
-export const BRAND_COLOR_PURPLE = '#8b5cf6';
-
-// ─── Navigation ───────────────────────────────────────────────────────────────
 export type NavLabelKey =
   | 'home'
   | 'explore'
@@ -36,14 +28,11 @@ export interface NavItem {
   labelKey: NavLabelKey;
   icon: React.ElementType;
   href: string;
-  matchAll?: string[];
-  badge?: number;
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { labelKey: 'home', icon: Home, href: '/', matchAll: ['/', '/dashboard'] },
+  { labelKey: 'home', icon: Home, href: '/' },
   { labelKey: 'explore', icon: Compass, href: '/explore' },
-  // { labelKey: 'notifications', icon: Bell, href: '/notifications', badge: 3 },
   { labelKey: 'messages', icon: MessageCircle, href: '/messages' },
   { labelKey: 'communities', icon: Users, href: '/communities' },
   { labelKey: 'verified', icon: ShieldCheck, href: '/verified' },
@@ -54,11 +43,3 @@ export const NAV_ITEMS: NavItem[] = [
   { labelKey: 'profile', icon: User, href: '/profile' },
   { labelKey: 'settings', icon: Settings, href: '/settings' },
 ];
-
-// ─── React Query Keys ─────────────────────────────────────────────────────────
-export const QUERY_KEYS = {
-  feed: 'feed',
-  me: 'me',
-  profile: (userId: string) => ['profile', userId],
-  post: (postId: string | number) => ['post', postId],
-} as const;

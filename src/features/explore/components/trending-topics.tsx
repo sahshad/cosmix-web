@@ -1,4 +1,3 @@
-import React from "react";
 import { TrendingUp } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { formatCount } from "@/lib/utils";

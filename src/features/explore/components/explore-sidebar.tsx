@@ -1,4 +1,3 @@
-import React from 'react';
 import { Users, Star, Activity } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { PanelCard } from '@/components/shared/panel-card';

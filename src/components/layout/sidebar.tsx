@@ -71,10 +71,8 @@ export function AppSidebar() {
     <SidebarMenu className="gap-1.5 px-3">
       {NAV_ITEMS.map((item) => {
         const Icon = item.icon;
-        const isActive = item.matchAll
-          ? item.matchAll.includes(pathname)
-          : pathname === item.href;
-        const badge = item.href === '/messages' ? unreadMessages : (item.badge ?? 0);
+        const isActive = pathname === item.href;
+        const badge = item.href === '/messages' ? unreadMessages : 0;
         const label = t(item.labelKey);
 
         return (

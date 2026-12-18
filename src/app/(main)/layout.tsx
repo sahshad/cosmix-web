@@ -26,7 +26,6 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
 
   const { isLoading, isError, data: user, refetch } = useCurrentUser()
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
-  // const setUser = useAuthStore((state) => state.setUser)
   const setIsAuthenticated = useAuthStore((state) => state.setIsAuthenticated)
   const locale = useLocale()
   const router = useRouter()
@@ -34,7 +33,6 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
 
   useEffect(() => {
     if (user) {
-      // setUser(user)
       setIsAuthenticated(true)
     }
   }, [user, setIsAuthenticated])

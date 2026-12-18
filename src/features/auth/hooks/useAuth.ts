@@ -12,7 +12,6 @@ import { useAuthStore } from "../store";
 import { resetAuthRefreshState } from "../lib/token-refresh";
 
 export function useLogin() {
-  // const setUser = useAuthStore((s) => s.setUser);
   const setIsAuthenticated = useAuthStore((s) => s.setIsAuthenticated);
   const setToken = useAuthStore((s) => s.setToken);
 
@@ -25,7 +24,6 @@ export function useLogin() {
       return response;
     },
     onSuccess: (response: LoginResponse) => {
-      // setUser(response.user);
       resetAuthRefreshState();
       setIsAuthenticated(true);
       setToken(response.accessToken);
