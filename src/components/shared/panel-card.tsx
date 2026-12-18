@@ -13,10 +13,6 @@ const RADIUS_MAP = {
   lg: "rounded-4xl",
 };
 
-/**
- * The soft-shadow card wrapper repeated across sidebar/profile panels
- * (trending topics, suggested users, profile gallery, etc).
- */
 export function PanelCard({ radius = "md", className, children }: PanelCardProps) {
   return (
     <Card

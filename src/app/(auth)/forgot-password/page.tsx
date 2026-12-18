@@ -48,7 +48,6 @@ export default function ForgotPasswordPage() {
 
           {!submitted ? (
             <>
-              {/* Header */}
               <div className="mb-8">
                 <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">{t("forgotPassword.title")}</h2>
                 <p className="text-muted-foreground font-medium text-[15px]">
@@ -56,7 +55,6 @@ export default function ForgotPasswordPage() {
                 </p>
               </div>
 
-              {/* Form */}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="email" className="text-[13px] font-bold text-foreground pl-1">
@@ -104,7 +102,6 @@ export default function ForgotPasswordPage() {
             </AuthStatusPanel>
           )}
 
-          {/* Back to login */}
           <Link
             href="/login"
             className="mt-8 flex items-center justify-center gap-1.5 text-[14px] font-bold text-muted-foreground hover:text-vivid-blue transition-colors"

@@ -49,11 +49,6 @@ const SIZE_STYLES = {
   },
 } as const;
 
-/**
- * Shared "more options" dropdown — MoreHorizontal trigger + a list of
- * items, some of which may be destructive or preceded by a separator.
- * Used for post options (edit/delete) and comment options (edit/delete).
- */
 export function OptionsMenu({
   items,
   size = "md",

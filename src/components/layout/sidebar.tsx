@@ -88,7 +88,6 @@ export function AppSidebar() {
                 href={item.href}
                 className={`flex items-center gap-3 w-full ${isCollapsed ? 'justify-center px-0' : 'px-3'}`}
               >
-                {/* Active indicator */}
                 {isActive && (
                   <div className={isCollapsed ? "absolute left-0 top-1/2 -translate-y-1/2 w-0.75 h-4 rounded-full":"absolute left-0 top-1/2 -translate-y-1/2 w-0.75 h-5 bg-vivid-blue rounded-full"} />
                 )}

@@ -9,10 +9,6 @@ import { cn } from "@/lib/utils";
 
 type PasswordInputProps = Omit<ComponentProps<typeof Input>, "type">;
 
-/**
- * Password field with a built-in show/hide toggle. Reserves right padding
- * for the toggle so callers only pass their input styling.
- */
 export function PasswordInput({ className, ...props }: PasswordInputProps) {
   const t = useTranslations("common");
   const [visible, setVisible] = useState(false);

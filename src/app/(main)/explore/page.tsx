@@ -59,7 +59,6 @@ export default function ExplorePage() {
           : 'lg:grid-cols-[minmax(0,1fr)_380px]'
       )}
     >
-      {/* Main - Explore */}
       <div
         ref={listRef}
         className={cn(
@@ -87,7 +86,6 @@ export default function ExplorePage() {
         )}
       </div>
 
-      {/* Right Sidebar - Top Communities & Topics */}
       <ExploreSidebar className={cn(
         'transition-[padding] duration-500 ease-in-out',
         sidebarState === 'collapsed' ? "pl-6" : ""

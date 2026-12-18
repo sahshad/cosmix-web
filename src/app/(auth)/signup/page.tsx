@@ -43,7 +43,6 @@ export default function SignupPage() {
     })
   }
 
-  // Password strength indicators
   const hasMinLength = password.length >= 8
   const hasUppercase = /[A-Z]/.test(password)
   const hasNumber = /[0-9]/.test(password)
@@ -51,21 +50,17 @@ export default function SignupPage() {
   return (
     <main className="h-dvh w-full flex bg-background overflow-hidden relative selection:bg-vivid-blue/30">
 
-      {/* Left Panel - Signup Form */}
       <div className="w-full lg:w-[50%] h-full flex flex-col bg-background relative z-30 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         
         <AuthThemeToggle side="left" />
 
-        {/* Form Container */}
         <div className="w-full max-w-125 mx-auto mt-auto mb-auto flex flex-col pb-10 pt-20 lg:pt-20 lg:pb-16 px-10 lg:px-6 animate-in fade-in slide-in-from-bottom-4 duration-700 ease-out">
           
-          {/* Header */}
           <div className="mb-6">
             <h2 className="font-bold text-[26px] text-foreground tracking-tight mb-2">{t("signup.title")}</h2>
             <p className="text-muted-foreground font-medium text-[15px]">{t("signup.description")}</p>
           </div>
 
-          {/* Social Logins */}
           <div className="flex gap-4 mb-6">
             <Button variant="outline" className="flex-1 h-12 bg-transparent hover:bg-secondary/60 border-border hover:border-vivid-blue/40 hover:text-vivid-blue text-[14px] font-bold transition-all group rounded-xl" type="button">
               <svg className="w-4.5 h-4.5 mr-2 group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
@@ -78,7 +73,6 @@ export default function SignupPage() {
             </Button>
           </div>
           
-          {/* Divider */}
           <div className="relative mb-6 flex items-center">
              <Separator className="flex-1 opacity-60 bg-border/60" />
              <span className="shrink-0 px-4 text-[11px] font-black text-muted-foreground uppercase tracking-widest">
@@ -87,7 +81,6 @@ export default function SignupPage() {
              <Separator className="flex-1 opacity-60 bg-border/60" />
           </div>
 
-          {/* Signup Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="name" className="text-[13px] font-bold text-foreground pl-1">
@@ -134,7 +127,6 @@ export default function SignupPage() {
                 required
               />
 
-              {/* Password Requirements */}
               {password.length > 0 && (
                 <div className="mt-2 space-y-1.5 pt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-black pl-1">
                     <span className={`transition-colors flex items-center ${hasMinLength ? 'text-vivid-blue' : 'text-muted-foreground'}`}>
@@ -150,7 +142,6 @@ export default function SignupPage() {
               )}
             </div>
 
-            {/* Terms Checkbox */}
             <div className="flex items-center gap-2.5 pt-2 pb-2 pl-1">
               <Checkbox
                 id="terms"
@@ -186,7 +177,6 @@ export default function SignupPage() {
             </Button>
           </form>
 
-          {/* Sign In Link */}
           <p className="mt-8 text-center text-[14px] font-medium text-muted-foreground">
             {t("signup.alreadyHaveAccount")}{" "}
             <Link href="/login" className="text-vivid-blue font-black hover:underline">
@@ -196,10 +186,8 @@ export default function SignupPage() {
         </div>
       </div>
 
-      {/* Right Panel - Hero Graphic (Uneven Wave Separator) */}
       <div className="hidden lg:flex lg:w-[50%] h-full relative bg-[#f8f9fa] dark:bg-[#090b14] items-center justify-center p-12 overflow-hidden transition-colors duration-500">
           
-          {/* Background Layer constrained to this panel */}
           <div className="absolute inset-0 z-0 pointer-events-none opacity-50 dark:opacity-100">
               <div className="absolute top-[-10%] -left-[10%] w-200 h-200 bg-vivid-green/20 rounded-full blur-[140px] transition-all animate-[spin_50s_linear_infinite]" />
               <div className="absolute top-[40%] -right-[10%] w-150 h-150 bg-vivid-blue/15 rounded-full blur-[120px] transition-all animate-[spin_40s_linear_infinite_reverse]" />
@@ -207,7 +195,6 @@ export default function SignupPage() {
           </div>
 
           <div className="relative z-10 w-full max-w-125 animate-in fade-in slide-in-from-bottom-8 duration-1000 ease-out">
-              {/* Glass Card */}
               <div className="relative p-10 rounded-[2.5rem] bg-white/10 dark:bg-white/5 backdrop-blur-3xl border border-black/5 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] overflow-hidden group">
                   <div className="absolute -bottom-8 -left-8 w-40 h-40 bg-vivid-green/15 rounded-full blur-[50px] group-hover:scale-150 transition-transform duration-1000 ease-in-out"></div>
                   
@@ -220,7 +207,6 @@ export default function SignupPage() {
                      {t("signup.heroDescription")}
                   </p>
                   
-                  {/* Mature Interactive Color Bars */}
                   <div className="mt-10 flex items-center gap-3">
                       <div className="h-1.5 w-6 group-hover:w-10 bg-vivid-green rounded-full transition-all duration-700 ease-out opacity-70 group-hover:opacity-100" />
                       <div className="h-1.5 w-14 group-hover:w-16 bg-vivid-blue rounded-full transition-all duration-700 ease-out delay-75 opacity-80 group-hover:opacity-100" />

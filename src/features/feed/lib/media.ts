@@ -2,7 +2,6 @@ import { useTranslations } from "next-intl";
 import { deleteFromCloudinary, uploadToCloudinary } from "@/actions/upload";
 import { MediaItem } from "../types";
 
-/** Translator scoped to the `feed` namespace, as returned by `useTranslations("feed")`. */
 export type FeedTranslator = ReturnType<typeof useTranslations<"feed">>;
 
 export const MAX_MEDIA_ITEMS = 10;
@@ -37,7 +36,6 @@ function validateMediaFile(file: File, t: FeedTranslator): string | null {
   return null;
 }
 
-/** Validates newly-picked files against per-file rules and the per-post attachment cap. */
 export function pickMediaFiles(
   incoming: File[],
   currentCount: number,

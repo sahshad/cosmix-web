@@ -69,7 +69,6 @@ export function ProfileGallery({ posts, onSelectPost }: ProfileGalleryProps) {
             </Button>
           );
         })}
-        {/* Fill remaining slots to complete grid */}
         {Array.from({ length: Math.max(0, 9 - mediaPosts.length) }).map(
           (_, i) => (
             <div

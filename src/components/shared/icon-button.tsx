@@ -11,10 +11,6 @@ interface IconButtonProps
   iconClassName?: string;
 }
 
-/**
- * Icon-only button with a required accessible label. Defaults to a
- * round ghost button so icon actions share sizing, focus, and hover styles.
- */
 export function IconButton({
   label,
   icon: Icon,

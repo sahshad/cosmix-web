@@ -82,7 +82,6 @@ export default function ProfilePage() {
           : 'lg:grid-cols-[minmax(0,1fr)_380px]'
       )}
     >
-      {/* Main - Profile & Tabs Data */}
       <div
         ref={listRef}
         className={cn(
@@ -119,7 +118,6 @@ export default function ProfilePage() {
         )}
       </div>
 
-      {/* Right Sidebar - Gallery & Suggestion */}
       <div
         className={cn(
           "space-y-3 sm:space-y-8 hidden lg:block lg:h-full lg:min-h-0 lg:overflow-y-auto lg:pr-1",

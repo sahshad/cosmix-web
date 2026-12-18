@@ -13,7 +13,6 @@ export function ExploreSidebar({className}:ExploreSidebarProps) {
 
     return (
         <div className={cn("space-y-8 hidden lg:block lg:h-full lg:min-h-0 lg:overflow-y-auto lg:pr-1", className)}>
-            {/* Top Communities */}
             <PanelCard>
                 <SectionHeader icon={Star} label={t('sidebar.topCommunities')} iconColor="#8b5cf6" />
                 <div className="space-y-4">
@@ -37,7 +36,6 @@ export function ExploreSidebar({className}:ExploreSidebarProps) {
                 </div>
             </PanelCard>
 
-            {/* Popular Topics - List Format */}
             <PanelCard>
                 <SectionHeader icon={Activity} label={t('sidebar.popularTopics')} iconColor="#f84b4b" />
                 <div className="space-y-4">

@@ -57,7 +57,6 @@ export function PostCard({ post, onLike }: PostCardProps) {
       data-post-id={post.id}
       className="scroll-mt-20 max-w-150 border border-border shadow-none rounded-md bg-card overflow-hidden gap-0 py-4 sm:py-5 transition-shadow"
     >
-      {/* Header */}
       <div className="px-4 sm:px-6 flex items-start justify-between gap-3">
         <Link
           href={`/profile/${post.user.username}`}
@@ -113,17 +112,14 @@ export function PostCard({ post, onLike }: PostCardProps) {
         />
       </div>
 
-      {/* Content */}
       <div className="px-4 sm:px-6 mt-3">
         <p className="text-foreground leading-relaxed text-[14.5px] wrap-break-word">
           {post.content}
         </p>
       </div>
 
-      {/* Media */}
       {post.media && post.media.length > 0 && <MediaCarousel items={post.media} />}
 
-      {/* Stats summary */}
       <div className="mt-4 px-4 sm:px-6 flex items-center justify-between text-[13px] text-muted-foreground">
         <span>{t("post.stats.likes", { count: formatCount(post.likesCount, undefined, locale) })}</span>
         <span>
@@ -133,7 +129,6 @@ export function PostCard({ post, onLike }: PostCardProps) {
 
       <Separator className="mt-3 bg-border/70" />
 
-      {/* Actions */}
       <div className="px-3 sm:px-4 pt-1 min-w-0">
         <PostActions
           isLiked={post.isLiked}
@@ -142,7 +137,6 @@ export function PostCard({ post, onLike }: PostCardProps) {
         />
       </div>
 
-      {/* Comments */}
       {showComments && (
         <PostCommentSection
           postId={post.id}

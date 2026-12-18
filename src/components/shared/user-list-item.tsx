@@ -18,11 +18,6 @@ const VARIANT_STYLES = {
   card: { avatarSize: "lg" as const, gap: "gap-3", name: "text-[15px]", handle: "text-[12px]" },
 };
 
-/**
- * Avatar + name/handle + FollowButton row — used both as a list row inside
- * a single panel (suggested users) and as the content of a standalone card
- * (discover creators grid).
- */
 export function UserListItem({
   name,
   handle,

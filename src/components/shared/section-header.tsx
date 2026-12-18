@@ -7,10 +7,6 @@ interface SectionHeaderProps {
   iconBg?: string;
 }
 
-/**
- * The repeating icon + uppercase label pattern used as card/panel headers
- * across the app. Pass a Lucide icon and label to render consistently.
- */
 export function SectionHeader({
   icon: Icon,
   label,

@@ -88,7 +88,6 @@ export function ProfileTabs({
 
   return (
     <>
-      {/* Mobile: swipe between panels, no tab labels */}
       <div className="sm:hidden">
         <div
           ref={trackRef}
@@ -125,7 +124,6 @@ export function ProfileTabs({
         </div>
       </div>
 
-      {/* Desktop/tablet: standard tabs */}
       <Tabs value={desktopTab} onValueChange={setDesktopTab} className="w-full hidden sm:block">
         <TabsList className="w-full h-auto rounded-none bg-transparent justify-start gap-0 p-0 shadow-none">
           <TabsTrigger value="posts" className={tabTriggerClass}>

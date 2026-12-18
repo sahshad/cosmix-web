@@ -6,7 +6,6 @@ interface ComposerCharCountProps {
   warnAt?: number;
 }
 
-/** Only shows once you're close to (or over) the limit — silent otherwise. */
 export function ComposerCharCount({ length, limit, warnAt = 60 }: ComposerCharCountProps) {
   const remaining = limit - length;
   if (remaining > warnAt) return null;

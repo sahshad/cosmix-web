@@ -55,7 +55,6 @@ export default function DashboardPage() {
       )}
     >
 
-      {/* Main - Gereeting & Feed */}
       <div ref={listRef}
         className={cn(
           "space-y-3 sm:space-y-8 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:pr-1 min-w-0",
@@ -92,7 +91,6 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Right Sidebar - Trending & Top pick */}
       <RightSidebar className={cn(
         'transition-[padding] duration-500 ease-in-out',
         sidebarState === 'collapsed' ? "pl-6" : ""

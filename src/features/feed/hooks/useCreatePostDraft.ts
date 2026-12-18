@@ -17,7 +17,6 @@ interface UseCreatePostDraftOptions {
   onCreated?: () => void;
 }
 
-/** Standalone "type and post" draft state for the compact inline composer. */
 export function useCreatePostDraft({
   onMediaError,
   onError,

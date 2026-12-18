@@ -105,7 +105,6 @@ export default function UserProfilePage() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-3 sm:gap-8 px-3 py-3 sm:p-6 max-w-312.5 mx-auto lg:h-svh animate-fade-in-up">
-      {/* Left Column */}
       <div ref={listRef} className="space-y-3 sm:space-y-6 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:pr-1">
         {isUserLoading || !profile ? (
           <div className="-mx-3 sm:mx-0 rounded-none sm:rounded-[2.5rem] bg-card shadow-[0_12px_45px_rgb(0,0,0,0.04)] overflow-hidden">
@@ -136,7 +135,6 @@ export default function UserProfilePage() {
         />
       </div>
 
-      {/* Right Column */}
       <div className="space-y-3 sm:space-y-8 hidden lg:block lg:h-full lg:min-h-0 lg:overflow-y-auto lg:pr-1">
         <ProfileGallery posts={posts} onSelectPost={setScrollToPostId} />
         <SuggestedUsers title={t('sidebar.picksForYou')} iconColor="var(--brand-primary)" />
